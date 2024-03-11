@@ -8,7 +8,7 @@
 
 Macros Manager je aplikacija osmišljena za promicanje zdravog načina života i stvaranje zdravih navika. Nedostatak ili neuravnotežen unos makronutrijenata može dovesti do smanjenja energije, neželjenog debljanja ili problema s mišićnom masom. Aplikacija Macros Manager korisnicima omogućuje praćenje unosa makronutrijenata, vode i kalorija. Potrebne dnevne količine će se svakom korisniku preporučiti na temelju njihove biometrije, navika i ciljeva ili će ih sami zadati prema svojim potrebama. Prilikom unosa podataka o pojedinom obroku korisnik će imati mogućnost izabrati hranu iz baze podataka na temelju koje će se zapisati podaci o makronutrijentima. Korisnici će moći nadopunjavati bazu hrane sa vlastitim namirnicama i podacima o makronutrijetnima te hrane. Kako bi korisnici mogli vidjeti svoj dosadašnji napredak bit će im ponuđena statistička analiza prikupljenih podataka. 
 
-Kolegij na kojemu smo započeli ovaj projekt je Razvoj Programskih Proizvoda.
+Kolegij na kojemu smo započeli ovaj projekt je Razvoj Programskih Proizvoda. Koristili smo Windows Presentation Foundation (WPF) za korisničko sučelje. Integriramo Entity Framework za pristup podacima, omogućavajući interakciju s bazom podataka. Za upravljanje bazom podataka koristimo SQL Server Management Studio (SSMS).
 
 ## Projektni tim
 
