@@ -27,8 +27,10 @@ Povratnu informaciju na samu prijavu tima i projekta, kao i na završnu predaju 
 
 Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
-Ime i prezime | mojaadresa@foi.hr | 000000000 | githubuser
-Ime i prezime | ... | ... | ...
+Duje Blažević | dblazevic21@foi.hr | 0016156386 | dblazevic21
+Marko Crnolatec | mcrnolate21@foi.hr | 0036526258 | mcrnolatec
+Vedran Draganić | vdraganic21@foi.hr | 00000000 | githubusername
+Domagoj Srečec | dsrecec20@foi.hr | 00000000 | githubusername
 
 ## Specifikacija projekta
 Ovdje navedite funkcionalne i nefunkcionalne zahtjeve koje je vaš projekt do sada obuhvaćao:
