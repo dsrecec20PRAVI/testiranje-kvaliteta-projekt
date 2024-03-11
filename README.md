@@ -29,8 +29,8 @@ Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
 Duje Blažević | dblazevic21@foi.hr | 0016156386 | dblazevic21
 Marko Crnolatec | mcrnolate21@foi.hr | 0036526258 | mcrnolatec
-Vedran Draganić | vdraganic21@foi.hr | 0016155807 | githubusername
-Domagoj Srečec | dsrecec20@foi.hr | 0016147343 | githubusername
+Vedran Draganić | vdraganic21@foi.hr | 0016155807 | vdraganic21
+Domagoj Srečec | dsrecec20@foi.hr | 0016147343 | dsrecec20PRAVI
 
 ## Specifikacija projekta
 Ovdje navedite funkcionalne i nefunkcionalne zahtjeve koje je vaš projekt do sada obuhvaćao:
