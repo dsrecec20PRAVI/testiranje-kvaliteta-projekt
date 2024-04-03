@@ -41,4 +41,4 @@ F16 | Administriranje baze podataka hrane | Korisnici s ulogom admina će moći 
 ...
 
 ## Tehnologije i oprema
-Ovdje opišite tehnologije i alate koje koje ćete koristit u realizaciji projekta na kolegiju Testiranje i kvaliteta programskih proizvoda. Naravno, ovu sekciju možete naknadno i ažurirati. 
+Za programiranje aplikacije ćemo koristiti 'Visual Studio' i programski jezik ```C#```. Metode testiranja izvodimo pomoću ```Gherkin``` testnog jezika. Za potrebe verzioniranja koda, pisanje dokumentacije, planiranja projekta i praćenja napretka, koristit će se 'GitHub', 'GitHub Wiki' te alat 'GitHub Projects'. 
