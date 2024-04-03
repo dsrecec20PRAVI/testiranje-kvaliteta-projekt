@@ -41,4 +41,4 @@ F16 | Administriranje baze podataka hrane | Korisnici s ulogom admina će moći 
 ...
 
 ## Tehnologije i oprema
-Za programiranje aplikacije ćemo koristiti 'Visual Studio' i programski jezik ```C#```. Metode testiranja izvodimo pomoću ```Gherkin``` testnog jezika. Za potrebe verzioniranja koda, pisanje dokumentacije, planiranja projekta i praćenja napretka, koristit će se 'GitHub', 'GitHub Wiki' te alat 'GitHub Projects'. 
+Za programiranje aplikacije ćemo koristiti 'Visual Studio' i programski jezik ```C#```. Metode testiranja izvodimo pomoću ```Gherkin``` testnog jezika. Za prikaz testnih scenarija grafički, upotrijebit ćemo `Figmu`. Za potrebe verzioniranja koda, pisanje dokumentacije, planiranja projekta i praćenja napretka, koristit će se 'GitHub', 'GitHub Wiki' te alat 'GitHub Projects'. 
