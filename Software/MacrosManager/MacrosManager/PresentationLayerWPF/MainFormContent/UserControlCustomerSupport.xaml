@@ -1,0 +1,138 @@
+﻿<UserControl x:Class="PresentationLayerWPF.Main_Form_Content.UserControlCustomerSupport"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayerWPF.Main_Form_Content"
+             mc:Ignorable="d"
+             Focusable="True"
+             d:DesignHeight="460" d:DesignWidth="800" Background="White" PreviewKeyDown="UserControlCustomerSupport_PreviewKeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Height="25" VerticalAlignment="Top" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" Background="#20bec8">
+            <Image MouseLeftButtonDown="ImageBack_MouseLeftButtonDown" Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_arrow_left.png" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand"></Image>
+        </StackPanel>
+
+        <Border BorderBrush="DimGray" BorderThickness="1" Margin="20 40 20 20" Grid.Column="0" Grid.Row="1">
+            <StackPanel>
+                <DockPanel>
+                    <StackPanel Height="50" Background="#20bec8" DockPanel.Dock="Top">
+                        <Label Content="MAIL" FontWeight="Bold" Foreground="White" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0 12 0 0"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Image Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_mail.png" Margin="15" Height="150"/>
+                        <Separator Margin="10">
+                            <Separator.Template>
+                                <ControlTemplate TargetType="Separator">
+                                    <Border BorderBrush="LightGray" BorderThickness="0 2 0 2"></Border>
+                                </ControlTemplate>
+                            </Separator.Template>
+                        </Separator>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock FontSize="13" Text="If there are any questions, contact us on our personal mails!" TextAlignment="Center" TextWrapping="Wrap" Margin="10 0 10 0" Foreground="#20bec8"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <TextBlock TextAlignment="Center">
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="mailto:dblazevic21@student.foi.hr?subject=Help&amp;body=Dear" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                dblazevic21@student.foi.hr
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock TextAlignment="Center">
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="mailto:vdraganic21@student.foi.hr?subject=Help&amp;body=Dear" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                vdraganic21@student.foi.hr
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock TextAlignment="Center">
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="mailto:dsrecec20@student.foi.hr?subject=Help&amp;body=Dear" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                dsrecec20@student.foi.hr
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock TextAlignment="Center">
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="mailto:mcrnolate21@student.foi.hr?subject=Help&amp;body=Dear" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                mcrnolate21@student.foi.hr
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <Border BorderBrush="DimGray" BorderThickness="1" Margin="20 40 20 20" Grid.Column="1" Grid.Row="1">
+            <StackPanel>
+                <DockPanel>
+                    <StackPanel Height="50" Background="#20bec8" DockPanel.Dock="Top">
+                        <Label Content="CALL" FontWeight="Bold" Foreground="White" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0 12 0 0"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Image Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_call.png" Margin="15" Height="150"/>
+                        <Separator Margin="10">
+                            <Separator.Template>
+                                <ControlTemplate TargetType="Separator">
+                                    <Border BorderBrush="LightGray" BorderThickness="0 2 0 2"></Border>
+                                </ControlTemplate>
+                            </Separator.Template>
+                        </Separator>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock FontSize="13" Text="Call us on our phone numbers!" TextAlignment="Center" TextWrapping="Wrap" Margin="10 0 10 10" Foreground="#20bec8"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock>
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="tel:+38597333****" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                +385 97 333 ****
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock>
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="tel:+38597333****" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                +385 97 333 ****
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock>
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="tel:+38597333****" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                +385 97 333 ****
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock>
+                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="tel:+38597333****" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                                +385 97 333 ****
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <Border BorderBrush="DimGray" BorderThickness="1" Margin="20 40 20 20" Grid.Column="2" Grid.Row="1">
+            <StackPanel>
+                <DockPanel>
+                    <StackPanel Height="50" Background="#20bec8" DockPanel.Dock="Top">
+                        <Label Content="INFO" FontWeight="Bold" Foreground="White" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0 12 0 0"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Image Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_info.png" Margin="15" Height="150"/>
+                        <Separator Margin="10">
+                            <Separator.Template>
+                                <ControlTemplate TargetType="Separator">
+                                    <Border BorderBrush="LightGray" BorderThickness="0 2 0 2"></Border>
+                                </ControlTemplate>
+                            </Separator.Template>
+                        </Separator>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Margin="10 0 10 10" Foreground="#20bec8">
+                            Can't contact us? See the instructions by pressing
+                            <Run FontStyle="Italic">F1</Run>
+                            on your keyboard and maybe you'll find your answer.
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

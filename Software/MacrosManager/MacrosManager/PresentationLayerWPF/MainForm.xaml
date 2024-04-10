@@ -1,0 +1,41 @@
+<Window x:Class="PresentationLayerWPF.MainForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MainForm" Height="600" Width="1000" Loaded="Window_Loaded">
+    <DockPanel >
+        <DockPanel x:Name="dockPanelNavigation" Width="70" Background="#20bec8" DockPanel.Dock="Left">
+            <StackPanel x:Name="stackPanelToday" Cursor="Hand" Margin="0 10 0 10" DockPanel.Dock="Top" MouseLeftButtonDown="stackPanelToday_MouseLeftButtonDown">
+                <Image x:Name="imgToday" Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_today.png" Width="40" Margin="0 0 0 0" HorizontalAlignment="Center"/>
+                <Label x:Name="lblToday" Content="Today" HorizontalAlignment="Center" Foreground="White"/>
+            </StackPanel>
+
+            <StackPanel x:Name="stackPanelLog" Cursor="Hand"  Margin="0 10 0 10" DockPanel.Dock="Top" MouseLeftButtonDown="stackPanelLog_MouseLeftButtonDown">
+                <Image x:Name="imgLog" Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_log.png" Width="40" Margin="0 0 0 0" HorizontalAlignment="Center"/>
+                <Label x:Name="lblLog" Content="Log" HorizontalAlignment="Center" Foreground="White"/>
+            </StackPanel>
+
+            <StackPanel x:Name="stackPanelStats" Cursor="Hand" Margin="0 10 0 10" DockPanel.Dock="Top" MouseLeftButtonDown="stackPanelGoals_MouseLeftButtonDown">
+                <Image x:Name="imgStats" Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_stats.png" Width="40" Margin="0 0 0 0" HorizontalAlignment="Center"/>
+                <Label x:Name="lblStats" Content="Goals" HorizontalAlignment="Center" Foreground="White"/>
+            </StackPanel>
+
+            <StackPanel x:Name="stackPanelFood" Cursor="Hand"  Margin="0 10 0 10" DockPanel.Dock="Top" MouseLeftButtonDown="stackPanelFood_MouseLeftButtonDown">
+                <Image x:Name="imgFood" Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_food.png" Width="40" Margin="0 0 0 0" HorizontalAlignment="Center"/>
+                <Label x:Name="lblFood" Content="Food" HorizontalAlignment="Center" Foreground="White"/>
+            </StackPanel>
+
+            <StackPanel x:Name="stackPanelProfile" Cursor="Hand"  Margin="0 10 0 10" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" MouseLeftButtonDown="stackPanelProfile_MouseLeftButtonDown">
+                <Image x:Name="imgProfile" Source="pack://application:,,,/PresentationLayerWPF;component/Resources/icon_profile.png" Width="40" Margin="0 0 0 0" HorizontalAlignment="Center"/>
+                <Label x:Name="lblProfile" Content="Profile" HorizontalAlignment="Center" Foreground="White"/>
+            </StackPanel>
+        </DockPanel>
+
+        <ContentControl x:Name="ContentControlMainForm">
+            
+        </ContentControl>
+    </DockPanel>
+</Window>
+                        

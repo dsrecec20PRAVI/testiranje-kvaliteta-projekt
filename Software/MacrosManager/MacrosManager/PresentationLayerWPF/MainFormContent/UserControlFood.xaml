@@ -1,0 +1,59 @@
+﻿<UserControl x:Class="PresentationLayerWPF.MainFormContent.UserControlFood"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayerWPF.MainFormContent"
+             mc:Ignorable="d" 
+             Focusable="True"
+             d:DesignHeight="450" d:DesignWidth="700" Background="White" PreviewKeyDown="UserControlFood_PreviewKeyDown">
+    <UserControl.Resources>
+        <CollectionViewSource x:Key="FoodCollectionViewSource" Source="{Binding Foods}" />
+    </UserControl.Resources>
+    <DockPanel Margin="15 15 15 15">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0">
+                <Label x:Name="contentTitle" Content="Food" FontSize="24" FontFamily="Roboto" FontWeight="Bold"/>
+            </Border>
+        </StackPanel>
+        <ContentControl Width="365">
+            <DataGrid x:Name="dgFood" SelectionChanged="dgFood_SelectionChanged" AutoGeneratingColumn="dgFood_AutoGeneratingColumn"/>
+        </ContentControl>
+        <Grid Width="250" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Label Content="Search Food: " Margin="5" Grid.Column="0" Grid.Row="0" VerticalAlignment="Top"/>
+            <TextBox x:Name="txtSearch" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" VerticalAlignment="Top" Height="25" Width="150" HorizontalAlignment="Right" Padding="5" Margin="5 5 10 5" TextChanged="txtSearch_TextChanged"/>
+
+            <Button Grid.Column="0" Grid.Row="0" VerticalAlignment="Top" Height="25" Margin="10 35 10 10" Background="#20bec8" Foreground="White" FontWeight="Bold" BorderBrush="DimGray">Apply Filter</Button>
+            <Button x:Name="btnClearFilter" Click="btnClearFilter_Click" Grid.Column="1" Grid.Row="0" VerticalAlignment="Top" Height="25" Margin="10 35 10 10" Background="LightGray" FontWeight="Bold">Clear Filter</Button>
+
+            <Label Content="Amount: " Margin="5" Grid.Column="0" Grid.Row="2" VerticalAlignment="Top"/>
+            <TextBox x:Name="txtAmount" Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" Height="25" Width="80" HorizontalAlignment="Left" Padding="5" Margin="5 5 10 5"/>
+
+            <!-- Button for adding to Intake Log -->
+            <Button x:Name="btnAddToIntakeLog" Click="btnAddToIntakeLog_Click" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2" Height="25" Margin="10 35 10 10" Background="#20bec8" Foreground="White" FontWeight="Bold">Add to Intake Log</Button>
+
+            <Button x:Name="btnFavorites" Click="btnFavorites_Click" IsEnabled="False" Grid.Column="0" VerticalAlignment="Bottom" Grid.Row="1" Grid.ColumnSpan="2" Height="25" Margin="10 5 10 0" Background="#20bec8" Foreground="White" FontWeight="Bold">Favorites</Button>
+
+            <Button x:Name="btnAddNewFood" Click="btnAddNewFood_Click" Grid.Column="0" Grid.Row="1" VerticalAlignment="Top" Grid.ColumnSpan="2" Height="25" Margin="10 15 10 10" Background="#20bec8" Foreground="White" FontWeight="Bold">Add new Food</Button>
+
+            <Button x:Name="btnAddFavorite" Click="btnAddFavorite_Click" Grid.Column="0" Grid.ColumnSpan="2" IsEnabled="False" Grid.Row="3" Height="25" Margin="10 0 10 35" Background="LightYellow" FontWeight="Bold">Add selected to Favorites</Button>
+
+            <Button x:Name="btnVerification" Click="btnVerification_Click" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" Height="25" Margin="10 35 10 10" Background="Red" Foreground="White" FontWeight="Bold" Visibility="Hidden">Change verification status</Button>
+
+            <Button x:Name="btnDelete" Click="btnDelete_Click" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2" Height="25" Margin="10 35 10 10" Background="Red" Foreground="White" FontWeight="Bold" Visibility="Hidden">Delete Selected Food</Button>
+
+        </Grid>
+    </DockPanel>
+</UserControl>

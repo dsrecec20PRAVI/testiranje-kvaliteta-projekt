@@ -1,0 +1,147 @@
+﻿<UserControl x:Class="PresentationLayerWPF.Main_Form_Content.UserControlToday"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayerWPF.Main_Form_Content"
+             mc:Ignorable="d" 
+             Focusable="True"
+             d:DesignHeight="450" d:DesignWidth="800" Background="White" PreviewKeyDown="UserControlToday_PreviewKeyDown">
+    <DockPanel Margin="15 15 15 15">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0">
+                <Label x:Name="contentTitle" Content="Today" FontSize="24" FontFamily="Roboto" FontWeight="Bold"/>
+            </Border>
+        </StackPanel>
+        <DockPanel x:Name="dpMainFormContent" Margin="0 15 0 0" HorizontalAlignment="Stretch">
+            <DockPanel x:Name="dpControls" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <Button x:Name="btnAddNewGoal" Click="btnAddNewGoal_Click" Content="Add new goal" Cursor="Hand" Margin="0 0 0 15" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Bottom"/>
+                <Button x:Name="btnAllGoals" Click="btnAllGoals_Click" Content="All goals" Cursor="Hand" Margin="0 0 0 15" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Bottom"/>
+                <Button x:Name="btnLogFood" Click="btnLogFood_Click" Content="Log food" Cursor="Hand" Margin="0 0 0 15" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+            </DockPanel>
+            <DockPanel x:Name="dpItemList" Margin="0 0 15 0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <DockPanel>
+                        <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
+                            <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Label x:Name="lblIntakeGoals" Content="Daily intake goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+
+                        <ItemsControl Name="icActiveIntakeGoals" DockPanel.Dock="Top" ItemsSource="{Binding _todayIntakeGoals}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                        <DockPanel>
+                                            <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                                <DockPanel Height="70" VerticalAlignment="Center">
+                                                    <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
+                                                    <DockPanel DockPanel.Dock="Right">
+                                                        <DockPanel DockPanel.Dock="Top">
+                                                            <TextBlock Margin="10 0 25 0" Text="{Binding IntakeGoals.TrackedItem.MeasuringUnit.abbreviation}" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+                                                            <TextBox x:Name="txtTrackedItemAmount" Margin="0 10 0 0" Width="120px" Height="26px" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+                                                        </DockPanel>
+                                                        <DockPanel DockPanel.Dock="Bottom">
+                                                            <Button x:Name="btnAddLog" Content="Log"  Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="#20bec8" Width="120" Height="26" HorizontalAlignment="Left" VerticalAlignment="Center" DockPanel.Dock="Right" Click="btnAddLog_Click"/>
+                                                        </DockPanel>
+
+                                                    </DockPanel>
+
+                                                    <DockPanel>
+                                                        <DockPanel DockPanel.Dock="Top">
+                                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0 0 30 0">
+                                                                <TextBlock Margin="0 10 0 0"  Text="Today: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                                <TextBlock Margin="0 10 0 0" Text="{Binding IntakeAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                                <TextBlock Margin="0 10 0 0"  Text="{Binding IntakeGoals.TrackedItem.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                                                <TextBlock Margin="0 10 0 0"  Text=" / " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                                                <TextBlock Margin="0 10 0 0"  Text="{Binding IntakeGoals.amount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                                <TextBlock Margin="0 10 0 0"  Text="{Binding IntakeGoals.TrackedItem.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+
+                                                            </StackPanel>
+                                                            <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding IntakeGoals.TrackedItem.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+
+
+
+                                                        </DockPanel>
+                                                        <DockPanel DockPanel.Dock="Bottom">
+                                                            <TextBlock x:Name="txtIsUserOnTrack" Margin="20 10 0 0" Text="{Binding IsUserOnTrack}" FontFamily="Roboto" FontSize="12" Foreground="gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                        </DockPanel>
+                                                    </DockPanel>
+
+                                                </DockPanel>
+                                            </Border>
+
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
+                            <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Label x:Name="lblDailyBiometricsGoals" Content="Daily biometrics goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+
+                        <ItemsControl Name="icActiveBiometricGoals" DockPanel.Dock="Top" ItemsSource="{Binding _todayBiometricsGoals}"  >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                        <DockPanel Height="70" VerticalAlignment="Center">
+                                            <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
+                                            <DockPanel DockPanel.Dock="Right" Visibility="Visible">
+                                                <DockPanel DockPanel.Dock="Top">
+                                                    <TextBlock Margin="10 0 25 0" Text="{Binding BiometricsGoals.Biometric.MeasuringUnit.abbreviation}" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+                                                    <TextBox x:Name="txtBiometricsAmount" Margin="0 10 0 0" Width="120px" Height="26px" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+                                                </DockPanel>
+                                                <DockPanel DockPanel.Dock="Bottom">
+                                                    <Button x:Name="btnAddBiometricsLog" Content="Log"  Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="#20bec8" Width="120" Height="26" HorizontalAlignment="Left" VerticalAlignment="Center" DockPanel.Dock="Right" Click="btnAddBiometricsLog_Click"/>
+                                                </DockPanel>
+
+                                            </DockPanel>
+
+                                            <DockPanel DockPanel.Dock="Right" Visibility="Collapsed">
+                                                <TextBlock Margin="10 0 10 0" Text="Already logged today!" FontFamily="Roboto" Foreground="ForestGreen" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+                                            </DockPanel>
+
+                                            <DockPanel>
+                                                <DockPanel DockPanel.Dock="Top">
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0 0 30 0">
+                                                        <TextBlock Margin="0 10 0 0"  Text="Current " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                        <TextBlock Margin="0 10 0 0" Text="{Binding BiometricsGoals.Biometric.name}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                                        <TextBlock Margin="0 10 0 0"  Text=": " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                        <TextBlock Margin="0 10 0 0" Text="{Binding BiometricsAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                        <TextBlock Margin="0 10 0 0"  Text="{Binding BiometricsGoals.Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                                        <TextBlock Margin="0 10 0 0"  Text=" / " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                                        <TextBlock Margin="0 10 0 0"  Text="{Binding BiometricsGoals.endAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                        <TextBlock Margin="0 10 0 0"  Text="{Binding BiometricsGoals.Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+
+                                                    </StackPanel>
+                                                    <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding BiometricsGoals.Biometric.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+
+
+
+                                                </DockPanel>
+                                                <DockPanel DockPanel.Dock="Bottom">
+                                                    <TextBlock x:Name="txtIsUserOnTrack" Margin="20 10 0 0" Text="{Binding IsGoalOnTrack}" FontFamily="Roboto" FontSize="12" Foreground="gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                </DockPanel>
+                                            </DockPanel>
+
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</UserControl>

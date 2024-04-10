@@ -1,0 +1,186 @@
+﻿<UserControl x:Class="PresentationLayerWPF.MainFormContent.UserControlGoals"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayerWPF.MainFormContent"
+             mc:Ignorable="d" 
+             Focusable="True"
+              d:DesignHeight="450" d:DesignWidth="800" Background="White" PreviewKeyDown="UserControlGoals_PreviewKeyDown">
+    <DockPanel Margin="15 15 15 15">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0">
+                <Label x:Name="contentTitle" Content="Goals" FontSize="24" FontFamily="Roboto" FontWeight="Bold"/>
+            </Border>
+        </StackPanel>
+        <DockPanel x:Name="dpMainFormContent" Margin="0 15 0 0" HorizontalAlignment="Stretch">
+            <DockPanel x:Name="dpControls" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <Button x:Name="btnAddGoal" Click="btnAddGoal_Click" Content="Add goal" Cursor="Hand" Margin="0 0 0 15" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+                <!--<Button x:Name="btnRecommendGoals" Content="Recommend goals" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Bottom" DockPanel.Dock="Bottom"/>-->
+            </DockPanel>
+            <DockPanel x:Name="dpItemList" Margin="0 0 15 0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <DockPanel>
+                        <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
+                            <Border x:Name="titleActiveIntakeGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Label x:Name="lblIntakeGoals" Content="Intake goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+                        
+                        <ItemsControl Name="icActiveIntakeGoals" DockPanel.Dock="Top" ItemsSource="{Binding ActiveIntakeGoals}"   >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                        <DockPanel Height="70" VerticalAlignment="Center">
+                                            <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
+                                            <DockPanel>
+                                                <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding TrackedItem.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+                                                <TextBlock Margin="20 10 0 0"  Text="Intake " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="0 10 0 0"  Text="{Binding GoalExpectation.name}" FontWeight="Bold" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0"  Text="{Binding amount}" FontWeight="Bold" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="0 10 0 0"  Text="{Binding TrackedItem.MeasuringUnit.abbreviation}" FontWeight="Bold" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="0 10 0 0"  Text=" every day" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+
+                                                <TextBlock Margin="0 10 0 0" Text="endDate" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                <TextBlock Margin="50 10 0 0" Text="{Binding endDate}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                            </DockPanel>
+                                            <Button Content="Details" Click="DetailsIntakeGoal" Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="#20bec8" Margin="0 0 15 0" Width="90" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right">
+                                                <Button.DataContext>
+                                                    <Binding />
+                                                </Button.DataContext>
+                                            </Button>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
+                            <Border x:Name="titleActiveBiometricGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Label x:Name="lblActiveBiometricGoals" Content="Biometric goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+
+                        <ItemsControl Name="icActiveBiometricGoals" DockPanel.Dock="Top" ItemsSource="{Binding ActiveBiometricGoals}"  >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                        <DockPanel Height="70" VerticalAlignment="Center">
+                                            <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
+                                            <DockPanel>
+                                                <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding Biometric.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+                                                      <!--
+                                                <TextBlock Margin="20 10 0 0" Text="Started: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0" Text="89" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                   -->
+                                                <TextBlock Margin="20 10 0 0" Text="Goal: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0" Text="{Binding endAmount}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="1 10 0 0" Text="{Binding Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                   <!--
+                                                <TextBlock Margin="20 10 0 0" Text="Current: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0" Text="79" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                
+                                                -->
+                                                <TextBlock Margin="0 10 0 0" Text="{Binding completionDate}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                <TextBlock Margin="50 10 0 0" Text="Goal date: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                            </DockPanel>
+                                            <Button Content="Details" Click="DetailsBiometricGoal" Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="#20bec8" Margin="0 0 15 0" Width="90" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right">
+                                                <Button.DataContext>
+                                                    <Binding />
+                                                </Button.DataContext>
+                                            </Button>
+
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
+                            <Border x:Name="titleEndedIntakeGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Label x:Name="lblEndedintakeGoals" Content="Ended intake goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+
+                        <ItemsControl Name="icEndedintakeGoals" DockPanel.Dock="Top" ItemsSource="{Binding EndedIntakeGoals}"   >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                        <DockPanel Height="70" VerticalAlignment="Center">
+                                            <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
+                                            <DockPanel>
+                                                <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="Protein" FontFamily="Roboto" FontSize="16" Foreground="Gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+                                                <TextBlock Margin="20 10 0 0"  Text="Intake " FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="0 10 0 0"  Text="{Binding GoalExpectation.name}" FontWeight="Bold" FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0"  Text="{Binding amount}" FontWeight="Bold" FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="0 10 0 0"  Text="{Binding amount}" FontWeight="Bold" FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="0 10 0 0"  Text=" every day" FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+
+                                                <TextBlock Margin="0 10 0 0" Text="{Binding endDate}" FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                <TextBlock Margin="50 10 0 0" Text="Goal date: " FontFamily="Roboto" FontSize="12" Foreground="Gray" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                            </DockPanel>
+                                            <Button Content="Details" Click="DetailsIntakeGoal" Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="#20bec8" Margin="0 0 15 0" Width="90" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right">
+                                                <Button.DataContext>
+                                                    <Binding />
+                                                </Button.DataContext>
+                                            </Button>
+                                        </DockPanel>
+                                    </Border>                                                                                                
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
+                            <Border x:Name="titleEndedBiometricGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Label x:Name="lblEndedBiometricGoals" Content="Ended biometric goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
+                            </Border>
+                        </DockPanel>
+
+                        <ItemsControl Name="icEndedBiometricGoals" DockPanel.Dock="Top" ItemsSource="{Binding EndedBiometricGoals}"  >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="Black" BorderThickness="0 0 0 2">
+                                        <DockPanel Height="70" VerticalAlignment="Center">
+                                            <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
+                                            <DockPanel>
+                                                <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding Biometric.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+                                                <!--
+                                                <TextBlock Margin="20 10 0 0" Text="Started: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0" Text="89" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                   -->
+                                                <TextBlock Margin="20 10 0 0" Text="Goal: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0" Text="{Binding endAmount}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="1 10 0 0" Text="{Binding Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <!--
+                                                <TextBlock Margin="20 10 0 0" Text="Current: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="3 10 0 0" Text="79" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                                                
+                                                -->
+                                                <TextBlock Margin="0 10 0 0" Text="{Binding completionDate}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                <TextBlock Margin="50 10 0 0" Text="Goal date: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+
+                                            </DockPanel>
+                                            <Button Content="Details" Click="DetailsBiometricGoal" Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="#20bec8" Margin="0 0 15 0" Width="90" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right">
+                                                <Button.DataContext>
+                                                    <Binding />
+                                                </Button.DataContext>
+                                            </Button>
+
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</UserControl>

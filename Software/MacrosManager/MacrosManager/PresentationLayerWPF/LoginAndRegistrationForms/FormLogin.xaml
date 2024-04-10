@@ -1,0 +1,65 @@
+﻿<Window x:Class="PresentationLayerWPF.Login_and_Registration_Forms.FormLogin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PresentationLayerWPF.Login_and_Registration_Forms"
+        mc:Ignorable="d"
+        Focusable="True"
+        Title="FormLogin" Height="450" Width="800" KeyDown="FormLogin_KeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="203*"/>
+            <ColumnDefinition Width="197*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Background="#20bec8" Margin="0,0,300,0" Grid.ColumnSpan="2">
+            <DockPanel Width="500" Height="25">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Height="25" VerticalAlignment="Top"/>
+                <StackPanel DockPanel.Dock="Right" Height="25" VerticalAlignment="Top" HorizontalAlignment="Right"/>
+            </DockPanel>
+            <DockPanel>
+                <StackPanel>
+                    <TextBlock Padding="25 70 0 10"  Text="Welcome to     Macros Manager" Foreground="White" FontSize="55" TextWrapping="Wrap" FontWeight="DemiBold"/>
+                    <Separator Background="White" Width="420" HorizontalAlignment="Left" Margin="25 0 0 15"/>
+                </StackPanel>
+            </DockPanel>
+            <DockPanel>
+                <StackPanel>
+                    <TextBlock Padding="0 0 0 0"  Text="Keep track of your macros intake and make progress." Foreground="White" FontSize="20" TextWrapping="Wrap" Width="350"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+        <StackPanel Margin="94,0,0,0" Grid.Column="1">
+            <DockPanel>
+                <StackPanel>
+                    <Label Content="Log in" FontSize="25" Margin="20 125 0 15"/>
+                </StackPanel>
+            </DockPanel>
+            <DockPanel>
+                <StackPanel>
+                    <Label Content="e-mail" Margin="20 0 0 0"/>
+                    <TextBox x:Name="txtEmail" Margin="20 0 20 0" Padding="2.5"/>
+                </StackPanel>
+            </DockPanel>
+            <DockPanel>
+                <StackPanel>
+                    <Label Content="password" Margin="20 0 0 0"/>
+                    <PasswordBox x:Name="txtPassowrd" Margin="20 0 20 20" Padding="2.5"/>
+                </StackPanel>
+            </DockPanel>
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="btnLogin" Click="btnLogin_Click" Background="#20bec8" Foreground="White" FontWeight="Bold" BorderBrush="Transparent" Padding="50 5 50 5" >Log in</Button>
+                    <Button x:Name="btnDebug" Content="debug screen" Click="btnDebug_Click"></Button>
+                </StackPanel>
+            </DockPanel>
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Label Content="Don't have an account?" FontSize="9"/>
+                    <Button x:Name="btnGoRegister" Click="btnGoRegister_Click" Background="Transparent" Foreground="#20bec8" FontSize="9" FontWeight="Bold" BorderBrush="Transparent">Register</Button>
+
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

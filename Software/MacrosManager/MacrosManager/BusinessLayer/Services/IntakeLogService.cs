@@ -1,0 +1,132 @@
+﻿using DataLayer.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using BusinessLayer.Exceptions;
+using DataLayer.Exceptions;
+using DataLayer;
+using EntityLayer.Singletons;
+
+namespace BusinessLayer.Services {
+    /// <summary>
+    /// Service class for managing operations related to IntakeLog entities.
+    /// </summary>
+    /// <author>dsrecec20</author>
+    public class IntakeLogService : IService<IntakeLog> {
+        private IntakeLogRepository repository;
+
+        /// <summary>
+        /// Initializes a new instance of the IntakeLogService class.
+        /// </summary>
+        /// <author>dsrecec20</author>
+        public IntakeLogService() {
+            repository = new IntakeLogRepository();
+        }
+
+        /// <summary>
+        /// Retrieves all IntakeLog entities.
+        /// </summary>
+        /// <returns>A list of IntakeLog entities.</returns>
+        /// <author>dsrecec20</author>
+        public List<IntakeLog> GetAll() {
+            try {
+                return (List<IntakeLog>)repository.GetAll();
+            } catch (IntakeLogException ex) {
+                throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Retrieves all IntakeLog entities.
+        /// </summary>
+        /// <returns>A list of IntakeLog entities.</returns>
+        /// <author>dsrecec20</author>
+        public List<IntakeLog> GetAllIntakeLogs() {
+            try {
+                return (List<IntakeLog>)repository.GetAllIntakeLogs();
+            } catch (IntakeLogException ex) {
+                throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Adds a new IntakeLog entity.
+        /// </summary>
+        /// <param name="newIntakeLog">The IntakeLog entity to be added.</param>
+        /// <author>dsrecec20</author>
+        public void Add(IntakeLog newIntakeLog) {
+            try {
+                repository.Add(newIntakeLog);
+            } catch (IntakeLogInsertException ex) {
+                throw new IntakeLogServiceInsertException("Error adding intake log.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Updates an existing IntakeLog entity.
+        /// </summary>
+        /// <param name="intakeLogToUpdate">The IntakeLog entity to be updated.</param>
+        /// <author>dsrecec20</author>
+        public void Update(IntakeLog intakeLogToUpdate) {
+            try {
+                repository.Update(intakeLogToUpdate);
+            } catch (IntakeLogUpdateException ex) {
+                throw new IntakeLogServiceUpdateException("Error updating intake log.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Deletes an IntakeLog entity by its ID.
+        /// </summary>
+        /// <param name="id">The ID of the IntakeLog entity to be deleted.</param>
+        /// <author>dsrecec20</author>
+        public void Delete(int id) {
+            try {
+                repository.Delete(id);
+            } catch (IntakeLogDeleteException ex) {
+                throw new IntakeLogServiceDeleteException("Error deleting intake log.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Retrieves all IntakeLog entities associated with a TrackedItem for the logged-in user.
+        /// </summary>
+        /// <param name="trackedItem">The TrackedItem entity for which IntakeLogs are retrieved.</param>
+        /// <returns>A list of IntakeLog entities for the specified TrackedItem.</returns>
+        /// <author>dsrecec20</author>
+        public List<IntakeLog> GetAllByTrackedItem(TrackedItem trackedItem) {
+            try {
+                return (List<IntakeLog>)repository.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User);
+            } catch (IntakeLogException ex) {
+                throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+        /// Author: mcrnolatec
+        public List<IntakeLog> GetAllByCurrentDateAndUserIdAndTrackedItemId(DateTime date, int userId, int trackedItemId)
+        {
+            try
+            {
+                return (List<IntakeLog>)repository.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId);
+            } catch (IntakeLogException ex)
+            {
+                throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
+            } catch (Exception ex)
+            {
+                throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+    }
+}
+
