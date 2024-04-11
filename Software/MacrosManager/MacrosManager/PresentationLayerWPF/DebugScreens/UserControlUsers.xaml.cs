@@ -1,4 +1,6 @@
-﻿using System;
+﻿using BusinessLayer.Services;
+using DataLayer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +25,26 @@ namespace PresentationLayerWPF.DebugScreens
         public UserControlUsers()
         {
             InitializeComponent();
+            LoadUsers();
+        }
+
+        private void LoadUsers()
+        {
+            var userService = new UserService();
+
+            var users = userService.GetAll();
+            dataGridUsers.ItemsSource = users;
+        }
+
+        private void btnDeleteUser_Click(object sender, RoutedEventArgs e)
+        {
+            var userService = new UserService();
+
+            User user= dataGridUsers.SelectedItem as User;
+
+            userService.DeleteUser(user.id);
+
+            LoadUsers();
         }
     }
 }

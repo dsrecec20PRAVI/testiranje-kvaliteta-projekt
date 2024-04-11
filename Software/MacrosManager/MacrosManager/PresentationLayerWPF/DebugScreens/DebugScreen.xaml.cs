@@ -51,6 +51,11 @@ namespace PresentationLayerWPF.DebugScreens
             NavigateToUserControl(new UserControlBiometric());
         }
 
+        private void BtnUsers_Click(object sender, RoutedEventArgs e)
+        {
+            NavigateToUserControl(new UserControlUsers());
+        }
+
         private void NavigateToUserControl(UserControl uc)
         {
             ContentFrame.Content = uc;
