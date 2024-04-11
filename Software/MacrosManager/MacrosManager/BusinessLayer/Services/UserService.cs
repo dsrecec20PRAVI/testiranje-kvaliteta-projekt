@@ -1,7 +1,10 @@
-﻿using DataLayer;
+﻿using BusinessLayer.Exceptions;
+using DataLayer;
+using DataLayer.Exceptions;
 using DataLayer.Indexes;
 using DataLayer.Repositories;
 using System;
+using System.Collections.Generic;
 
 namespace BusinessLayer.Services {
     /// <summary>
@@ -16,6 +19,27 @@ namespace BusinessLayer.Services {
         /// </summary>
         public UserService() {
             repository = new UserRepository();
+        }
+
+        /// <summary>
+        /// Gets all users.
+        /// </summary>
+        /// <returns>A list of all users.</returns>
+        /// <author>vdraganic21</author>
+        public List<User> GetAll()
+        {
+            try
+            {
+                return (List<User>)repository.GetAll();
+            }
+            catch (UserException ex)
+            {
+                throw new UserException("Error retrieving users.", ex);
+            }
+            catch (Exception ex)
+            {
+                throw new UserException("An unexpected error occurred in UserService.", ex);
+            }
         }
 
         /// <summary>
@@ -49,6 +73,27 @@ namespace BusinessLayer.Services {
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// Deletes a user.
+        /// </summary>
+        /// <param name="id">The ID of the user to delete.</param>
+        /// <author>vdraganic21</author>
+        public void DeleteUser(int id)
+        {
+            try
+            {
+                repository.Delete(id);
+            }
+            catch (UserDeleteException ex)
+            {
+                throw new UserDeleteException("Error deleting user.", ex);
+            }
+            catch (Exception ex)
+            {
+                throw new UserException("An unexpected error occurred while deleting the user.", ex);
+            }
         }
     }
 }
