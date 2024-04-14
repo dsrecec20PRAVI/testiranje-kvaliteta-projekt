@@ -13,7 +13,7 @@
             <Button Content="Goal Expectation" Click="BtnGoalExpectation_Click" Margin="5"/>
             <Button Content="Tracked Items" Click="BtnTrackedItems_Click" Margin="5"/>
             <Button Content="Biometric" Click="BtnBiometric_Click" Margin="5"/>
-            <Button Content="Users"  Margin="5"/>
+            <Button Content="Users" Click="BtnUsers_Click" Margin="5"/>
         </StackPanel>
 
         <ContentControl x:Name="ContentFrame"/>
