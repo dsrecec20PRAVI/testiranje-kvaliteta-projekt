@@ -22,3 +22,8 @@
 /AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/SpecFlowMacrosManager.csproj.nuget.g.props
 /AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/project.assets.json
 /AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.assets.cache
+*.txt
+*.json
+*.vdproj
+*.testlog
+*.manifest
