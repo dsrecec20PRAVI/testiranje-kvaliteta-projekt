@@ -1,0 +1,10 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/tkpp24/v17/.wsuo
+*.suo
+*.bin
+*.v2
+*.vsidx
+/.vs/VSWorkspaceState.json
