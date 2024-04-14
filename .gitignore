@@ -11,3 +11,8 @@
 /AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.sourcelink.json
 /AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.pdb
 /AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.csproj.FileListAbsolute.txt
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/bin/Debug/net48/SpecFlowMacrosManager.pdb
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.AssemblyInfoInputs.cache
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.csproj.AssemblyReference.cache
+*.BuildWithSkipAnalyzers
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.csproj.CoreCompileInputs.cache
