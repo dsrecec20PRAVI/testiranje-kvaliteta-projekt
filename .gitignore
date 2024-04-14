@@ -8,3 +8,6 @@
 *.v2
 *.vsidx
 /.vs/VSWorkspaceState.json
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.sourcelink.json
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.pdb
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/obj/Debug/net48/SpecFlowMacrosManager.csproj.FileListAbsolute.txt
