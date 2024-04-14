@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntityLayer", "EntityLayer\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PresentationLayerWPF", "PresentationLayerWPF\PresentationLayerWPF.csproj", "{4BEC8B69-9295-42C8-9F85-F7AF52E40855}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "MacrosManager", "MacrosManager\MacrosManager.vdproj", "{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{4BEC8B69-9295-42C8-9F85-F7AF52E40855}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4BEC8B69-9295-42C8-9F85-F7AF52E40855}.Release|x86.ActiveCfg = Release|x86
 		{4BEC8B69-9295-42C8-9F85-F7AF52E40855}.Release|x86.Build.0 = Release|x86
+		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Debug|Any CPU.ActiveCfg = Debug
+		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Debug|x86.ActiveCfg = Debug
+		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Release|Any CPU.ActiveCfg = Release
+		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Release|x86.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

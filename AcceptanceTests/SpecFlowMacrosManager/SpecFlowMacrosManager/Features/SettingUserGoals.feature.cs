@@ -10,7 +10,7 @@
 // ------------------------------------------------------------------------------
 #region Designer generated code
 #pragma warning disable
-namespace SpecFlowProject1.Features
+namespace SpecFlowMacrosManager.Features
 {
     using TechTalk.SpecFlow;
     using System;
@@ -65,7 +65,7 @@ namespace SpecFlowProject1.Features
             if (((testRunner.FeatureContext != null) 
                         && (testRunner.FeatureContext.FeatureInfo.Title != "Setting user goals")))
             {
-                global::SpecFlowProject1.Features.SettingUserGoalsFeature.FeatureSetup(null);
+                global::SpecFlowMacrosManager.Features.SettingUserGoalsFeature.FeatureSetup(null);
             }
         }
         

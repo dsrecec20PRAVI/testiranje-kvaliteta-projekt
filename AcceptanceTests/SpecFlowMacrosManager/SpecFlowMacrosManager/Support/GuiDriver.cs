@@ -26,6 +26,7 @@ namespace SpecFlowMacrosManager.Support
         private static WindowsDriver<WindowsElement> CreateDriverInstance()
         {
             var options = new AppiumOptions();
+            //options.AddAdditionalCapability("app", @"E:\FOI_TRECA_GODINA\2. semestar\TKPP\exe\PresentationLayerWPF.exe");
             options.AddAdditionalCapability("app", @"C:\MacrosManager\MacrosManager.exe"); //Set the .exe path here
             options.AddAdditionalCapability("deviceName", "WindowsPC");
             var wd = new WindowsDriver<WindowsElement>(new Uri("http://127.0.0.1:4723"),
