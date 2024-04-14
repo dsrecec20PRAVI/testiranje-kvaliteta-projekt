@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "E:\\FOI_TRECA_GODINA\\2. semestar\\TKPP\\tkpp24\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj": {}
+    "D:\\Chrome Downloads\\TKIPP\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj": {}
   },
   "projects": {
-    "E:\\FOI_TRECA_GODINA\\2. semestar\\TKPP\\tkpp24\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj": {
+    "D:\\Chrome Downloads\\TKIPP\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\FOI_TRECA_GODINA\\2. semestar\\TKPP\\tkpp24\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj",
+        "projectUniqueName": "D:\\Chrome Downloads\\TKIPP\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj",
         "projectName": "SpecFlowMacrosManager",
-        "projectPath": "E:\\FOI_TRECA_GODINA\\2. semestar\\TKPP\\tkpp24\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj",
-        "packagesPath": "C:\\Users\\For Example John\\.nuget\\packages\\",
-        "outputPath": "E:\\FOI_TRECA_GODINA\\2. semestar\\TKPP\\tkpp24\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\obj\\",
+        "projectPath": "D:\\Chrome Downloads\\TKIPP\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\SpecFlowMacrosManager.csproj",
+        "packagesPath": "C:\\Users\\Vedran\\.nuget\\packages\\",
+        "outputPath": "D:\\Chrome Downloads\\TKIPP\\AcceptanceTests\\SpecFlowMacrosManager\\SpecFlowMacrosManager\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\For Example John\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\Vedran\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -44,6 +40,10 @@
         "net48": {
           "targetAlias": "net48",
           "dependencies": {
+            "Appium.WebDriver": {
+              "target": "Package",
+              "version": "[4.4.5, )"
+            },
             "FluentAssertions": {
               "target": "Package",
               "version": "[6.2.0, )"
@@ -69,7 +69,7 @@
               "version": "[3.9.57, )"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
         }
       }
     }
