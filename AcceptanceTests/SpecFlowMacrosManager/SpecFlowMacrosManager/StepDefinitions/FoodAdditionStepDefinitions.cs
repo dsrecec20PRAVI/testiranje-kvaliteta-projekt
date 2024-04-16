@@ -35,12 +35,12 @@ namespace SpecFlowMacrosManager.StepDefinitions
 
         [Given(@"the user has logged in")]
         public void GivenTheUserHasLoggedIn() {
-            /*
+            
             loginStepDefinitions.WhenILaunchTheApp();
             loginStepDefinitions.WhenILogin();
-            loginStepDefinitions.ThenIShouldSeeTheMainForm();*/
+            loginStepDefinitions.ThenIShouldSeeTheMainForm();
 
-            driver = GuiDriver.GetOrCreateDriver();
+            /*driver = GuiDriver.GetOrCreateDriver();
             var txtEmail = driver.FindElementByAccessibilityId("txtEmail");
             var txtPassword = driver.FindElementByAccessibilityId("txtPassowrd");
 
@@ -48,7 +48,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
             txtPassword.SendKeys("test1234");
 
             var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
-            btnLogin.Click();
+            btnLogin.Click();*/
         }
 
         [Given(@"the user has navigated to the Food section")]
