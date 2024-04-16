@@ -1,32 +1,30 @@
-﻿Feature: FoodAddition
+﻿Feature: Food Addition
 
-A feature for adding food to the database which later on go through verifications.
+  Background:
+    Given the user is logged in
+    And the user has navigated to the Food section
 
-Background: 
-	Given the user is logged in or registered
-	And the user pressed the "Food" button on the tab menu
+  Scenario: Adding food with all details
+    When the user adds new food with all details
+    Then the 'Food' page is opened
+    And the newly added food is displayed in the food list.
 
-Scenario: Adding food to the database as an admin
-	Given the user has pressed the "Add new food" button
-	And the user has input the "Food name" and the "Description"
-	And the user has checked the "Liquid" status
-	When the user pressed the "Add food" button
-	Then the food item has been added to the database
-	And the action buttons of an admin have been shown
+  Scenario: Adding food without providing any details
+    When the user attempts to add new food without providing any details
+    Then the 'Food' page is opened
+    And the newly added food is not displayed in the food list.
 
-Scenario: Adding food to the database as a normal user
-	Given the user has pressed the "Add new food" button
-	And the user has input the "Food name" and the "Description"
-	And the user has checked the "Liquid" status
-	When the user pressed the "Add food" button
-	Then the food item has been added to the database
+  Scenario: Adding food without selecting any items from the dropdown menu
+    When the user attempts to add new food without selecting any items from the dropdown menu
+    Then the 'Food' page is opened
+    And the newly added food is not displayed in the food list.
 
-Scenario: Changing verification statuses as an admin
-	Given the user has selected a food item
-	When the user pressed the "Change verification status" button
-	Then the food's "IsVerified" variable changes it's state to either "True" or "False"
+  Scenario: Adding food with only name and/or description without selecting any items from the dropdown menu
+    When the user attempts to add new food with only name and/or description without selecting any items from the dropdown menu
+    Then the 'Food' page is opened
+    And the newly added food is not displayed in the food list.
 
-Scenario: Deleting seleceted food item as an admin
-	Given the user has selected a food item
-	When the user pressed the "Delete Selected Food" button
-	Then the food item has been removed from the database
+  Scenario: Adding food with non-positive values for dropdown menu items
+    When the user attempts to add new food with non-positive values for dropdown menu items
+    Then the 'Food' page is opened
+    And the newly added food is not displayed in the food list.
