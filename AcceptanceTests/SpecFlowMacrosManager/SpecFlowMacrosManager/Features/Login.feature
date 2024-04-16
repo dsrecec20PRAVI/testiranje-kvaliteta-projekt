@@ -3,5 +3,6 @@
 A feature for logging in
 
 Scenario: Login
-	When I launched the app
-	Then Something
+	When I launch the app
+	And I login
+	Then I should see the MainForm

@@ -1,4 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Appium.Windows;
 using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
@@ -8,10 +10,12 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class LoginStepDefinitions
     {
-        [When(@"I launched the app")]
-        public void WhenILaunchedTheApp()
+        private WindowsDriver<WindowsElement> driver;
+
+        [When(@"I launch the app")]
+        public void WhenILaunchTheApp()
         {
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
             var txtEmail = driver.FindElementByAccessibilityId("txtEmail");
             var txtPassword = driver.FindElementByAccessibilityId("txtPassowrd");
 
@@ -19,12 +23,31 @@ namespace SpecFlowMacrosManager.StepDefinitions
             txtPassword.SendKeys("test1234");
         }
 
-        [Then(@"Something")]
-        public void ThenSomething()
+        [When(@"I login")]
+        public void WhenILogin()
         {
-            var driver = GuiDriver.GetDriver();
             var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
             btnLogin.Click();
+        }
+
+        [Then(@"I should see the MainForm")]
+        public void ThenIShouldSeeTheMainForm()
+        {
+            System.Threading.Thread.Sleep(2000);
+
+            string mainWindowHandle = driver.CurrentWindowHandle;
+
+            foreach (string handle in driver.WindowHandles)
+            {
+                if (handle != mainWindowHandle)
+                {
+                    driver.SwitchTo().Window(handle);
+                    break;
+                }
+            }
+
+            string mainFormTitle = driver.Title;
+            Assert.AreEqual("MainForm", mainFormTitle, "MainForm is not opened with correct title.");
         }
     }
 }
