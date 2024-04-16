@@ -1,4 +1,3 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
@@ -8,8 +7,8 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class LoginStepDefinitions
     {
-        [When(@"I launched the app")]
-        public void WhenILaunchedTheApp()
+        [When(@"the user launches the application")]
+        public void WhenTheUserLaunchesTheApplication()
         {
             var driver = GuiDriver.GetOrCreateDriver();
             var txtEmail = driver.FindElementByAccessibilityId("txtEmail");
@@ -19,12 +18,17 @@ namespace SpecFlowMacrosManager.StepDefinitions
             txtPassword.SendKeys("test1234");
         }
 
-        [Then(@"Something")]
-        public void ThenSomething()
+        [Then(@"the user should see the Log in form")]
+        public void ThenTheUserShouldSeeTheLogInForm()
         {
             var driver = GuiDriver.GetDriver();
             var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
             btnLogin.Click();
+        }
+
+        [AfterScenario]
+        public void CloseApplication() {
+            GuiDriver.Dispose();
         }
     }
 }

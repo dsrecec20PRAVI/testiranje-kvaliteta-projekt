@@ -11,8 +11,8 @@ namespace SpecFlowMacrosManager.StepDefinitions
         public void GivenTheUserHasLaunchedTheApp()
         {
             var loginStepDefinitions = new LoginStepDefinitions();
-            loginStepDefinitions.WhenILaunchedTheApp();
-            loginStepDefinitions.ThenSomething();
+            loginStepDefinitions.WhenTheUserLaunchesTheApplication();
+            loginStepDefinitions.ThenTheUserShouldSeeTheLogInForm();
         }
 
         [Given(@"the user pressed the ""([^""]*)"" button on the tab menu")]

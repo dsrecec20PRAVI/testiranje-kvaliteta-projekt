@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SpecFlowMacrosManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+349650eaa02f3e22395c9021fe612fbdce736104")]
 [assembly: System.Reflection.AssemblyProductAttribute("SpecFlowMacrosManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SpecFlowMacrosManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
