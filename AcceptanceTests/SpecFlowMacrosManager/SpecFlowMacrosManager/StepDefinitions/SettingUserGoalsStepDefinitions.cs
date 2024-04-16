@@ -1,3 +1,4 @@
+using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
 
@@ -130,6 +131,10 @@ namespace SpecFlowMacrosManager.StepDefinitions
         public void GivenTheUserAlreadyHasAnActiveBiometricGoal(string weight)
         {
             throw new PendingStepException();
+        }
+        [AfterScenario]
+        public void CloseApplication() {
+            GuiDriver.Dispose();
         }
     }
 }

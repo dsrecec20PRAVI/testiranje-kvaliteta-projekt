@@ -1,3 +1,4 @@
+using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
 
@@ -64,6 +65,10 @@ namespace SpecFlowMacrosManager.StepDefinitions
         public void WhenTheUserPressesTheButtonUnderTheIntakeGoalp1(string details, string p1)
         {
             throw new PendingStepException();
+        }
+        [AfterScenario]
+        public void CloseApplication() {
+            GuiDriver.Dispose();
         }
     }
 }

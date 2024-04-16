@@ -1,3 +1,4 @@
+using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
 
@@ -82,6 +83,10 @@ namespace SpecFlowMacrosManager.StepDefinitions
         public void WhenTheUserLogsANewBenchPressRecordOfOfWater(string p0)
         {
             throw new PendingStepException();
+        }
+        [AfterScenario]
+        public void CloseApplication() {
+            GuiDriver.Dispose();
         }
     }
 }

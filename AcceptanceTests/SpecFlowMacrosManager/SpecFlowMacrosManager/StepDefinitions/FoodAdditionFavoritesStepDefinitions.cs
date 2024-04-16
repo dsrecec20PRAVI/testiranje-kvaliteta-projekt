@@ -1,3 +1,4 @@
+using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
 
@@ -70,6 +71,10 @@ namespace SpecFlowMacrosManager.StepDefinitions
         public void ThenTheFoodItemIsRemovedFromTheFavoritesInTheDatabase()
         {
             throw new PendingStepException();
+        }
+        [AfterScenario]
+        public void CloseApplication() {
+            GuiDriver.Dispose();
         }
     }
 }

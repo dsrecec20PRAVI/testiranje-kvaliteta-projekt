@@ -96,5 +96,9 @@ namespace SpecFlowMacrosManager.StepDefinitions
         {
             throw new PendingStepException();
         }
+        [AfterScenario]
+        public void CloseApplication() {
+            GuiDriver.Dispose();
+        }
     }
 }
