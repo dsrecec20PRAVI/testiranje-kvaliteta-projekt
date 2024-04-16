@@ -1,58 +1,51 @@
+using OpenQA.Selenium.Appium.Windows;
+using OpenQA.Selenium.Remote;
 using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
+using OpenQA.Selenium.Support.UI;
 
 namespace SpecFlowMacrosManager.StepDefinitions
 {
     [Binding]
     public class CustomerSupportStepDefinitions
     {
-        [Given(@"the user has launched the app")]
-        public void GivenTheUserHasLaunchedTheApp()
+        private WindowsDriver<WindowsElement> driver;
+        private readonly LoginStepDefinitions loginStepDefinitions;
+
+        public CustomerSupportStepDefinitions(LoginStepDefinitions loginStepDefinitions)
         {
-            var loginStepDefinitions = new LoginStepDefinitions();
-            loginStepDefinitions.WhenILaunchedTheApp();
-            loginStepDefinitions.ThenSomething();
+            this.loginStepDefinitions = loginStepDefinitions;
         }
 
-        [Given(@"the user pressed the ""([^""]*)"" button on the tab menu")]
-        public void GivenTheUserPressedTheButtonOnTheTabMenu(string profile)
+        [Given(@"the user is logged in")]
+        public void GivenTheUserIsLoggedIn()
         {
-            var driver = GuiDriver.GetDriver();
-
-            string xpath = $"//*[contains(@stackPanelProfile, '{profile}')]";
-
-            var btnProfile = driver.FindElementByXPath(xpath);
-
-            btnProfile.Click();
+            loginStepDefinitions.WhenILaunchTheApp();
+            loginStepDefinitions.WhenILogin();
+            loginStepDefinitions.ThenIShouldSeeTheMainForm();
         }
 
-        [Given(@"the user pressed the second icon at the top bar of the ""([^""]*)"" tab")]
-        public void GivenTheUserPressedTheSecondIconAtTheTopBarOfTheTab(string profile)
+        [Given(@"the user has navigated to the Profile section")]
+        public void GivenTheUserHasNavigatedToTheProfileSection()
         {
-            var driver = GuiDriver.GetDriver();
+            driver = GuiDriver.GetDriver();
 
-            string imageSource = "pack://application:,,,/PresentationLayerWPF;component/Resources/icon_customer_support.png";
+            var stackPanelProfile = driver.FindElementByAccessibilityId("imgProfile");
 
-            string xpath = $"//Image[@Source='{imageSource}']";
+            stackPanelProfile.Click();
+        }
 
-            var btnCustomerSupport = driver.FindElementByXPath(xpath);
-
-            btnCustomerSupport.Click();
+        [Given(@"the user has clicked the second icon in the Profile section")]
+        public void GivenTheUserHasClickedTheSecondIconInTheProfileSection()
+        {
+            throw new PendingStepException();
         }
 
         [When(@"the user presses an email of ""([^""]*)"" type")]
         public void WhenTheUserPressesAnEmailOfType(string p0)
         {
-            var driver = GuiDriver.GetDriver();
-
-            string email = "dblazevic21@student.foi.hr";
-
-            string xpath = $"//TextBlock[descendant::Hyperlink[text()='{email}']]";
-
-            var emailPress = driver.FindElementByXPath(xpath);
-
-            emailPress.Click();
+            throw new PendingStepException();
         }
 
         [When(@"the user selects a mail provider")]
