@@ -96,7 +96,7 @@ namespace SpecFlowMacrosManager.Features
 #line 3
   #line hidden
 #line 4
-    testRunner.Given("the user is logged in", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+    testRunner.Given("the user has logged in", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 5
     testRunner.And("the user has navigated to the Food section", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");

@@ -11,12 +11,12 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class FoodAdditionStepDefinitions
     {
-       // private WindowsDriver<WindowsElement> driver;
-       // private readonly LoginStepDefinitions loginStepDefinitions;
+        private WindowsDriver<WindowsElement> driver;
+        private readonly LoginStepDefinitions loginStepDefinitions;
         private string randomFoodName;
 
         public FoodAdditionStepDefinitions(LoginStepDefinitions loginStepDefinitions) {
-            //this.loginStepDefinitions = loginStepDefinitions;
+            this.loginStepDefinitions = loginStepDefinitions;
         }
         private void CloseApp() {
             Process[] processes = Process.GetProcessesByName("PresentationLayerWPF");
@@ -33,38 +33,47 @@ namespace SpecFlowMacrosManager.StepDefinitions
               .Select(s => s[random.Next(s.Length)]).ToArray());
         }
 
-        [Given(@"the user is logged in")]
-        public void GivenTheUserIsLoggedIn() {
+        [Given(@"the user has logged in")]
+        public void GivenTheUserHasLoggedIn() {
             /*
             loginStepDefinitions.WhenILaunchTheApp();
             loginStepDefinitions.WhenILogin();
             loginStepDefinitions.ThenIShouldSeeTheMainForm();*/
 
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
             var txtEmail = driver.FindElementByAccessibilityId("txtEmail");
             var txtPassword = driver.FindElementByAccessibilityId("txtPassowrd");
 
             txtEmail.SendKeys("ghorvat@gmail.com");
             txtPassword.SendKeys("test1234");
-            driver.Dispose();
+
+            var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
+            btnLogin.Click();
         }
 
         [Given(@"the user has navigated to the Food section")]
         public void GivenTheUserHasNavigatedToTheFoodSection()
         {
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            string mainWindowHandle = driver.CurrentWindowHandle;
+
+            foreach (string handle in driver.WindowHandles) {
+                if (handle != mainWindowHandle) {
+                    driver.SwitchTo().Window(handle);
+                    break;
+                }
+            }
 
             var stackPanelProfile = driver.FindElementByAccessibilityId("imgFood");
 
             stackPanelProfile.Click();
-
-            driver.Dispose();
         }
 
         [When(@"the user adds new food with all details")]
         public void WhenTheUserAddsNewFoodWithAllDetails()
         {
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
             
             var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
             btnAddNewFood.Click();
@@ -81,14 +90,12 @@ namespace SpecFlowMacrosManager.StepDefinitions
 
             var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
             btnAddFood.Click();
-
-            driver.Dispose();
         }
 
         [Then(@"the '([^']*)' page is opened")]
         public void ThenThePageIsOpened(string food)
         {
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
 
             var stackPanelProfile = driver.FindElementByAccessibilityId("imgFood");
 
@@ -99,14 +106,12 @@ namespace SpecFlowMacrosManager.StepDefinitions
             var dgFood = driver.FindElementByAccessibilityId("dgFood");
 
             Assert.IsTrue(dgFood.Displayed, "The 'Food' page is not opened.");
-
-            driver.Dispose();
         }
 
         [Then(@"the newly added food is displayed in the food list\.")]
         public void ThenTheNewlyAddedFoodIsDisplayedInTheFoodList_()
         {
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
 
             var dgFood = driver.FindElementByAccessibilityId("dgFood");
 
@@ -120,8 +125,6 @@ namespace SpecFlowMacrosManager.StepDefinitions
             }
 
             Assert.IsTrue(isFoodDisplayed, "The newly added food is not displayed in the food list.");
-
-            driver.Dispose();
         }
 
         [When(@"the user attempts to add new food without providing any details")]

@@ -1,7 +1,7 @@
 ﻿Feature: Food Addition
 
   Background:
-    Given the user is logged in
+    Given the user has logged in
     And the user has navigated to the Food section
 
   Scenario: Adding food with all details
