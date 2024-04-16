@@ -61,7 +61,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
         }
 
         [Then(@"a ""([^""]*)"" error message should appear")]
-        public void ThenAErrorMessageShouldAppear(string p0)
+        public void aThenAErrorMessageShouldAppear(string p0)
         {
             throw new PendingStepException();
         }
@@ -85,7 +85,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
         }
 
         [When(@"the user enter ""([^""]*)"" into the input boxes")]
-        public void WhenTheUserEnterIntoTheInputBoxes(string p0)
+        public void aWhenTheUserEnterIntoTheInputBoxes(string p0)
         {
             throw new PendingStepException();
         }
@@ -115,7 +115,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
         }
 
         [When(@"the user enters the following data: ""([^""]*)"", ""([^""]*)"", ""([^""]*)"", ""([^""]*)"" into the biometric goal form")]
-        public void WhenTheUserEntersTheFollowingDataIntoTheBiometricGoalForm(string weight, string p1, string p2, string p3)
+        public void aWhenTheUserEntersTheFollowingDataIntoTheBiometricGoalForm(string weight, string p1, string p2, string p3)
         {
             throw new PendingStepException();
         }

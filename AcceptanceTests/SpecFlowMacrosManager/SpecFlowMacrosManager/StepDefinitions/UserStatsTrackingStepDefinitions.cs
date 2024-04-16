@@ -37,7 +37,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
         }
 
         [Given(@"the user has no active ""([^""]*)"" intake goal")]
-        public void GivenTheUserHasNoActiveIntakeGoal(string p0)
+        public void aGivenTheUserHasNoActiveIntakeGoal(string p0)
         {
             throw new PendingStepException();
         }
