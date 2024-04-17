@@ -1,5 +1,9 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium.Appium.Windows;
 using SpecFlowMacrosManager.Support;
 using System;
+using System.Diagnostics;
+using System.Linq;
 using TechTalk.SpecFlow;
 
 namespace SpecFlowMacrosManager.StepDefinitions
@@ -7,74 +11,189 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class FoodAdditionStepDefinitions
     {
-        [Given(@"the user is logged in or registered")]
-        public void GivenTheUserIsLoggedInOrRegistered()
-        {
-            throw new PendingStepException();
+        private WindowsDriver<WindowsElement> driver;
+        private readonly LoginStepDefinitions loginStepDefinitions;
+        private string randomFoodName;
+
+        public FoodAdditionStepDefinitions(LoginStepDefinitions loginStepDefinitions) {
+            this.loginStepDefinitions = loginStepDefinitions;
+        }
+        private void CloseApp() {
+            Process[] processes = Process.GetProcessesByName("PresentationLayerWPF");
+            foreach (Process process in processes) {
+                process.Kill();
+            }
+        }
+        static string GenerateRandomString(int length) {            
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+            Random random = new Random();
+
+            return new string(Enumerable.Repeat(chars, length)
+              .Select(s => s[random.Next(s.Length)]).ToArray());
         }
 
-        [Given(@"the user pressed the ""([^""]*)"" button on the tab menu")]
-        public void GivenTheUserPressedTheButtonOnTheTabMenu(string food)
-        {
-            throw new PendingStepException();
+        [Given(@"the user has logged in")]
+        public void GivenTheUserHasLoggedIn() {
+            
+            loginStepDefinitions.WhenILaunchTheApp();
+            loginStepDefinitions.WhenILogin();
+            loginStepDefinitions.ThenIShouldSeeTheMainForm();
+
+            /*driver = GuiDriver.GetOrCreateDriver();
+            var txtEmail = driver.FindElementByAccessibilityId("txtEmail");
+            var txtPassword = driver.FindElementByAccessibilityId("txtPassowrd");
+
+            txtEmail.SendKeys("ghorvat@gmail.com");
+            txtPassword.SendKeys("test1234");
+
+            var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
+            btnLogin.Click();*/
         }
 
-        [Given(@"the user has pressed the ""([^""]*)"" button")]
-        public void GivenTheUserHasPressedTheButton(string add)
+        [Given(@"the user has navigated to the Food section")]
+        public void GivenTheUserHasNavigatedToTheFoodSection()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            string mainWindowHandle = driver.CurrentWindowHandle;
+
+            foreach (string handle in driver.WindowHandles) {
+                if (handle != mainWindowHandle) {
+                    driver.SwitchTo().Window(handle);
+                    break;
+                }
+            }
+
+            var stackPanelProfile = driver.FindElementByAccessibilityId("imgFood");
+
+            stackPanelProfile.Click();
         }
 
-        [Given(@"the user has input the ""([^""]*)"" and the ""([^""]*)""")]
-        public void GivenTheUserHasInputTheAndThe(string foodName, string description)
+        [When(@"the user adds new food with all details")]
+        public void WhenTheUserAddsNewFoodWithAllDetails()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+            
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var btnAddTrackedItem = driver.FindElementByAccessibilityId("btnAddTrackedItem");
+            btnAddTrackedItem.Click();
+
+            var txtTrackedItemAmount = driver.FindElementByAccessibilityId("txtTrackedItemAmount");
+            txtTrackedItemAmount.SendKeys("10");
+
+            var txtFoodName = driver.FindElementByAccessibilityId("txtFoodName");
+            randomFoodName = GenerateRandomString(10);
+            txtFoodName.SendKeys(randomFoodName);
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
 
-        [Given(@"the user has checked the ""([^""]*)"" status")]
-        public void GivenTheUserHasCheckedTheStatus(string liquid)
+        [Then(@"the '([^']*)' page is opened")]
+        public void ThenThePageIsOpened(string food)
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var stackPanelProfile = driver.FindElementByAccessibilityId("imgFood");
+
+            stackPanelProfile.Click();
+
+            System.Threading.Thread.Sleep(2000);
+
+            var dgFood = driver.FindElementByAccessibilityId("dgFood");
+
+            Assert.IsTrue(dgFood.Displayed, "The 'Food' page is not opened.");
         }
 
-        [When(@"the user pressed the ""([^""]*)"" button")]
-        public void WhenTheUserPressedTheButton(string add)
+        [Then(@"the newly added food is displayed in the food list\.")]
+        public void ThenTheNewlyAddedFoodIsDisplayedInTheFoodList_()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var dgFood = driver.FindElementByAccessibilityId("dgFood");
+
+            bool isFoodDisplayed = false;
+            foreach (var cell in dgFood.FindElementsByClassName("DataGridCell")) {
+                if (cell.Text == randomFoodName)
+                {
+                    isFoodDisplayed = true;
+                    break;
+                }
+            }
+
+            Assert.IsTrue(isFoodDisplayed, "The newly added food is not displayed in the food list.");
         }
 
-        [Then(@"the food item has been added to the database")]
-        public void ThenTheFoodItemHasBeenAddedToTheDatabase()
+        [When(@"the user attempts to add new food without providing any details")]
+        public void WhenTheUserAttemptsToAddNewFoodWithoutProvidingAnyDetails()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
 
-        [Then(@"the action buttons of an admin have been shown")]
-        public void ThenTheActionButtonsOfAnAdminHaveBeenShown()
+        [Then(@"the newly added food is not displayed in the food list\.")]
+        public void ThenTheNewlyAddedFoodIsNotDisplayedInTheFoodList_()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var dgFood = driver.FindElementByAccessibilityId("dgFood");
+
+            bool isFoodDisplayed = false;
+            foreach (var cell in dgFood.FindElementsByClassName("DataGridCell")) {
+                if (cell.Text == randomFoodName) {
+                    isFoodDisplayed = true;
+                    break;
+                }
+            }
+
+            Assert.IsTrue(!isFoodDisplayed, "The newly added food is not displayed in the food list.");
         }
 
-        [Given(@"the user has selected a food item")]
-        public void GivenTheUserHasSelectedAFoodItem()
+        [When(@"the user attempts to add new food without selecting any items from the dropdown menu")]
+        public void WhenTheUserAttemptsToAddNewFoodWithoutSelectingAnyItemsFromTheDropdownMenu()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var txtFoodName = driver.FindElementByAccessibilityId("txtFoodName");
+            randomFoodName = GenerateRandomString(10);
+            txtFoodName.SendKeys(randomFoodName);
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
 
-        [Then(@"the food'([^']*)'s state to either ""([^""]*)"" or ""([^""]*)""")]
-        public void ThenTheFoodsStateToEitherOr(string isVerified, bool @true, bool @false)
-        {
-            throw new PendingStepException();
-        }
 
-        [Then(@"the food item has been removed from the database")]
-        public void ThenTheFoodItemHasBeenRemovedFromTheDatabase()
+        [When(@"the user attempts to add new food with non-positive values for dropdown menu items")]
+        public void WhenTheUserAttemptsToAddNewFoodWithNon_PositiveValuesForDropdownMenuItems()
         {
-            throw new PendingStepException();
-        }
-        [AfterScenario]
-        public void CloseApplication() {
-            GuiDriver.Dispose();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var btnAddTrackedItem = driver.FindElementByAccessibilityId("btnAddTrackedItem");
+            btnAddTrackedItem.Click();
+
+            var txtTrackedItemAmount = driver.FindElementByAccessibilityId("txtTrackedItemAmount");
+            txtTrackedItemAmount.SendKeys("-10");
+
+            var txtFoodName = driver.FindElementByAccessibilityId("txtFoodName");
+            randomFoodName = GenerateRandomString(10);
+            txtFoodName.SendKeys(randomFoodName);
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
     }
 }
