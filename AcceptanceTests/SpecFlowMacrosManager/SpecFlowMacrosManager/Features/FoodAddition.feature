@@ -3,8 +3,7 @@
 A feature for adding food to the database which later on go through verifications.
 
 Background: 
-	Given the user is logged in or registered
-	And the user pressed the "Food" button on the tab menu
+	Given the user pressed the "Food" button on the tab menu
 
 Scenario: Adding food to the database as an admin
 	Given the user has pressed the "Add new food" button

@@ -1,4 +1,4 @@
-﻿using OpenQA.Selenium.Appium.Windows;
+using OpenQA.Selenium.Appium.Windows;
 using OpenQA.Selenium.Appium;
 using System;
 

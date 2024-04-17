@@ -3,5 +3,6 @@
 A feature for logging in
 
 Scenario: Login
-	When the user launches the application
-	Then the user should see the Log in form
+	When I launch the app
+	And I login
+	Then I should see the MainForm

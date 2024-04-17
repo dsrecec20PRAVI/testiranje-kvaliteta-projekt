@@ -5,8 +5,7 @@ I want to be shown a graph of my inputs
 I want to be shown an analysis of my goal 
 
 Background: 
-	Given the user is logged in
-	And the user is currently at the "Add goals" page
+	Given the user is currently at the "Add goals" page
 
 Scenario: Stats of a newly made intake goal
 	Given the user has no active "Water" intake goal

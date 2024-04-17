@@ -3,8 +3,7 @@
 A feature for adding food to favorites and configuring them. It is possible to filter favorites
 
 Background: 
-	Given the user is logged in or registered
-	And the user pressed the "Food" button on the tab menu
+	Given the user pressed the "Food" button on the tab menu
 
 Scenario: Adding food to favorites
 	When the user has selected a food item from the table

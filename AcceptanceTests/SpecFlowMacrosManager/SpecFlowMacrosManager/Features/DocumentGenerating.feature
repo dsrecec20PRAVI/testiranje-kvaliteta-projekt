@@ -3,8 +3,7 @@ As a user
 I want ot be able to export my logs as a .csv document
 
 Background: 
-	Given the user is logged in
-	And the user has a data set of "Water" intake logs
+	Given the user has a data set of "Water" intake logs
 	And the user has a data set of "Bench press" biometric logs
 	And the user is currently at the "Goals" page
 
