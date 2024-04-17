@@ -1,4 +1,3 @@
-using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
 
@@ -7,12 +6,6 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class FoodAdditionFavoritesStepDefinitions
     {
-        [Given(@"the user is logged in or registered")]
-        public void GivenTheUserIsLoggedInOrRegistered()
-        {
-            throw new PendingStepException();
-        }
-
         [Given(@"the user pressed the ""([^""]*)"" button on the tab menu")]
         public void GivenTheUserPressedTheButtonOnTheTabMenu(string food)
         {
@@ -25,8 +18,8 @@ namespace SpecFlowMacrosManager.StepDefinitions
             throw new PendingStepException();
         }
 
-        [When(@"the user has pressed the ""([^""]*)"" button")]
-        public void WhenTheUserHasPressedTheAddButton(string add)
+        [When(@"the user has pressed the Add selected to Favorites button")]
+        public void WhenTheUserHasPressedTheAddSelectedToFavoritesButton()
         {
             throw new PendingStepException();
         }
@@ -38,7 +31,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
         }
 
         [Then(@"the button ""([^""]*)"" turns into ""([^""]*)""")]
-        public void ThenTheButtonTurnsInto(string add, string remove)
+        public void ThenTheButtonTurnsInto(string p0, string p1)
         {
             throw new PendingStepException();
         }
@@ -49,8 +42,8 @@ namespace SpecFlowMacrosManager.StepDefinitions
             throw new PendingStepException();
         }
 
-        [When(@"the user has pressed the ""([^""]*)"" button")]
-        public void WhenTheUserHasPressedTheFavoritesButton(string favorites)
+        [When(@"the user has pressed the Favorites button")]
+        public void WhenTheUserHasPressedTheFavoritesButton()
         {
             throw new PendingStepException();
         }
@@ -62,7 +55,13 @@ namespace SpecFlowMacrosManager.StepDefinitions
         }
 
         [Then(@"the user has the option to press ""([^""]*)"" button")]
-        public void ThenTheUserHasTheOptionToPressButton(string clear)
+        public void ThenTheUserHasTheOptionToPressButton(string p0)
+        {
+            throw new PendingStepException();
+        }
+
+        [When(@"the user has pressed the Remove selected from favorites button")]
+        public void WhenTheUserHasPressedTheRemoveSelectedFromFavoritesButton()
         {
             throw new PendingStepException();
         }
@@ -71,10 +70,6 @@ namespace SpecFlowMacrosManager.StepDefinitions
         public void ThenTheFoodItemIsRemovedFromTheFavoritesInTheDatabase()
         {
             throw new PendingStepException();
-        }
-        [AfterScenario]
-        public void CloseApplication() {
-            GuiDriver.Dispose();
         }
     }
 }
