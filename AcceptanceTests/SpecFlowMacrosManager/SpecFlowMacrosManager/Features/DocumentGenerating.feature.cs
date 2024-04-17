@@ -96,7 +96,7 @@ namespace SpecFlowMacrosManager.Features
 #line 5
 #line hidden
 #line 6
- testRunner.Given("the user has a data set of \"Water\" intake logs", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+ testRunner.Given("the user has a data set of Water intake logs", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 7
  testRunner.And("the user has a data set of \"Bench press\" biometric logs", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
