@@ -21,7 +21,6 @@ namespace SpecFlowMacrosManager.StepDefinitions
 
             txtEmail.SendKeys("ghorvat@gmail.com");
             txtPassword.SendKeys("test1234");
-            //driver.Dispose();
         }
 
         [When(@"I login")]

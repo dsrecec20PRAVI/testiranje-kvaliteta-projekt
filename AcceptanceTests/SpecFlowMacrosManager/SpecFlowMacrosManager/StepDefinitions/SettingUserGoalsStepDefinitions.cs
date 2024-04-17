@@ -45,7 +45,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
 
             txtName.SendKeys("Ime");
             txtLastname.SendKeys("Prey");
-            txtDateofbirth.SendKeys("21/12/2000");
+            txtDateofbirth.SendKeys("10/10/2000");
             txtHeight.SendKeys("175");
             txtWeight.SendKeys("80");
 
@@ -93,7 +93,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
         {
             var driver = GuiDriver.GetDriver();
 
-            var btnAddBiometricGoal = driver.FindElementByAccessibilityId("Add biometric goal");
+            var btnAddBiometricGoal = driver.FindElementByAccessibilityId("btnAddBiometricGoal");
             btnAddBiometricGoal.Click();
         }
 
@@ -183,7 +183,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
 
             var dpIntakeGoalDate = driver.FindElementByAccessibilityId("dpIntakeGoalDate");
 
-            dpIntakeGoalDate.SendKeys("25/12/2022");
+            dpIntakeGoalDate.SendKeys("10/10/2022");
         }
 
         [Then(@"a You can only choose future dates error message should appear on the intake goal form")]
@@ -205,7 +205,7 @@ namespace SpecFlowMacrosManager.StepDefinitions
 
             var dpBiometricGoalDate = driver.FindElementByAccessibilityId("dpBiometricGoalDate");
 
-            dpBiometricGoalDate.SendKeys("25/12/2022");
+            dpBiometricGoalDate.SendKeys("10/10/2022");
         }
 
 
