@@ -1,3 +1,6 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Appium.Windows;
 using SpecFlowMacrosManager.Support;
 using System;
 using TechTalk.SpecFlow;
@@ -7,10 +10,12 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class LoginStepDefinitions
     {
-        [When(@"the user launches the application")]
-        public void WhenTheUserLaunchesTheApplication()
+        private WindowsDriver<WindowsElement> driver;
+
+        [When(@"I launch the app")]
+        public void WhenILaunchTheApp()
         {
-            var driver = GuiDriver.GetOrCreateDriver();
+            driver = GuiDriver.GetOrCreateDriver();
             var txtEmail = driver.FindElementByAccessibilityId("txtEmail");
             var txtPassword = driver.FindElementByAccessibilityId("txtPassowrd");
 
@@ -18,17 +23,31 @@ namespace SpecFlowMacrosManager.StepDefinitions
             txtPassword.SendKeys("test1234");
         }
 
-        [Then(@"the user should see the Log in form")]
-        public void ThenTheUserShouldSeeTheLogInForm()
+        [When(@"I login")]
+        public void WhenILogin()
         {
-            var driver = GuiDriver.GetDriver();
             var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
             btnLogin.Click();
         }
 
-        [AfterScenario]
-        public void CloseApplication() {
-            GuiDriver.Dispose();
+        [Then(@"I should see the MainForm")]
+        public void ThenIShouldSeeTheMainForm()
+        {
+            System.Threading.Thread.Sleep(2000);
+
+            string mainWindowHandle = driver.CurrentWindowHandle;
+
+            foreach (string handle in driver.WindowHandles)
+            {
+                if (handle != mainWindowHandle)
+                {
+                    driver.SwitchTo().Window(handle);
+                    break;
+                }
+            }
+
+            string mainFormTitle = driver.Title;
+            Assert.AreEqual("MainForm", mainFormTitle, "MainForm is not opened with correct title.");
         }
     }
 }

@@ -51,7 +51,7 @@
                                                         <DockPanel DockPanel.Dock="Top">
                                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0 0 30 0">
                                                                 <TextBlock Margin="0 10 0 0"  Text="Today: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
-                                                                <TextBlock Margin="0 10 0 0" Text="{Binding IntakeAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                                <TextBlock x:Name="txtAmount" Margin="0 10 0 0" Text="{Binding IntakeAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
                                                                 <TextBlock Margin="0 10 0 0"  Text="{Binding IntakeGoals.TrackedItem.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
 
                                                                 <TextBlock Margin="0 10 0 0"  Text=" / " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
@@ -114,7 +114,7 @@
                                                         <TextBlock Margin="0 10 0 0" Text="{Binding BiometricsGoals.Biometric.name}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
 
                                                         <TextBlock Margin="0 10 0 0"  Text=": " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
-                                                        <TextBlock Margin="0 10 0 0" Text="{Binding BiometricsAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
+                                                        <TextBlock x:Name="txtBiometrics" Margin="0 10 0 0" Text="{Binding BiometricsAmount}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
                                                         <TextBlock Margin="0 10 0 0"  Text="{Binding BiometricsGoals.Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
 
                                                         <TextBlock Margin="0 10 0 0"  Text=" / " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>

@@ -7,12 +7,6 @@ namespace SpecFlowMacrosManager.StepDefinitions
     [Binding]
     public class DocumentGeneratingStepDefinitions
     {
-        [Given(@"the user is logged in")]
-        public void GivenTheUserIsLoggedIn()
-        {
-            throw new PendingStepException();
-        }
-
         [Given(@"the user has a data set of ""([^""]*)"" intake logs")]
         public void GivenTheUserHasADataSetOfIntakeLogs(string water)
         {

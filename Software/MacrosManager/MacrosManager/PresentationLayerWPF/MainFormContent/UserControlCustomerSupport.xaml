@@ -38,7 +38,7 @@
                         <TextBlock FontSize="13" Text="If there are any questions, contact us on our personal mails!" TextAlignment="Center" TextWrapping="Wrap" Margin="10 0 10 0" Foreground="#20bec8"/>
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Bottom">
-                        <TextBlock TextAlignment="Center">
+                        <TextBlock x:Name="txtDuje" TextAlignment="Center">
                             <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="mailto:dblazevic21@student.foi.hr?subject=Help&amp;body=Dear" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
                                 dblazevic21@student.foi.hr
                             </Hyperlink>
@@ -84,7 +84,7 @@
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock>
-                            <Hyperlink MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="tel:+38597333****" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
+                            <Hyperlink x:Name="PhoneNumber" MouseLeave="Hyperlink_MouseLeave" MouseEnter="Hyperlink_MouseEnter" NavigateUri="tel:+38597333****" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#20bec8" FontSize="10">
                                 +385 97 333 ****
                             </Hyperlink>
                         </TextBlock>
