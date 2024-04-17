@@ -28,7 +28,7 @@ namespace SpecFlowMacrosManager.Support
             {
                 var options = new AppiumOptions();
                 /*options.AddAdditionalCapability("app", @"C:\Users\Korisnik\AppData\Local\Apps\2.0\7XKWH9Q0.HPJ\Z8CNW6ZQ.80M\pres..tion_4b793e63091cb86d_0001.0000_6dce3f512cfbe31b\PresentationLayerWPF.exe");*/
-                options.AddAdditionalCapability("app", @"C:\Users\Korisnik\source\repos\tkipp24-projects-vdraganic-dblazevic-mcrnolate-dsrecec\Software\MacrosManager\MacrosManager\PresentationLayerWPF\bin\Debug\PresentationLayerWPF.exe");
+                options.AddAdditionalCapability("app", @"C:\MacrosManager\PresentationLayerWPF.exe");
             driver = new WindowsDriver<WindowsElement>(new Uri("http://127.0.0.1:4723"), options);
                 driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(5);
                 return driver;
