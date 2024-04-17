@@ -55,6 +55,17 @@ namespace SpecFlowMacrosManager.StepDefinitions
         {
             driver = GuiDriver.GetDriver();
 
+            string mainWindowHandle = driver.CurrentWindowHandle;
+
+            foreach (string handle in driver.WindowHandles)
+            {
+                if (handle != mainWindowHandle)
+                {
+                    driver.SwitchTo().Window(handle);
+                    break;
+                }
+            }
+
             var imageCustomerSupport = driver.FindElementByAccessibilityId("CustomerSupport");
 
             imageCustomerSupport.Click();
