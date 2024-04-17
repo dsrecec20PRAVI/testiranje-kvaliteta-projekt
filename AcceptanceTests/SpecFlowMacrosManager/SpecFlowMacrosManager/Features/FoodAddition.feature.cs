@@ -237,15 +237,13 @@ namespace SpecFlowMacrosManager.Features
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Adding food with only name and/or description without selecting any items from th" +
-            "e dropdown menu")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Adding food with non-positive values for dropdown menu items")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "Food Addition")]
-        public virtual void AddingFoodWithOnlyNameAndOrDescriptionWithoutSelectingAnyItemsFromTheDropdownMenu()
+        public virtual void AddingFoodWithNon_PositiveValuesForDropdownMenuItems()
         {
             string[] tagsOfScenario = ((string[])(null));
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Adding food with only name and/or description without selecting any items from th" +
-                    "e dropdown menu", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
+            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Adding food with non-positive values for dropdown menu items", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 22
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -270,58 +268,13 @@ namespace SpecFlowMacrosManager.Features
   this.FeatureBackground();
 #line hidden
 #line 23
-    testRunner.When("the user attempts to add new food with only name and/or description without selec" +
-                        "ting any items from the dropdown menu", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+    testRunner.When("the user attempts to add new food with non-positive values for dropdown menu item" +
+                        "s", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 24
     testRunner.Then("the \'Food\' page is opened", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
 #line 25
-    testRunner.And("the newly added food is not displayed in the food list.", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line hidden
-            }
-            this.ScenarioCleanup();
-        }
-        
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Adding food with non-positive values for dropdown menu items")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "Food Addition")]
-        public virtual void AddingFoodWithNon_PositiveValuesForDropdownMenuItems()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Adding food with non-positive values for dropdown menu items", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 27
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            bool isScenarioIgnored = default(bool);
-            bool isFeatureIgnored = default(bool);
-            if ((tagsOfScenario != null))
-            {
-                isScenarioIgnored = tagsOfScenario.Where(__entry => __entry != null).Where(__entry => String.Equals(__entry, "ignore", StringComparison.CurrentCultureIgnoreCase)).Any();
-            }
-            if ((this._featureTags != null))
-            {
-                isFeatureIgnored = this._featureTags.Where(__entry => __entry != null).Where(__entry => String.Equals(__entry, "ignore", StringComparison.CurrentCultureIgnoreCase)).Any();
-            }
-            if ((isScenarioIgnored || isFeatureIgnored))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                this.ScenarioStart();
-#line 3
-  this.FeatureBackground();
-#line hidden
-#line 28
-    testRunner.When("the user attempts to add new food with non-positive values for dropdown menu item" +
-                        "s", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
-#line hidden
-#line 29
-    testRunner.Then("the \'Food\' page is opened", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
-#line hidden
-#line 30
     testRunner.And("the newly added food is not displayed in the food list.", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
             }

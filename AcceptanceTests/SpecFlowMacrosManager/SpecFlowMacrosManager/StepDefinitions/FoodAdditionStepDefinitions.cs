@@ -130,31 +130,70 @@ namespace SpecFlowMacrosManager.StepDefinitions
         [When(@"the user attempts to add new food without providing any details")]
         public void WhenTheUserAttemptsToAddNewFoodWithoutProvidingAnyDetails()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
 
         [Then(@"the newly added food is not displayed in the food list\.")]
         public void ThenTheNewlyAddedFoodIsNotDisplayedInTheFoodList_()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var dgFood = driver.FindElementByAccessibilityId("dgFood");
+
+            bool isFoodDisplayed = false;
+            foreach (var cell in dgFood.FindElementsByClassName("DataGridCell")) {
+                if (cell.Text == randomFoodName) {
+                    isFoodDisplayed = true;
+                    break;
+                }
+            }
+
+            Assert.IsTrue(!isFoodDisplayed, "The newly added food is not displayed in the food list.");
         }
 
         [When(@"the user attempts to add new food without selecting any items from the dropdown menu")]
         public void WhenTheUserAttemptsToAddNewFoodWithoutSelectingAnyItemsFromTheDropdownMenu()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var txtFoodName = driver.FindElementByAccessibilityId("txtFoodName");
+            randomFoodName = GenerateRandomString(10);
+            txtFoodName.SendKeys(randomFoodName);
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
 
-        [When(@"the user attempts to add new food with only name and/or description without selecting any items from the dropdown menu")]
-        public void WhenTheUserAttemptsToAddNewFoodWithOnlyNameAndOrDescriptionWithoutSelectingAnyItemsFromTheDropdownMenu()
-        {
-            throw new PendingStepException();
-        }
 
         [When(@"the user attempts to add new food with non-positive values for dropdown menu items")]
         public void WhenTheUserAttemptsToAddNewFoodWithNon_PositiveValuesForDropdownMenuItems()
         {
-            throw new PendingStepException();
+            driver = GuiDriver.GetOrCreateDriver();
+
+            var btnAddNewFood = driver.FindElementByAccessibilityId("btnAddNewFood");
+            btnAddNewFood.Click();
+
+            var btnAddTrackedItem = driver.FindElementByAccessibilityId("btnAddTrackedItem");
+            btnAddTrackedItem.Click();
+
+            var txtTrackedItemAmount = driver.FindElementByAccessibilityId("txtTrackedItemAmount");
+            txtTrackedItemAmount.SendKeys("-10");
+
+            var txtFoodName = driver.FindElementByAccessibilityId("txtFoodName");
+            randomFoodName = GenerateRandomString(10);
+            txtFoodName.SendKeys(randomFoodName);
+
+            var btnAddFood = driver.FindElementByAccessibilityId("btnAddFood");
+            btnAddFood.Click();
         }
     }
 }
