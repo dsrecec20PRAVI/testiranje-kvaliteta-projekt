@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PresentationLayerWPF", "Pre
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "MacrosManager", "MacrosManager\MacrosManager.vdproj", "{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MacrosManagerTests", "MacrosManagerTests\MacrosManagerTests.csproj", "{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,14 @@ Global
 		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Debug|x86.ActiveCfg = Debug
 		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Release|Any CPU.ActiveCfg = Release
 		{55FAB908-6084-4BCD-9A1A-55A7F26ADD61}.Release|x86.ActiveCfg = Release
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Debug|x86.Build.0 = Debug|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|x86.ActiveCfg = Release|Any CPU
+		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
