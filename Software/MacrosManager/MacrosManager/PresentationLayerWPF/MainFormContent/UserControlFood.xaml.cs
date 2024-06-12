@@ -142,56 +142,37 @@ namespace PresentationLayerWPF.MainFormContent
             MainFormGuiManager.SetMainFormContent(new UserControlAddFood());
         }
 
-        private void btnAddToIntakeLog_Click(object sender, RoutedEventArgs e)
-        {
-            bool success = true;
-            try
-            {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    if (double.TryParse(txtAmount.Text, out double amount) && amount > 0)
-                    {
-                        IntakeLogService intakeLogService = new IntakeLogService();
-                        var idUser = LoggedUserSingleton.Instance.User.id;
-                        IntakeLog intakeLogEntry = new IntakeLog
-                        {
-                            idFood = selectedFood.id,
-                            amount = (decimal)amount,
-                            idIntakeType = 1,
-                            idUser = idUser,
-                            intakeTime = DateTime.Now
-                        };
-
-                        intakeLogService.Add(intakeLogEntry);
-
+        private void btnAddToIntakeLog_Click(object sender, RoutedEventArgs e) {
+            try {
+                if (dgFood.SelectedItem is FoodModel selectedFood) {
+                    if (double.TryParse(txtAmount.Text, out double amount) && amount > 0) {
+                        AddFoodToIntakeLog(selectedFood, amount);
+                        MessageBox.Show("Successfully added food to intake log.", "Food added to intake log", MessageBoxButton.OK, MessageBoxImage.Information);
                         txtAmount.Text = string.Empty;
-                    }
-                    else
-                    {
+                        LoadData();
+                    } else {
                         MessageBox.Show("Please enter a valid positive number for the amount.", "Invalid Amount", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        success = false;
                     }
-                }
-                else
-                {
+                } else {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    success = false;
                 }
-                if (success)
-                    MessageBox.Show("Successfully added food to intake log.", "Food added to intake log", MessageBoxButton.OK, MessageBoxImage.Information);
+            } catch (IntakeLogServiceException ex) {
+                MessageBox.Show(ex.Message);
             }
-            catch (IntakeLogServiceException mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            catch (Exception mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            if (success)
-            {
-                LoadData();
-            }
+        }
+
+        private void AddFoodToIntakeLog(FoodModel selectedFood, double amount) {
+            IntakeLogService intakeLogService = new IntakeLogService();
+            var idUser = LoggedUserSingleton.Instance.User.id;
+            IntakeLog intakeLogEntry = new IntakeLog {
+                idFood = selectedFood.id,
+                amount = (decimal)amount,
+                idIntakeType = 1,
+                idUser = idUser,
+                intakeTime = DateTime.Now
+            };
+
+            intakeLogService.Add(intakeLogEntry);
         }
 
         private void btnVerification_Click(object sender, RoutedEventArgs e)
