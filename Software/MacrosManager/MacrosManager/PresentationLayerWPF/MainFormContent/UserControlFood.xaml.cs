@@ -206,32 +206,26 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    var food = foodService.Get(selectedFood.id);
-                    if (food != null)
-                    {
-                        foodService.Delete(food.id);
-                        LoadData();
-                    }
-                }
-                else
-                {
+        private void btnDelete_Click(object sender, RoutedEventArgs e) {
+            try {
+                if (dgFood.SelectedItem is FoodModel selectedFood) {
+                    DeleteFood(selectedFood);
+                    LoadData();
+                    MessageBox.Show("Successfully deleted selected food.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
+                } else {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
-                MessageBox.Show("Successfully deleted selected food.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
+            } catch (FoodServiceException ex) {
+                MessageBox.Show(ex.Message);
+            } catch (Exception ex) {
+                MessageBox.Show(ex.Message);
             }
-            catch (FoodServiceException mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            catch (Exception mess)
-            {
-                MessageBox.Show(mess.Message);
+        }
+
+        private void DeleteFood(FoodModel selectedFood) {
+            var food = foodService.Get(selectedFood.id);
+            if (food != null) {
+                foodService.Delete(food.id);
             }
         }
 
