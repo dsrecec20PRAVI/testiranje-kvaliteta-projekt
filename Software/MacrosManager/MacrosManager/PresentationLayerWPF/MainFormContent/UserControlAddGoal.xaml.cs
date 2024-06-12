@@ -426,29 +426,11 @@ namespace PresentationLayerWPF.MainFormContent
         private void AddBiometricGoal()
         {
             Biometric biometric = cbBiometrics.SelectedItem as Biometric;
-            var biometricId = biometric.id;
             var startDate = DateTime.Today;
             var endDate = dpBiometricGoalDate.SelectedDate;
-            double currentAmount;
-            double endAmount;
 
-            if (txtBiometricCurrentAmount.Text == "" || txtBiometricEndAmount.Text == "")
+            if (!ValidateBiometricGoalInput(biometric, startDate, endDate, txtBiometricCurrentAmount.Text, txtBiometricEndAmount.Text, out double currentAmount, out double endAmount))
             {
-                SetBiometricMessage("Please provide both current and target amounts.", Brushes.Red);
-                return;
-            }
-
-            if (!double.TryParse(txtBiometricCurrentAmount.Text, out currentAmount) ||
-                !double.TryParse(txtBiometricEndAmount.Text, out endAmount) ||
-                currentAmount < 0 || endAmount < 0)
-            {
-                SetBiometricMessage("Invalid input for amounts. Please enter non-negative numeric values.", Brushes.Red);
-                return;
-            }
-
-            if (startDate >= endDate)
-            {
-                SetBiometricMessage("End date must be after the current date.", Brushes.Red);
                 return;
             }
 
@@ -460,25 +442,43 @@ namespace PresentationLayerWPF.MainFormContent
                 return;
             }
 
-            GoalExpectation goalExpectation = new GoalExpectation();
-            var goalExpectationService = new GoalExpectationService();
-
-            if (currentAmount > endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "less than");
-            if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
-            if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
+            GoalExpectation goalExpectation = DetermineGoalExpectation(currentAmount, endAmount);
 
             BiometricsGoal newBiometricGoal = CreateNewBiometricGoal(biometric.id, startDate, endDate.Value, endAmount, user.id, goalExpectation.id);
 
-            var biometricGoalService = new BiometricsGoalService();
-            var usersBiometricGoals = biometricGoalService.GetAllByUserId(user.id);
-
-            if (IsBiometricGoalActive(biometricGoalService, user.id, biometric.id))
+            if (IsBiometricGoalActive(user.id, biometric.id))
             {
                 SetBiometricMessage("A goal for that biometric is already active!", Brushes.Red);
                 return;
             }
 
-            TryAddBiometricGoal(newBiometricGoal, biometricGoalService, currentAmount, biometric);
+            TryAddBiometricGoal(newBiometricGoal, currentAmount, biometric);
+        }
+
+        private bool ValidateBiometricGoalInput(Biometric biometric, DateTime startDate, DateTime? endDate, string currentAmountText, string endAmountText, out double currentAmount, out double endAmount)
+        {
+            currentAmount = 0;
+            endAmount = 0;
+
+            if (txtBiometricCurrentAmount.Text == "" || txtBiometricEndAmount.Text == "")
+            {
+                SetBiometricMessage("Please provide both current and target amounts.", Brushes.Red);
+                return false;
+            }
+
+            if (biometric == null || endDate == null || !double.TryParse(currentAmountText, out currentAmount) || !double.TryParse(endAmountText, out endAmount) || currentAmount < 0 || endAmount < 0)
+            {
+                SetBiometricMessage("Invalid input for amounts. Please enter non-negative numeric values.", Brushes.Red);
+                return false;
+            }
+
+            if (startDate >= endDate)
+            {
+                SetBiometricMessage("End date must be after the current date.", Brushes.Red);
+                return false;
+            }
+
+            return true;
         }
 
         private BiometricsGoal CreateNewBiometricGoal(int biometricId, DateTime startDate, DateTime endDate, double endAmount, int userId, int goalExpectationId)
@@ -494,16 +494,26 @@ namespace PresentationLayerWPF.MainFormContent
             };
         }
 
-        private bool IsBiometricGoalActive(BiometricsGoalService biometricGoalService, int userId, int biometricId)
+        private bool IsBiometricGoalActive(int userId, int biometricId)
         {
+            var biometricGoalService = new BiometricsGoalService();
             var usersBiometricGoals = biometricGoalService.GetAllByUserId(userId);
             return usersBiometricGoals.Any(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
         }
 
-        private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, BiometricsGoalService biometricGoalService, double currentAmount, Biometric biometric)
+        private GoalExpectation DetermineGoalExpectation(double currentAmount, double endAmount)
+        {
+            var goalExpectationService = new GoalExpectationService();
+
+            if (currentAmount > endAmount) return goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "less than");
+            if (currentAmount == endAmount) return goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
+            return goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
+        }
+
+        private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, double currentAmount, Biometric biometric)
         {
             var biometricsLogService = new BiometricsLogsService();
-
+            var biometricGoalService = new BiometricsGoalService();
             try
             {
                 biometricsLogService.LogAmount(currentAmount, biometric);
@@ -516,7 +526,6 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
-
         /// <summary>
         /// Sets the message content and text color for the biometric goal form. 
         /// </summary>
@@ -528,7 +537,6 @@ namespace PresentationLayerWPF.MainFormContent
             lblBiometricMessage.Foreground = color;
         }
 
-
         private void UserControlAddGoals_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.F1)
@@ -536,7 +544,6 @@ namespace PresentationLayerWPF.MainFormContent
                 OpenPdfFile("MacrosManagerGoals.pdf");
             }
         }
-
 
         /// <summary>
         /// This method opens a pdf file which contains instructions for specific screens
@@ -600,7 +607,5 @@ namespace PresentationLayerWPF.MainFormContent
                 MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
-
     }
 }
