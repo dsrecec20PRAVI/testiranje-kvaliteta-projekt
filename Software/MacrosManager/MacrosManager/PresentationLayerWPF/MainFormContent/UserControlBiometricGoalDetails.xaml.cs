@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using BusinessLayer.CsvConverters;
 using BusinessLayer.GoalAnalysisHelpers;
 using BusinessLayer.Services;
 using DataLayer;
@@ -84,8 +85,12 @@ namespace PresentationLayerWPF.MainFormContent
         {
             try
             {
-                BiometricGoalsCsvConverter csvConverter = new BiometricGoalsCsvConverter(biometricLogs);
-                var path = csvConverter.SaveFile("MacrosManagerBiometricLogs");
+                string csvString = CsvConverter<BiometricsLog>.Convert(biometricLogs, new[] { "Biometric", "value", "date" });
+                string fileName = $"MacrosManagerBiometricLogs{DateTime.Now.ToLongDateString()}.csv";
+                var csvManager = new CsvFileManager();
+                csvManager.SaveFile(fileName, csvString);
+
+                var path = csvManager.GetLastSavePath();
                 MessageBox.Show("Succesfully saved at " + path);
             }
             catch (Exception)

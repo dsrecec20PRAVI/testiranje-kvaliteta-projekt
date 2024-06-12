@@ -72,7 +72,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CsvHelpers\BiometricsLogCsvConverter.cs" />
     <Compile Include="Calculators\BmrCalculator.cs" />
     <Compile Include="Calculators\CarbsCalculator.cs" />
     <Compile Include="Calculators\DailyGoalsCalculator.cs" />
@@ -97,7 +96,6 @@
     <Compile Include="Exceptions\TrackedItemServiceException.cs" />
     <Compile Include="GoalAnalysisHelpers\BiometricGoalAnalyser.cs" />
     <Compile Include="GoalAnalysisHelpers\IntakeGoalAnalyser.cs" />
-    <Compile Include="CsvHelpers\IntakeLogCsvConverter.cs" />
     <Compile Include="Services\BiometricsGoalService.cs" />
     <Compile Include="GoalAnalysisHelpers\GoalGraphItem.cs" />
     <Compile Include="GoalAnalysisHelpers\GoalGraphItemConverter.cs" />
