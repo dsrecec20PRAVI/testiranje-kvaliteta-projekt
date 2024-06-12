@@ -63,15 +63,7 @@ namespace PresentationLayerWPF.MainFormContent
         public UserControlFood()
         {
             InitializeComponent();
-            if (LoggedUserSingleton.Instance.User.isAdmin)
-            {
-                btnVerification.Visibility = Visibility.Visible;
-                btnDelete.Visibility = Visibility.Visible;
-            }
-            if (UserFavoritesExist())
-            {
-                btnFavorites.IsEnabled = true;
-            }
+            InitializeUIByUserRole();
 
             originalFoods = foodService.GetAll().Select(food => new FoodModel
             {
@@ -82,6 +74,13 @@ namespace PresentationLayerWPF.MainFormContent
                 description = food.description
             }).ToList();
 
+
+            LoadData();
+            Loaded += UserControlFood_Loaded;
+        }
+
+        private void InitializeUIByUserRole()
+        {
             if (LoggedUserSingleton.Instance.User.isAdmin)
             {
                 btnVerification.Visibility = Visibility.Visible;
@@ -91,9 +90,6 @@ namespace PresentationLayerWPF.MainFormContent
             {
                 btnFavorites.IsEnabled = true;
             }
-
-            LoadData();
-            Loaded += UserControlFood_Loaded;
         }
 
         private void UserControlFood_Loaded(object sender, RoutedEventArgs e)
@@ -199,29 +195,22 @@ namespace PresentationLayerWPF.MainFormContent
         {
             try
             {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    var food = foodService.Get(selectedFood.id);
-                    if (food != null)
-                    {
-                        if (selectedFood.IsVerified == null || selectedFood.IsVerified == false)
-                        {
-                            selectedFood.IsVerified = true;
-                        }
-                        else
-                        {
-                            selectedFood.IsVerified = false;
-                        }
-
-                        food.isverified = selectedFood.IsVerified;
-                        foodService.Update(food);
-                        LoadData();
-                    }
-                }
-                else
+                if (!(dgFood.SelectedItem is FoodModel selectedFood))
                 {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
+                var food = foodService.Get(selectedFood.id);
+                if (food == null)
+                {
+                    return;
+                }
+
+                selectedFood.IsVerified = selectedFood.IsVerified == null ? false : !selectedFood.IsVerified;
+                food.isverified = selectedFood.IsVerified;
+                foodService.Update(food);
+                LoadData();
+
                 MessageBox.Show("Successfully changed verification status.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (FoodServiceException mess)
@@ -269,29 +258,27 @@ namespace PresentationLayerWPF.MainFormContent
 
             if (string.IsNullOrEmpty(txtSearch.Text))
             {
-                foods = foodService.GetAll().Select(food => new FoodModel
-                {
-                    IsVerified = food.isverified,
-                    id = food.id,
-                    name = food.name,
-                    isLiquid = food.isLiquid,
-                    description = food.description
-                }).ToList();
+                foods = MapFoods(foodService.GetAll());
             }
             else
             {
                 string searchText = txtSearch.Text.ToLower();
-                foods = foodService.GetAll().Where(food => food.name.ToLower().Contains(searchText)).Select(food => new FoodModel
-                {
-                    IsVerified = food.isverified,
-                    id = food.id,
-                    name = food.name,
-                    isLiquid = food.isLiquid,
-                    description = food.description
-                }).ToList();
+                foods = MapFoods(foodService.GetAll().Where(food => food.name.ToLower().Contains(searchText)));
             }
 
             LoadSearchedData(foods);
+        }
+
+        private List<FoodModel> MapFoods(IEnumerable<Food> foodItems)
+        {
+            return foodItems.Select(food => new FoodModel
+            {
+                IsVerified = food.isverified,
+                id = food.id,
+                name = food.name,
+                isLiquid = food.isLiquid,
+                description = food.description
+            }).ToList();
         }
 
         private void LoadSearchedData(List<FoodModel> foods)

@@ -37,7 +37,7 @@ namespace PresentationLayerWPF
         private void InitializeNotificationTimer()
         {
             notificationTimer = new DispatcherTimer();
-            notificationTimer.Interval = TimeSpan.FromSeconds(5);
+            notificationTimer.Interval = TimeSpan.FromHours(5);
             notificationTimer.Tick += NotificationTimer_Tick;
             notificationTimer.Start();
         }
