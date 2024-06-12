@@ -21,6 +21,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Patagames.Pdf.Net.Controls.Wpf;
 using Patagames.Pdf.Net;
+using PresentationLayerWPF.Verifiers;
 
 namespace PresentationLayerWPF.MainFormContent
 {
