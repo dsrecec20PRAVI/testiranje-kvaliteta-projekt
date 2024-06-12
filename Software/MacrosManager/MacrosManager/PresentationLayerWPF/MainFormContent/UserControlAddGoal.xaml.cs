@@ -157,15 +157,13 @@ namespace PresentationLayerWPF.MainFormContent
 
             IntakeGoal newIntakeGoal = CreateNewIntakeGoal(trackedItem, goalExpectation, goalDate.Value, intakeAmount, user.id);
 
-            var intakeGoalService = new IntakeGoalService();
-
-            if (IsGoalActive(intakeGoalService, user.id, trackedItem.id))
+            if (IsGoalActive(user.id, trackedItem.id))
             {
                 SetMessage("A goal of that type is already active!", Brushes.Red);
                 return;
             }
 
-            TryAddIntakeGoal(intakeGoalService, newIntakeGoal);
+            TryAddIntakeGoal(newIntakeGoal);
         }
 
         private IntakeGoal CreateNewIntakeGoal(TrackedItem trackedItem, GoalExpectation goalExpectation, DateTime goalDate, decimal intakeAmount, int userId)
@@ -181,14 +179,16 @@ namespace PresentationLayerWPF.MainFormContent
             };
         }
 
-        private bool IsGoalActive(IntakeGoalService intakeGoalService, int userId, int trackedItemId)
+        private bool IsGoalActive(int userId, int trackedItemId)
         {
+            var intakeGoalService = new IntakeGoalService();
             var usersIntakeGoals = intakeGoalService.GetAllByUserId(userId);
             return usersIntakeGoals.Exists(ig => ig.idTrackedItem == trackedItemId && ig.endDate > DateTime.Today);
         }
 
-        private void TryAddIntakeGoal(IntakeGoalService intakeGoalService, IntakeGoal newIntakeGoal)
+        private void TryAddIntakeGoal(IntakeGoal newIntakeGoal)
         {
+            var intakeGoalService = new IntakeGoalService();
             try
             {
                 intakeGoalService.Add(newIntakeGoal);
