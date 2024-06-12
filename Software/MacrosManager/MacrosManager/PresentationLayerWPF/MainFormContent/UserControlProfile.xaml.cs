@@ -114,14 +114,7 @@ namespace PresentationLayerWPF.Main_Form_Content
         /// <author>Duje Blažević</author>
         private string WhatGender(bool isGender)
         {
-            if (isGender)
-            {
-                return "Male";
-            }
-            else
-            {
-                return "Female";
-            }
+            return isGender ? "Male" : "Female";
         }
 
         private void UserControlProfile_Loaded(object sender, RoutedEventArgs e)
