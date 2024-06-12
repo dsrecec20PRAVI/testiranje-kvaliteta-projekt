@@ -324,11 +324,13 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void HandleFavorites(UserFavoritesService userFavoritesService, List<UserFavorite> userFavorites, int idFood)
         {
-            if (userFavorites.Any(favorite => favorite.idFood == idFood))
+            var isFoodInfavorites = userFavorites.Any(favorite => favorite.idFood == idFood);
+            var message = isFoodInfavorites ? "Favorite Removed" : "Favorite Added";
+
+            if (isFoodInfavorites)
             {
                 var userFavoriteToRemove = userFavorites.FirstOrDefault(favorite => favorite.idFood == idFood);
                 userFavoritesService.RemoveUserFavorite(userFavoriteToRemove);
-                MessageBox.Show("Food removed from the favorites.", "Favorite Removed", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
@@ -340,8 +342,8 @@ namespace PresentationLayerWPF.MainFormContent
                 };
 
                 userFavoritesService.AddUserFavorite(userFavorite);
-                MessageBox.Show("Food added to the favorites.", "Favorite Added", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+            MessageBox.Show($"Food {(isFoodInfavorites ? "removed from" : "added to")} the favorites", message, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
