@@ -222,16 +222,16 @@ namespace PresentationLayerWPF.Main_Form_Content
             txtHeight.IsReadOnly = false;
             txtWeight.IsReadOnly = false;
 
-            txtHeight.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
-            txtWeight.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
-            txtAge.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
-            txtSex.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
+            var borderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
+            var borderThickness = new Thickness(1);
 
+            var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
-            txtHeight.BorderThickness = new Thickness(1);
-            txtWeight.BorderThickness = new Thickness(1);
-            txtAge.BorderThickness = new Thickness(1);
-            txtSex.BorderThickness = new Thickness(1);
+            foreach (var textBox in textBoxes)
+            {
+                textBox.BorderBrush = borderBrush;
+                textBox.BorderThickness = borderThickness;
+            }
         }
 
         /// <summary>
