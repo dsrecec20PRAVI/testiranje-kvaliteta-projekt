@@ -155,15 +155,7 @@ namespace PresentationLayerWPF.MainFormContent
                 return;
             }
 
-            IntakeGoal newIntakeGoal = new IntakeGoal
-            {
-                intakeDate = DateTime.Today,
-                amount = intakeAmount,
-                endDate = goalDate.Value,
-                idGoalExpectation = goalExpectation.id,
-                idTrackedItem = trackedItem.id,
-                idUser = user.id,
-            };
+            IntakeGoal newIntakeGoal = CreateNewIntakeGoal(trackedItem, goalExpectation, goalDate.Value, intakeAmount, user.id);
 
             var intakeGoalService = new IntakeGoalService();
 
@@ -184,6 +176,19 @@ namespace PresentationLayerWPF.MainFormContent
             {
                 SetMessage("Error adding intake goal.", Brushes.Red);
             }
+        }
+
+        private IntakeGoal CreateNewIntakeGoal(TrackedItem trackedItem, GoalExpectation goalExpectation, DateTime goalDate, decimal intakeAmount, int userId)
+        {
+            return new IntakeGoal
+            {
+                intakeDate = DateTime.Today,
+                amount = intakeAmount,
+                endDate = goalDate,
+                idGoalExpectation = goalExpectation.id,
+                idTrackedItem = trackedItem.id,
+                idUser = userId,
+            };
         }
 
         private bool ValidateIntakeGoalInput(TrackedItem trackedItem, GoalExpectation goalExpectation, DateTime? goalDate, string inputAmount, out decimal amount)
