@@ -28,7 +28,6 @@ namespace PresentationLayerWPF.Main_Form_Content
     /// </summary>
     public partial class UserControlProfile : UserControl
     {
-
         /// <summary>
         /// Initializes all the textboxes on readonly, 
         /// so you can't immediately edit them, it gets the age by getting the date now and other biometrics from the logs
@@ -53,8 +52,6 @@ namespace PresentationLayerWPF.Main_Form_Content
             {
                 textBox.IsReadOnly = true;
             }
-
-
             txtHeight.Text = biometricHeight;
             txtWeight.Text = biometricWeight;
             txtSex.Text = gender;
@@ -76,7 +73,6 @@ namespace PresentationLayerWPF.Main_Form_Content
             return biometricsList.Where(b => b.idBiometrics == 1).OrderByDescending(b => b.date).LastOrDefault()?.value.ToString("F2");
         }
 
-
         /// <summary>
         /// This method calls upon the methods in the Service file, 
         /// that fetches data through a query in BiometricsLogRepository and it gets the list of the users 
@@ -91,8 +87,6 @@ namespace PresentationLayerWPF.Main_Form_Content
 
             return biometricsList.Where(b => b.idBiometrics == 2).OrderByDescending(b => b.date).LastOrDefault()?.value.ToString("F2");
         }
-
-
 
         /// <summary>
         /// Calculates the age with the available Date of birth from the logged user.
@@ -118,12 +112,10 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             return isGender ? "Male" : "Female";
         }
-
         private void UserControlProfile_Loaded(object sender, RoutedEventArgs e)
         {
             this.Focus();
         }
-
         private void ImageCustomerSupport_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             UserControlCustomerSupport userControl = new UserControlCustomerSupport();
