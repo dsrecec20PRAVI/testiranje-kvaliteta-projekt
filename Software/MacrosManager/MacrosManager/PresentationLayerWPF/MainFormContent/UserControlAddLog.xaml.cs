@@ -183,23 +183,10 @@ namespace PresentationLayerWPF.MainFormContent {
                     return;
                 }
 
-                var intakeLogs = new List<IntakeLog>();
+                var intakeLogs = CreateIntakeLogs();
 
-                foreach (var chosenTrackedItem in chosenTrackedItems) {
-                    if (!double.TryParse(chosenTrackedItem.Amount.ToString(), out var amount)) {
-                        MessageBox.Show("Please enter a valid numeric amount.");
-                        return;
-                    }
-
-                    var intakeLog = new IntakeLog {
-                        amount = (decimal)amount,
-                        intakeTime = DateTime.Now,
-                        idTrackedItem = chosenTrackedItem.TrackedItem.id,
-                        idUser = userId,
-                        idIntakeType = idIntakeType
-                    };
-
-                    intakeLogs.Add(intakeLog);
+                if (intakeLogs.Count == 0) {
+                    return;
                 }
 
                 await intakeLogService.AddMultipleAsync(intakeLogs);
@@ -212,6 +199,30 @@ namespace PresentationLayerWPF.MainFormContent {
             } catch (Exception ex) {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private List<IntakeLog> CreateIntakeLogs() {
+            var userId = LoggedUserSingleton.Instance.User.id;
+
+            var intakeLogs = chosenTrackedItems
+                .Select(chosenTrackedItem => {
+                    if (!double.TryParse(chosenTrackedItem.Amount.ToString(), out var amount)) {
+                        MessageBox.Show("Please enter a valid numeric amount.");
+                        return null;
+                    }
+
+                    return new IntakeLog {
+                        amount = (decimal)amount,
+                        intakeTime = DateTime.Now,
+                        idTrackedItem = chosenTrackedItem.TrackedItem.id,
+                        idUser = userId,
+                        idIntakeType = idIntakeType
+                    };
+                })
+                .Where(intakeLog => intakeLog != null)
+                .ToList();
+
+            return intakeLogs;
         }
 
         private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e)
