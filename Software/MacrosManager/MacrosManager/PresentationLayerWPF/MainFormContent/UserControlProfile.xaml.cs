@@ -45,12 +45,14 @@ namespace PresentationLayerWPF.Main_Form_Content
             string biometricHeight = BiometricsOfUserHeight(LoggedUserSingleton.Instance.User.id);
             string biometricWeight = BiometricsOfUserWeight(LoggedUserSingleton.Instance.User.id);
 
+            var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
             Loaded += UserControlProfile_Loaded;
-            txtHeight.IsReadOnly = true;
-            txtWeight.IsReadOnly = true;
-            txtAge.IsReadOnly = true;
-            txtSex.IsReadOnly = true;
+
+            foreach (var textBox in textBoxes)
+            {
+                textBox.IsReadOnly = true;
+            }
 
 
             txtHeight.Text = biometricHeight;
