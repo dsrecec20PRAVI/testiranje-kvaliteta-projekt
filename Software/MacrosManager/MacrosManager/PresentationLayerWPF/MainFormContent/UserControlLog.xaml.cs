@@ -120,10 +120,7 @@ namespace PresentationLayerWPF.Main_Form_Content {
                     CanContentScroll = true,
                 };
 
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
+                scrollViewer.PreviewMouseWheel += (sender, e) => e.Handled = true;
 
                 pdfViewer.Focus();
 

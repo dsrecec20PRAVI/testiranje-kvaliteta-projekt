@@ -49,6 +49,7 @@ namespace PresentationLayerWPF.Main_Form_Content
         }
 
 
+
         /// <summary>
         /// This method opens a pdf file which contains instructions for specific screens
         /// It takes the main root of the project, opens up the Resources folder, gets the pdf and than it gives it the values
@@ -84,10 +85,7 @@ namespace PresentationLayerWPF.Main_Form_Content
                     CanContentScroll = true,
                 };
 
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
+                scrollViewer.PreviewMouseWheel += (sender, e) => e.Handled = true;
 
                 pdfViewer.Focus();
 

@@ -29,7 +29,7 @@ namespace PresentationLayerWPF.MainFormContent {
     /// </summary>
     public partial class UserControlAddFood : UserControl {
         private List<TrackedItem> trackedItems;
-        public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>(); //Private field i enkapsulacija u public
 
         public class ChosenTrackedItems : INotifyPropertyChanged {
             private TrackedItem _trackedItem;
@@ -52,7 +52,7 @@ namespace PresentationLayerWPF.MainFormContent {
                         OnPropertyChanged(nameof(Amount));
                     }
                 }
-            }
+            } //Private field i enkapsulacija u public
 
             public event PropertyChangedEventHandler PropertyChanged;
 
@@ -272,10 +272,7 @@ namespace PresentationLayerWPF.MainFormContent {
                     CanContentScroll = true,
                 };
 
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
+                scrollViewer.PreviewMouseWheel += (sender, e) => e.Handled = true;
 
                 pdfViewer.Focus();
 

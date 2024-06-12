@@ -161,7 +161,7 @@ namespace PresentationLayerWPF.Main_Form_Content
             _activeIntakeGoals = new ObservableCollection<IntakeGoal>(intakeGoalsList);
 
             BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
-            List<BiometricsLog> biometricsLogsList = new List<BiometricsLog>();
+            List<BiometricsLog> biometricsLogsList = new List<BiometricsLog>(); //Maknuti
 
             List<TodayBiometricsGoal> todayBiometricsGoals = new List<TodayBiometricsGoal>();
 
@@ -240,10 +240,7 @@ namespace PresentationLayerWPF.Main_Form_Content
                     CanContentScroll = true,
                 };
 
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
+                scrollViewer.PreviewMouseWheel += (sender, e) => e.Handled = true;
 
                 pdfViewer.Focus();
 
@@ -295,8 +292,8 @@ namespace PresentationLayerWPF.Main_Form_Content
                 TodayIntakeGoal selectedTodayIntakeGoal = button.DataContext as TodayIntakeGoal;
                 if (selectedTodayIntakeGoal != null)
                 {
-                    var intakeGoal = selectedTodayIntakeGoal.IntakeGoals;
-                    var amount = selectedTodayIntakeGoal.IntakeAmount;
+                    var intakeGoal = selectedTodayIntakeGoal.IntakeGoals; //Maknuti
+                    var amount = selectedTodayIntakeGoal.IntakeAmount; //Maknuti
 
                     IntakeLogService intakeLogService = new IntakeLogService();
                     IntakeLog intakeLog = new IntakeLog();
@@ -360,7 +357,7 @@ namespace PresentationLayerWPF.Main_Form_Content
                 if (selectedTodayBiometricsGoal != null)
                 {
                     var biometricsGoal = selectedTodayBiometricsGoal.BiometricsGoals;
-                    var amount = selectedTodayBiometricsGoal.BiometricsAmount;
+                    var amount = selectedTodayBiometricsGoal.BiometricsAmount; //Maknuti
 
                     BiometricsLogsService biometricsLogService = new BiometricsLogsService();
                     BiometricsLog biometricsLog = new BiometricsLog();

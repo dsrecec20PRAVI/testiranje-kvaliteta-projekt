@@ -301,19 +301,17 @@ namespace PresentationLayerWPF.MainFormContent
         private void btnAddFavorite_Click(object sender, RoutedEventArgs e)
         {
             UserFavoritesService userFavoritesService = new UserFavoritesService();
-            if (dgFood.SelectedItem != null)
+            if (dgFood.SelectedItem != null && dgFood.SelectedItem is FoodModel selectedFood)
             {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    var idFood = selectedFood.id;
+                var idFood = selectedFood.id;
 
-                    bool isFoodInFavorites = userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id)
-                        .Any(favorite => favorite.idFood == idFood);
+                bool isFoodInFavorites = userFavoritesService
+                    .GetUserFavorites(LoggedUserSingleton.Instance.User.id)
+                    .Any(favorite => favorite.idFood == idFood);
 
-                    HandleFavorites(userFavoritesService, userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id), idFood);
+                HandleFavorites(userFavoritesService, userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id), idFood);
 
-                    ToggleAddFavoriteButtonText();
-                }
+                ToggleAddFavoriteButtonText();
             }
             if (UserFavoritesExist())
             {
