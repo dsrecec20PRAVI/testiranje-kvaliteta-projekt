@@ -31,6 +31,14 @@ namespace DataLayer.Repositories {
             }
         }
 
+        public async Task AddRangeAsync(List<IntakeLog> intakeLogs) {
+            using (var context = new MyAppModel())
+            {
+                context.IntakeLogs.AddRange(intakeLogs);
+                await context.SaveChangesAsync();
+            }
+        }
+
         /// <summary>
         /// Retrieves all intake log entities from the database, including related TrackedItem, Food, and IntakeType entities.
         /// </summary>
