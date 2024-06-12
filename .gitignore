@@ -27,3 +27,4 @@
 *.vdproj
 *.testlog
 *.manifest
+/AcceptanceTests/SpecFlowMacrosManager/SpecFlowMacrosManager/bin/Debug/net48

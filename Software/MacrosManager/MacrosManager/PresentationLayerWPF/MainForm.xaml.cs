@@ -113,15 +113,12 @@ namespace PresentationLayerWPF
 
         private void RefreshLabels()
         {
-            lblToday.FontWeight = FontWeights.Regular;
-            lblLog.FontWeight = FontWeights.Regular;
-            lblStats.FontWeight = FontWeights.Regular;
-            lblFood.FontWeight = FontWeights.Regular;
-            lblProfile.FontWeight = FontWeights.Regular;
+            Label[] labels = { lblToday, lblLog, lblStats, lblFood, lblProfile };
+
+            foreach (var label in labels)
+            {
+                label.FontWeight = FontWeights.Regular;
+            }
         }
-
-
-        
-
     }
 }
