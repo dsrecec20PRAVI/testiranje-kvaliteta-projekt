@@ -93,13 +93,7 @@ namespace PresentationLayerWPF.MainFormContent
         private List<FoodModel> GetFoodModels() {
             List<FoodModel> foodModels = new List<FoodModel>();
             try {
-                foodModels = foodService.GetAll().Select(food => new FoodModel {
-                    IsVerified = food.isverified,
-                    id = food.id,
-                    name = food.name,
-                    isLiquid = food.isLiquid,
-                    description = food.description
-                }).ToList();
+                foodModels = ConvertToFoodModels(foodService.GetAll());
             } catch (FoodServiceException ex) {
                 MessageBox.Show("An error occurred while retrieving food models.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
