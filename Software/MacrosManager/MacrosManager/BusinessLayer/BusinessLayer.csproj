@@ -82,6 +82,7 @@
     <Compile Include="Calculators\TdeeCalculator.cs" />
     <Compile Include="Calculators\WaterCalculator.cs" />
     <Compile Include="CsvConverters\CsvConverter.cs" />
+    <Compile Include="CsvConverters\CsvFileManager.cs" />
     <Compile Include="Exceptions\BiometricServiceException.cs" />
     <Compile Include="Exceptions\BiometricsGoalServiceException.cs" />
     <Compile Include="Exceptions\BiometricsLogsServiceException.cs" />
