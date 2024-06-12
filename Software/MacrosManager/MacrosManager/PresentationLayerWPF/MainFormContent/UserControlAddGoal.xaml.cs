@@ -101,7 +101,6 @@ namespace PresentationLayerWPF.MainFormContent
         {
             GoalExpectationService goalExpectationService = new GoalExpectationService();
             goalExpectations = goalExpectationService.GetAll();
-            //TODO: Use cache
         }
 
         /// <summary>
@@ -121,7 +120,6 @@ namespace PresentationLayerWPF.MainFormContent
         {
             TrackedItemService trackedItemService = new TrackedItemService();
             trackedItems = trackedItemService.GetAll();
-            //TODO: Use cache
         }
 
         /// <summary>
@@ -223,16 +221,8 @@ namespace PresentationLayerWPF.MainFormContent
             TrackedItem trackedItem = cbTrackItems.SelectedItem as TrackedItem;
             if (trackedItem == null) return;
             MeasuringUnitService measuringUnitService = new MeasuringUnitService();
-
-            try
-            {
-                String measuringUnitAbbreviation = measuringUnitService.Get(trackedItem.idMeasuringUnit).abbreviation;
-                lblIntakeMeasurementUnit.Content = measuringUnitAbbreviation;
-            }
-            catch (Exception ex)
-            {
-                throw;
-            }
+            String measuringUnitAbbreviation = measuringUnitService.Get(trackedItem.idMeasuringUnit).abbreviation;
+            lblIntakeMeasurementUnit.Content = measuringUnitAbbreviation;
         }
 
         /// <summary>
@@ -315,7 +305,6 @@ namespace PresentationLayerWPF.MainFormContent
         {
             BiometricService biometricService = new BiometricService();
             biometrics = biometricService.GetAll();
-            //TODO: Use cache
         }
 
         /// <summary>
@@ -498,16 +487,18 @@ namespace PresentationLayerWPF.MainFormContent
         {
             var biometricGoalService = new BiometricsGoalService();
             var usersBiometricGoals = biometricGoalService.GetAllByUserId(userId);
-            return usersBiometricGoals.Any(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
+            return usersBiometricGoals.Exists(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
         }
 
         private GoalExpectation DetermineGoalExpectation(double currentAmount, double endAmount)
         {
             var goalExpectationService = new GoalExpectationService();
 
-            if (currentAmount > endAmount) return goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "less than");
-            if (currentAmount == endAmount) return goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
-            return goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
+            if (currentAmount > endAmount) return goalExpectationService.GetAll().Find(ge => ge.name == "less than");
+#pragma warning disable S1244 // Floating point numbers should not be tested for equality
+            if (currentAmount == endAmount) return goalExpectationService.GetAll().Find(ge => ge.name == "maintain");
+#pragma warning restore S1244 // Floating point numbers should not be tested for equality
+            return goalExpectationService.GetAll().Find(ge => ge.name == "more than");
         }
 
         private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, double currentAmount, Biometric biometric)
@@ -579,10 +570,8 @@ namespace PresentationLayerWPF.MainFormContent
                     CanContentScroll = true,
                 };
 
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
+                scrollViewer.PreviewMouseWheel += (sender, e) =>
+                e.Handled = true;
 
                 pdfViewer.Focus();
 
