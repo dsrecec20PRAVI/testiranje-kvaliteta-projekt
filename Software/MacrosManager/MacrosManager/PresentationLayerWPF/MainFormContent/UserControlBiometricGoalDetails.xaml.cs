@@ -64,7 +64,8 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void DrawGraph()
         {
-            GraphDrawer.DrawScatterPlot(plotDataGraph.Plot, biometricGoalDataSet);
+            GraphDrawer graphDrawer = new GraphDrawer(plotDataGraph.Plot, biometricGoalDataSet);
+            graphDrawer.DrawScatterPlot();
             plotDataGraph.Refresh();
         }
 

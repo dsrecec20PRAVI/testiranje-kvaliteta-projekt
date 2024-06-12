@@ -64,7 +64,9 @@ namespace PresentationLayerWPF.MainFormContent
         {
             if (intakeLogsDataSet != null && intakeLogsDataSet.Count > 0)
             {
-                GraphDrawer.DrawScatterPlot(plotIntakeGraph.Plot, intakeLogsDataSet.Select(log => new GoalGraphItem(log.amount, log.intakeTime)).ToList());
+                var graphData = intakeLogsDataSet.Select(log => new GoalGraphItem(log.amount, log.intakeTime)).ToList();
+                GraphDrawer graphDrawer = new GraphDrawer(plotIntakeGraph.Plot, graphData);
+                graphDrawer.DrawScatterPlot();
                 plotIntakeGraph.Refresh();
             }
         }
