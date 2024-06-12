@@ -159,23 +159,13 @@ namespace PresentationLayerWPF.MainFormContent
 
             var intakeGoalService = new IntakeGoalService();
 
-            var usersIntakeGoals = intakeGoalService.GetAllByUserId(user.id);
-
-            if (usersIntakeGoals.Any(ig => ig.idTrackedItem == trackedItem.id && ig.endDate > DateTime.Today))
+            if (IsGoalActive(intakeGoalService, user.id, trackedItem.id))
             {
                 SetMessage("A goal of that type is already active!", Brushes.Red);
                 return;
             }
 
-            try
-            {
-                intakeGoalService.Add(newIntakeGoal);
-                SetMessage("Intake goal added successfully!", Brushes.Green);
-            }
-            catch (Exception)
-            {
-                SetMessage("Error adding intake goal.", Brushes.Red);
-            }
+            TryAddIntakeGoal(intakeGoalService, newIntakeGoal);
         }
 
         private IntakeGoal CreateNewIntakeGoal(TrackedItem trackedItem, GoalExpectation goalExpectation, DateTime goalDate, decimal intakeAmount, int userId)
@@ -189,6 +179,25 @@ namespace PresentationLayerWPF.MainFormContent
                 idTrackedItem = trackedItem.id,
                 idUser = userId,
             };
+        }
+
+        private bool IsGoalActive(IntakeGoalService intakeGoalService, int userId, int trackedItemId)
+        {
+            var usersIntakeGoals = intakeGoalService.GetAllByUserId(userId);
+            return usersIntakeGoals.Exists(ig => ig.idTrackedItem == trackedItemId && ig.endDate > DateTime.Today);
+        }
+
+        private void TryAddIntakeGoal(IntakeGoalService intakeGoalService, IntakeGoal newIntakeGoal)
+        {
+            try
+            {
+                intakeGoalService.Add(newIntakeGoal);
+                SetMessage("Intake goal added successfully!", Brushes.Green);
+            }
+            catch (Exception)
+            {
+                SetMessage("Error adding intake goal.", Brushes.Red);
+            }
         }
 
         private bool ValidateIntakeGoalInput(TrackedItem trackedItem, GoalExpectation goalExpectation, DateTime? goalDate, string inputAmount, out decimal amount)
