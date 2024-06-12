@@ -264,17 +264,17 @@ namespace PresentationLayerWPF.Main_Form_Content
             txtHeight.IsReadOnly = true;
             txtWeight.IsReadOnly = true;
 
+            var borderBrush = new SolidColorBrush(Colors.LightGray);
+            var borderThickness = new Thickness(1);
 
-            txtHeight.BorderBrush = new SolidColorBrush(Colors.LightGray);
-            txtWeight.BorderBrush = new SolidColorBrush(Colors.LightGray);
-            txtAge.BorderBrush = new SolidColorBrush(Colors.LightGray);
-            txtSex.BorderBrush = new SolidColorBrush(Colors.LightGray);
+            var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
+            foreach (var textBox in textBoxes)
+            {
+                textBox.BorderBrush = borderBrush;
+                textBox.BorderThickness = borderThickness;
+            }
 
-            txtHeight.BorderThickness = new Thickness(1);
-            txtWeight.BorderThickness = new Thickness(1);
-            txtAge.BorderThickness = new Thickness(1);
-            txtSex.BorderThickness = new Thickness(1);
         }
 
         private void AddBiometrics(BiometricsLog biometricsLog, BiometricsLogsService biometricsLogsService)
