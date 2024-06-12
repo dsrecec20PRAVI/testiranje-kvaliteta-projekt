@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace PresentationLayerWPF.GraphingHelpers
 {
     /// <summary>
-    /// Provides static methods to draw various types of plots using ScottPlot library.
+    /// Provides static methods to draw various types of plots using ScottPlot library. (vdraganic21)
     /// </summary>
     public static class GraphDrawer
     {
@@ -23,7 +23,10 @@ namespace PresentationLayerWPF.GraphingHelpers
             if (plot == null)
                 throw new ArgumentNullException(nameof(plot));
 
-            if (data == null || data.Count == 0)
+            if (data == null)
+                return;
+
+            if (data.Count == 0)
                 return;
 
             DateTime[] dataX = data.Select(item => item.dateTime).ToArray();
@@ -31,15 +34,23 @@ namespace PresentationLayerWPF.GraphingHelpers
 
             plot.Add.Scatter(dataX, dataY);
 
+            List<Tick> ticks = GetTicksFromDataX(dataX);
+
+            plot.Axes.Bottom.TickGenerator = new ScottPlot.TickGenerators.NumericManual(ticks.ToArray());
+            plot.Axes.Margins(bottom: 0);
+            plot.Axes.SetLimitsY(dataY.Min() - dataY.Min(), dataY.Max() + 15);
+        }
+
+        private static List<Tick> GetTicksFromDataX(DateTime[] dataX)
+        {
             List<Tick> ticks = new List<Tick>();
+            
             for (int i = 0; i < dataX.Length; i++)
             {
                 ticks.Add(new Tick(i, dataX[i].ToString()));
             }
 
-            plot.Axes.Bottom.TickGenerator = new ScottPlot.TickGenerators.NumericManual(ticks.ToArray());
-            plot.Axes.Margins(bottom: 0);
-            plot.Axes.SetLimitsY(dataY.Min() - dataY.Min(), dataY.Max() + 15);
+            return ticks;
         }
     }
 }
