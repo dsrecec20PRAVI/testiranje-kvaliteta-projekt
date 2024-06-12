@@ -33,6 +33,13 @@ namespace PresentationLayerWPF.MainFormContent {
         /// </summary>
         /// <author>dsrecec20</author>
         public UserControlAddLog() {
+            intakeLogService = new IntakeLogService();
+            intakeTypeService = new IntakeTypeService();
+            idIntakeType = intakeTypeService
+                .GetAll()
+                .Where(type => type.type == "Custom log")
+                .Select(type => type.id)
+                .FirstOrDefault();
             InitializeComponent();
 
 
@@ -49,6 +56,10 @@ namespace PresentationLayerWPF.MainFormContent {
 
         private List<TrackedItem> trackedItems;
         public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        private IntakeLogService intakeLogService;
+        private IntakeTypeService intakeTypeService;
+        private int idIntakeType;
+
         /// <summary>
         /// Represents a ViewModel for chosen tracked items.
         /// </summary>
@@ -163,37 +174,36 @@ namespace PresentationLayerWPF.MainFormContent {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         /// <author>dsrecec20</author>
-        private void btnAddToLog_Click(object sender, RoutedEventArgs e) {
+        private async void btnAddToLog_Click(object sender, RoutedEventArgs e) {
             try {
-                IntakeLogService intakeLogService = new IntakeLogService();
                 var userId = LoggedUserSingleton.Instance.User.id;
-                IntakeTypeService intakeTypeService = new IntakeTypeService();
-                var idIntakeType = intakeTypeService
-                                    .GetAll()
-                                    .Where(type => type.type == "Custom log")
-                                    .Select(type => type.id)
-                                    .FirstOrDefault();
 
                 if (idIntakeType == null) {
                     MessageBox.Show("Hold on quickly while we try to fix the intake type");
                     return;
-                } else {
-                    foreach (var chosenTrackedItem in chosenTrackedItems) {
-                        if (int.TryParse(chosenTrackedItem.Amount.ToString(), out _)) {
-                            IntakeLog intakeLog = new IntakeLog {
-                                amount = (decimal)chosenTrackedItem.Amount,
-                                intakeTime = DateTime.Now,
-                                idTrackedItem = chosenTrackedItem.TrackedItem.id,
-                                idUser = userId,
-                                idIntakeType = idIntakeType
-                            };
-                            intakeLogService.Add(intakeLog);
-                        } else {
-                            MessageBox.Show("Please enter a valid numeric amount.");
-                            return;
-                        }
-                    }
                 }
+
+                var intakeLogs = new List<IntakeLog>();
+
+                foreach (var chosenTrackedItem in chosenTrackedItems) {
+                    if (!double.TryParse(chosenTrackedItem.Amount.ToString(), out var amount)) {
+                        MessageBox.Show("Please enter a valid numeric amount.");
+                        return;
+                    }
+
+                    var intakeLog = new IntakeLog {
+                        amount = (decimal)amount,
+                        intakeTime = DateTime.Now,
+                        idTrackedItem = chosenTrackedItem.TrackedItem.id,
+                        idUser = userId,
+                        idIntakeType = idIntakeType
+                    };
+
+                    intakeLogs.Add(intakeLog);
+                }
+
+                await intakeLogService.AddMultipleAsync(intakeLogs);
+
                 MessageBox.Show("Successfully added macro log");
             } catch (IntakeLogServiceException ex) {
                 MessageBox.Show(ex.Message);
