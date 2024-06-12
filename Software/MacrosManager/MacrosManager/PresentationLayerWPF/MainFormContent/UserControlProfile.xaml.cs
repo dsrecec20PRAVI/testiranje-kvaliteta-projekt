@@ -71,7 +71,7 @@ namespace PresentationLayerWPF.Main_Form_Content
 
             List<BiometricsLog> biometricsList = biometricsLogsService.GetAllFromUser(id);
 
-            return biometricsList.Where(b => b.idBiometrics == 1).OrderByDescending(b => b.date).LastOrDefault().value.ToString("F2");
+            return biometricsList.Where(b => b.idBiometrics == 1).OrderByDescending(b => b.date).LastOrDefault()?.value.ToString("F2");
         }
 
 
@@ -87,7 +87,7 @@ namespace PresentationLayerWPF.Main_Form_Content
             
             List<BiometricsLog> biometricsList = biometricsLogsService.GetAllFromUser(id);
 
-            return biometricsList.Where(b => b.idBiometrics == 2).OrderByDescending(b => b.date).LastOrDefault().value.ToString("F2");
+            return biometricsList.Where(b => b.idBiometrics == 2).OrderByDescending(b => b.date).LastOrDefault()?.value.ToString("F2");
         }
 
 
@@ -212,7 +212,7 @@ namespace PresentationLayerWPF.Main_Form_Content
 
         private void ImageAchievements_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-
+            throw new NotSupportedException();
         }
 
         /// <summary>
