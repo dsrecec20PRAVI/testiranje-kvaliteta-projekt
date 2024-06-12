@@ -164,7 +164,6 @@ namespace PresentationLayerWPF.MainFormContent {
         /// <param name="e"></param>
         /// <author>dsrecec20</author>
         private void btnAddToLog_Click(object sender, RoutedEventArgs e) {
-            bool err = false;
             try {
                 IntakeLogService intakeLogService = new IntakeLogService();
                 var userId = LoggedUserSingleton.Instance.User.id;
@@ -174,9 +173,12 @@ namespace PresentationLayerWPF.MainFormContent {
                                     .Where(type => type.type == "Custom log")
                                     .Select(type => type.id)
                                     .FirstOrDefault();
-                if (idIntakeType != null) {
-                    foreach (var chosenTrackedItem in chosenTrackedItems) {
 
+                if (idIntakeType == null) {
+                    MessageBox.Show("Hold on quickly while we try to fix the intake type");
+                    return;
+                } else {
+                    foreach (var chosenTrackedItem in chosenTrackedItems) {
                         if (int.TryParse(chosenTrackedItem.Amount.ToString(), out _)) {
                             IntakeLog intakeLog = new IntakeLog {
                                 amount = (decimal)chosenTrackedItem.Amount,
@@ -188,28 +190,18 @@ namespace PresentationLayerWPF.MainFormContent {
                             intakeLogService.Add(intakeLog);
                         } else {
                             MessageBox.Show("Please enter a valid numeric amount.");
-                            err = true;
+                            return;
                         }
                     }
-                } else {
-                    err = true;
-                    MessageBox.Show("Hold on quickly while we try to fix the intake type");
                 }
-            }catch(IntakeLogServiceException ex) {
-                err = true;
-                MessageBox.Show(ex.Message);
-            }catch(IntakeTypeServiceException ex) {
-                err = true;
-                MessageBox.Show(ex.Message);  
-            }catch(Exception ex) {
-                err = true;
-                MessageBox.Show(ex.Message);
-            }
-            if (!err) {
                 MessageBox.Show("Successfully added macro log");
+            } catch (IntakeLogServiceException ex) {
+                MessageBox.Show(ex.Message);
+            } catch (IntakeTypeServiceException ex) {
+                MessageBox.Show(ex.Message);
+            } catch (Exception ex) {
+                MessageBox.Show(ex.Message);
             }
-
-            // Continue with other logic if needed
         }
 
         private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e)
