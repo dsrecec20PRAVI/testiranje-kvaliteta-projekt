@@ -30,7 +30,12 @@ namespace PresentationLayerWPF.GraphingHelpers
                 throw new ArgumentNullException(nameof(data));
             this.data = data;
 
-            CalculateXandYData();
+            InitializeData();
+        }
+
+        private void InitializeData()
+        {
+            GetXandYData();
             ticks = GetTicksFromDataX(dataX);
         }
 
@@ -45,12 +50,32 @@ namespace PresentationLayerWPF.GraphingHelpers
                 return;
 
             plot.Add.Scatter(dataX, dataY);
-            plot.Axes.Bottom.TickGenerator = new ScottPlot.TickGenerators.NumericManual(ticks.ToArray());
-            plot.Axes.Margins(bottom: 0);
-            plot.Axes.SetLimitsY(dataY.Min() * 1.1, dataY.Max() * 1.1);
+
+            ConfigurePlotAxes();
         }
 
-        private void CalculateXandYData()
+        private void ConfigurePlotAxes()
+        {
+            plot.Axes.Bottom.TickGenerator = new ScottPlot.TickGenerators.NumericManual(ticks.ToArray());
+            plot.Axes.Margins(bottom: 0);
+
+            double range = CalculateRange(dataY);
+            double offset = CalculateOffset(range, 0.1);
+
+            plot.Axes.SetLimitsY(dataY.Min() - offset, dataY.Max() + offset);
+        }
+
+        private double CalculateRange(double[] values)
+        {
+            return Math.Abs(values.Max() - values.Min());
+        }
+
+        private double CalculateOffset(double range, double percentage)
+        {
+            return range * percentage;
+        }
+
+        private void GetXandYData()
         {
             dataX = data.Select(item => item.dateTime).ToArray();
             dataY = data.Select(item => (double)item.amount).ToArray();
