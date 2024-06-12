@@ -134,7 +134,6 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void UserControlFood_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            //TODO
         }
 
         private void btnAddNewFood_Click(object sender, RoutedEventArgs e)
@@ -175,42 +174,35 @@ namespace PresentationLayerWPF.MainFormContent
             intakeLogService.Add(intakeLogEntry);
         }
 
-        private void btnVerification_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    var food = foodService.Get(selectedFood.id);
-                    if (food != null)
-                    {
-                        if (selectedFood.IsVerified == null || selectedFood.IsVerified == false)
-                        {
-                            selectedFood.IsVerified = true;
-                        }
-                        else
-                        {
-                            selectedFood.IsVerified = false;
-                        }
-
-                        food.isverified = selectedFood.IsVerified;
-                        foodService.Update(food);
-                        LoadData();
-                    }
-                }
-                else
-                {
+        private void btnVerification_Click(object sender, RoutedEventArgs e) {
+            try {
+                if (!(dgFood.SelectedItem is FoodModel selectedFood)) {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
+
+                UpdateVerificationStatus(selectedFood);
+
                 MessageBox.Show("Successfully changed verification status.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (FoodServiceException mess)
-            {
+            } catch (FoodServiceException mess) {
+                MessageBox.Show(mess.Message);
+            } catch (Exception mess) {
                 MessageBox.Show(mess.Message);
             }
-            catch (Exception mess)
-            {
-                MessageBox.Show(mess.Message);
+        }
+
+        private void UpdateVerificationStatus(FoodModel selectedFood) {
+            var food = foodService.Get(selectedFood.id);
+            if (food != null) {
+                if (selectedFood.IsVerified == null || selectedFood.IsVerified == false) {
+                    selectedFood.IsVerified = true;
+                } else {
+                    selectedFood.IsVerified = false;
+                }
+
+                food.isverified = selectedFood.IsVerified;
+                foodService.Update(food);
+                LoadData();
             }
         }
 
