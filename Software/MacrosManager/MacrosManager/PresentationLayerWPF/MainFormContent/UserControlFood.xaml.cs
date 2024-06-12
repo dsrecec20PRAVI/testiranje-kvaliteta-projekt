@@ -404,7 +404,6 @@ namespace PresentationLayerWPF.MainFormContent
         private bool UserFavoritesExist()
         {
             UserFavoritesService userFavoritesService = new UserFavoritesService();
-
             var userFavorites = userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id);
             return userFavorites != null && userFavorites.Any();
         }
