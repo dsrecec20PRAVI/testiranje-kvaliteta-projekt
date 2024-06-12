@@ -14,8 +14,8 @@ namespace PresentationLayerWPF.GraphingHelpers
     /// </summary>
     public class GraphDrawer
     {
-        private Plot plot;
-        private List<GoalGraphItem> data;
+        private readonly Plot plot;
+        private readonly List<GoalGraphItem> data;
         private DateTime[] dataX;
         private double[] dataY;
         private List<Tick> ticks;
