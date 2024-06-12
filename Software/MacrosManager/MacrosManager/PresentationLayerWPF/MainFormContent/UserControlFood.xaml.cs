@@ -17,6 +17,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static PresentationLayerWPF.MainFormContent.UserControlFood;
 
 namespace PresentationLayerWPF.MainFormContent
 {
@@ -100,23 +101,26 @@ namespace PresentationLayerWPF.MainFormContent
             this.Focus();
         }
 
-        private void LoadData()
-        {
-            List<FoodModel> foods = new List<FoodModel>();
-            //foods = foodService.GetAllFoods();
-            //TODO napravi da dgFood sakriva IntakeLogs i NutrientFoodAssociations
-            foods = foodService.GetAll().Select(food => new FoodModel
-            {
-                IsVerified = food.isverified,
-                id = food.id,
-                name = food.name,
-                isLiquid = food.isLiquid,
-                description = food.description
-            }).ToList();
-
-            dgFood.ItemsSource = foods;
+        private void LoadData() {
+            dgFood.ItemsSource = GetFoodModels();
         }
 
+        private List<FoodModel> GetFoodModels() {
+            List<FoodModel> foodModels = new List<FoodModel>();
+            try {
+                foodModels = foodService.GetAll().Select(food => new FoodModel {
+                    IsVerified = food.isverified,
+                    id = food.id,
+                    name = food.name,
+                    isLiquid = food.isLiquid,
+                    description = food.description
+                }).ToList();
+            } catch (FoodServiceException ex) {
+                MessageBox.Show("An error occurred while retrieving food models.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            return foodModels;
+        }
+        
         private void dgFood_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             if (e.PropertyName == "IntakeLogs" || e.PropertyName == "NutrientFoodAssociations" || e.PropertyName == "id")
