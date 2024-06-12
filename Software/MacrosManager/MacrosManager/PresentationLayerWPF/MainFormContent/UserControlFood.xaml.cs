@@ -60,40 +60,25 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
-        public UserControlFood()
-        {
+        public UserControlFood() {
             InitializeComponent();
-            if (LoggedUserSingleton.Instance.User.isAdmin)
-            {
-                btnVerification.Visibility = Visibility.Visible;
-                btnDelete.Visibility = Visibility.Visible;
-            }
-            if (UserFavoritesExist())
-            {
-                btnFavorites.IsEnabled = true;
-            }
-
-            originalFoods = foodService.GetAll().Select(food => new FoodModel
-            {
-                IsVerified = food.isverified,
-                id = food.id,
-                name = food.name,
-                isLiquid = food.isLiquid,
-                description = food.description
-            }).ToList();
-
-            if (LoggedUserSingleton.Instance.User.isAdmin)
-            {
-                btnVerification.Visibility = Visibility.Visible;
-                btnDelete.Visibility = Visibility.Visible;
-            }
-            if (UserFavoritesExist())
-            {
-                btnFavorites.IsEnabled = true;
-            }
-
+            SetAdminVisibility();
+            SetFavoritesEnabled();
             LoadData();
             Loaded += UserControlFood_Loaded;
+        }
+
+        private void SetAdminVisibility() {
+            if (LoggedUserSingleton.Instance.User.isAdmin) {
+                btnVerification.Visibility = Visibility.Visible;
+                btnDelete.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void SetFavoritesEnabled() {
+            if (UserFavoritesExist()) {
+                btnFavorites.IsEnabled = true;
+            }
         }
 
         private void UserControlFood_Loaded(object sender, RoutedEventArgs e)
@@ -239,28 +224,14 @@ namespace PresentationLayerWPF.MainFormContent
 
             if (string.IsNullOrEmpty(txtSearch.Text))
             {
-                foods = foodService.GetAll().Select(food => new FoodModel
-                {
-                    IsVerified = food.isverified,
-                    id = food.id,
-                    name = food.name,
-                    isLiquid = food.isLiquid,
-                    description = food.description
-                }).ToList();
+                foods = GetFoodModels();
             }
             else
             {
                 string searchText = txtSearch.Text.ToLower();
-                foods = foodService.GetAll().Where(food => food.name.ToLower().Contains(searchText)).Select(food => new FoodModel
-                {
-                    IsVerified = food.isverified,
-                    id = food.id,
-                    name = food.name,
-                    isLiquid = food.isLiquid,
-                    description = food.description
-                }).ToList();
+                List<Food> filteredFoods = foodService.GetAllFoodsByFilter(searchText);
+                foods = ConvertToFoodModels(filteredFoods);
             }
-
             LoadSearchedData(foods);
         }
 
@@ -396,6 +367,20 @@ namespace PresentationLayerWPF.MainFormContent
         {
             LoadData();
             txtSearch.Text = string.Empty;
+        }
+        private List<FoodModel> ConvertToFoodModels(List<Food> foods) {
+            List<FoodModel> foodModels = new List<FoodModel>();
+            foreach (var food in foods) {
+                FoodModel foodModel = new FoodModel {
+                    IsVerified = food.isverified,
+                    id = food.id,
+                    name = food.name,
+                    isLiquid = food.isLiquid,
+                    description = food.description
+                };
+                foodModels.Add(foodModel);
+            }
+            return foodModels;
         }
     }
 }
