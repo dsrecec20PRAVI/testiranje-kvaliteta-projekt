@@ -134,48 +134,19 @@ namespace PresentationLayerWPF.MainFormContent {
                 FoodService foodService = new FoodService();
                 NutrientFoodAssociationService nutrientFoodAssociationService = new NutrientFoodAssociationService();
 
-                try {
-                    if (foodService.Exists(txtFoodName.Text)) {
-                        MessageBox.Show("Food with this name already exists");
-                        return;
-                    }
-                } catch (FoodServiceException ex) {
-                    HandleException("Error checking existing food", ex);
+                if (CheckExistingFood(foodService, txtFoodName.Text)) {
+                    MessageBox.Show("Food with this name already exists");
                     return;
                 }
 
-                List<NutrientFoodAssociation> nutrientFoodAssociations = new List<NutrientFoodAssociation>();
-                foreach (var item in chosenTrackedItems) {
-                    if (item.TrackedItem != null) {
-                        nutrientFoodAssociations.Add(new NutrientFoodAssociation {
-                            idFood = IndexManager.GetNextId<Food>(),
-                            idTrackedItem = item.TrackedItem.id,
-                            amount = (decimal?)item.Amount
-                        });
-                    }
-                }
+                List<NutrientFoodAssociation> nutrientFoodAssociations = CreateNutrientFoodAssociations();
 
                 if (nutrientFoodAssociations.Any()) {
                     bool isLiquidChecked = isLiquid.IsChecked.HasValue && isLiquid.IsChecked.Value;
 
-                    try {
-                        foodService.Add(new Food {
-                            name = txtFoodName.Text,
-                            description = txtDescription.Text,
-                            isLiquid = isLiquidChecked,
-                            isverified = false,
-                        });
-                    } catch (FoodServiceException ex) {
-                        HandleException("Error while adding food", ex);
-                        return;
-                    }
+                    AddNewFood(foodService, txtFoodName.Text, txtDescription.Text, isLiquidChecked);
 
-                    try {
-                        nutrientFoodAssociationService.AddRange(nutrientFoodAssociations);
-                    } catch (NutrientFoodAssociationServiceException ex) {
-                        HandleException("Error adding nutrient-food associations", ex);
-                        return;
-                    }
+                    AddNutrientFoodAssociations(nutrientFoodAssociationService, nutrientFoodAssociations);
                 }
             } catch (Exception ex) {
                 HandleException("Undefined error has occurred when trying to enter food", ex);
@@ -183,6 +154,51 @@ namespace PresentationLayerWPF.MainFormContent {
                 SetBiometricMessage("Food successfully added!", Brushes.Blue);
             }
         }
+
+        private bool CheckExistingFood(FoodService foodService, string foodName) {
+            try {
+                return foodService.Exists(foodName);
+            } catch (FoodServiceException ex) {
+                HandleException("Error checking existing food", ex);
+                return false;
+            }
+        }
+
+        private List<NutrientFoodAssociation> CreateNutrientFoodAssociations() {
+            List<NutrientFoodAssociation> nutrientFoodAssociations = new List<NutrientFoodAssociation>();
+            foreach (var item in chosenTrackedItems) {
+                if (item.TrackedItem != null) {
+                    nutrientFoodAssociations.Add(new NutrientFoodAssociation {
+                        idFood = IndexManager.GetNextId<Food>(),
+                        idTrackedItem = item.TrackedItem.id,
+                        amount = (decimal?)item.Amount
+                    });
+                }
+            }
+            return nutrientFoodAssociations;
+        }
+
+        private void AddNewFood(FoodService foodService, string foodName, string description, bool isLiquidChecked) {
+            try {
+                foodService.Add(new Food {
+                    name = foodName,
+                    description = description,
+                    isLiquid = isLiquidChecked,
+                    isverified = false,
+                });
+            } catch (FoodServiceException ex) {
+                HandleException("Error while adding food", ex);
+            }
+        }
+
+        private void AddNutrientFoodAssociations(NutrientFoodAssociationService nutrientFoodAssociationService, List<NutrientFoodAssociation> nutrientFoodAssociations) {
+            try {
+                nutrientFoodAssociationService.AddRange(nutrientFoodAssociations);
+            } catch (NutrientFoodAssociationServiceException ex) {
+                HandleException("Error adding nutrient-food associations", ex);
+            }
+        }
+        
         /// <summary>
         /// Handles exceptions by displaying an error message box with the specified error details.
         /// </summary>
