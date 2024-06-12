@@ -472,7 +472,7 @@ namespace PresentationLayerWPF.MainFormContent
             var biometricGoalService = new BiometricsGoalService();
             var usersBiometricGoals = biometricGoalService.GetAllByUserId(user.id);
 
-            if (usersBiometricGoals.Any(bg => bg.idBiometrics == biometric.id && bg.completionDate > DateTime.Today))
+            if (IsBiometricGoalActive(biometricGoalService, user.id, biometric.id))
             {
                 SetBiometricMessage("A goal for that biometric is already active!", Brushes.Red);
                 return;
@@ -492,6 +492,12 @@ namespace PresentationLayerWPF.MainFormContent
                 idUser = userId,
                 idGoal = goalExpectationId
             };
+        }
+
+        private bool IsBiometricGoalActive(BiometricsGoalService biometricGoalService, int userId, int biometricId)
+        {
+            var usersBiometricGoals = biometricGoalService.GetAllByUserId(userId);
+            return usersBiometricGoals.Any(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
         }
 
         private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, BiometricsGoalService biometricGoalService, double currentAmount, Biometric biometric)
