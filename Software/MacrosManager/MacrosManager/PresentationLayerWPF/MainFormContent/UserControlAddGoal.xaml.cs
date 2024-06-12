@@ -467,15 +467,7 @@ namespace PresentationLayerWPF.MainFormContent
             if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
             if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
 
-            BiometricsGoal newBiometricGoal = new BiometricsGoal
-            {
-                startingnDate = startDate,
-                completionDate = endDate.Value,
-                endAmount = (int)endAmount,
-                idBiometrics = biometricId,
-                idUser = user.id,
-                idGoal = goalExpectation.id
-            };
+            BiometricsGoal newBiometricGoal = CreateNewBiometricGoal(biometric.id, startDate, endDate.Value, endAmount, user.id, goalExpectation.id);
 
             var biometricGoalService = new BiometricsGoalService();
             var usersBiometricGoals = biometricGoalService.GetAllByUserId(user.id);
@@ -486,6 +478,24 @@ namespace PresentationLayerWPF.MainFormContent
                 return;
             }
 
+            TryAddBiometricGoal(newBiometricGoal, biometricGoalService, currentAmount, biometric);
+        }
+
+        private BiometricsGoal CreateNewBiometricGoal(int biometricId, DateTime startDate, DateTime endDate, double endAmount, int userId, int goalExpectationId)
+        {
+            return new BiometricsGoal
+            {
+                startingnDate = startDate,
+                completionDate = endDate,
+                endAmount = (int)endAmount,
+                idBiometrics = biometricId,
+                idUser = userId,
+                idGoal = goalExpectationId
+            };
+        }
+
+        private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, BiometricsGoalService biometricGoalService, double currentAmount, Biometric biometric)
+        {
             var biometricsLogService = new BiometricsLogsService();
 
             try
