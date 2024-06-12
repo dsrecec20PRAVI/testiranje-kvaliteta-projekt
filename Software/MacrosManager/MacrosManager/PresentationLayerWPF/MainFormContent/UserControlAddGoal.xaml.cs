@@ -151,7 +151,7 @@ namespace PresentationLayerWPF.MainFormContent
 
             if (user == null)
             {
-                SetMessage("User not logged in!", Brushes.Red);
+                SetMessage("User is not logged in!", Brushes.Red);
                 return;
             }
 
