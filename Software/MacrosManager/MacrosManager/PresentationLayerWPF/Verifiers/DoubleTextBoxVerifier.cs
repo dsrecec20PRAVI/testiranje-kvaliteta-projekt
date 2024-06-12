@@ -60,24 +60,39 @@ namespace PresentationLayerWPF.Verifiers
         /// <returns>True if the key press is valid; otherwise, false.</returns>
         private static bool IsValidKeyDown(Key key, string input)
         {
-            if (key >= Key.D0 && key <= Key.D9 || key >= Key.NumPad0 && key <= Key.NumPad9)
+            if (IsNumberKey(key))
             {
                 return true;
             }
 
             string decimalSeparator = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator;
 
-            if (key == Key.Decimal || key == Key.OemPeriod)
+            if (IsDecimalKey(key))
             {
                 return !input.Contains(decimalSeparator);
             }
 
-            if (key == Key.Back || key == Key.Delete)
+            if (IsDeleteKey(key))
             {
                 return true;
             }
 
             return false;
+        }
+
+        private static bool IsNumberKey(Key key)
+        {
+            return (key >= Key.D0 && key <= Key.D9 || key >= Key.NumPad0 && key <= Key.NumPad9);
+        }
+
+        private static bool IsDecimalKey(Key key)
+        {
+            return (key == Key.Decimal || key == Key.OemPeriod);
+        }
+
+        private static bool IsDeleteKey(Key key)
+        {
+            return (key == Key.Back || key == Key.Delete);
         }
     }
 }
