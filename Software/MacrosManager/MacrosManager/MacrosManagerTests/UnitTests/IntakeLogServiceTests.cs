@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System;
 using Xunit;
 using DataLayer.Exceptions;
+using System.Threading.Tasks;
 
 namespace MacrosManagerTests.UnitTests {
     public class IntakeLogServiceTests {
@@ -18,7 +19,50 @@ namespace MacrosManagerTests.UnitTests {
             _mockRepository = new Mock<IIntakeLogRepository>();
             _service = new IntakeLogService(_mockRepository.Object);
         }
+        [Fact]
+        public async Task AddMultipleAsync_AddsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 },
+                new IntakeLog { id = 2, intakeTime = DateTime.Now, amount = 5.2m, idTrackedItem = null, idFood = 1, idUser = 2, idIntakeType = 2 },
+                new IntakeLog { id = 3, intakeTime = DateTime.Now, amount = 7.8m, idTrackedItem = 2, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
 
+            // Act
+            await _service.AddMultipleAsync(intakeLogs);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.AddRangeAsync(intakeLogs), Times.Once);
+        }
+
+        [Fact]
+        public async Task AddMultipleAsync_ThrowsIntakeLogInsertException_WhenRepositoryThrowsIntakeLogException() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+            _mockRepository.Setup(repo => repo.AddRangeAsync(intakeLogs)).ThrowsAsync(new IntakeLogException("Error adding intake logs."));
+
+            // Act & Assert
+            var exception = await Assert.ThrowsAsync<IntakeLogInsertException>(() => _service.AddMultipleAsync(intakeLogs));
+            Assert.Equal("Error retrieving intake logs.", exception.Message);
+        }
+
+        [Fact]
+        public async Task AddMultipleAsync_ThrowsIntakeLogInsertException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+            _mockRepository.Setup(repo => repo.AddRangeAsync(intakeLogs)).ThrowsAsync(new Exception("General error."));
+
+            // Act & Assert
+            var exception = await Assert.ThrowsAsync<IntakeLogInsertException>(() => _service.AddMultipleAsync(intakeLogs));
+            Assert.Equal("An unexpected error occurred in IntakeLogService.", exception.Message);
+        }
         [Fact]
         public void GetAll_ReturnsAllIntakeLogs() {
             // Arrange
