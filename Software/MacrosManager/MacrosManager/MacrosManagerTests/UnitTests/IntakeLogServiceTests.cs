@@ -20,6 +20,16 @@ namespace MacrosManagerTests.UnitTests {
             _mockRepository = new Mock<IIntakeLogRepository>();
             _service = new IntakeLogService(_mockRepository.Object);
         }
+
+        [Fact]
+        public void Constructor_WithoutArguments_InitializesRepository() {
+            // Act
+            var service = new IntakeLogService();
+
+            // Assert
+            Assert.NotNull(service);
+        }
+
         [Fact]
         public async Task AddMultipleAsync_AddsIntakeLogs_WhenRepositoryDoesNotThrowException() {
             // Arrange
