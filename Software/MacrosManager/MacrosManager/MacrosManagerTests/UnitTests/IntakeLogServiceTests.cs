@@ -169,5 +169,38 @@ namespace MacrosManagerTests.UnitTests {
             _mockRepository.Verify(repo => repo.Add(intakeLog), Times.Once);
         }
 
+        [Fact]
+        public void Update_UpdatesIntakeLog_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            var intakeLog = new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 };
+
+            // Act
+            _service.Update(intakeLog);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Update(intakeLog), Times.Once);
+        }
+
+        [Fact]
+        public void Update_ThrowsIntakeLogServiceUpdateException_WhenRepositoryThrowsIntakeLogUpdateException() {
+            // Arrange
+            var intakeLog = new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 };
+            _mockRepository.Setup(repo => repo.Update(intakeLog)).Throws(new IntakeLogUpdateException("Error updating intake log!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceUpdateException>(() => _service.Update(intakeLog));
+        }
+
+        [Fact]
+        public void Update_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var intakeLog = new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 };
+            _mockRepository.Setup(repo => repo.Update(intakeLog)).Throws(new Exception("Error updating intake log!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.Update(intakeLog));
+        }
+
+
     }
 }
