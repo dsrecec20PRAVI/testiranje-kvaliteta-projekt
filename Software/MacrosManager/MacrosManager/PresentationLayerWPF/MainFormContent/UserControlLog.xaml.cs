@@ -195,35 +195,42 @@ namespace PresentationLayerWPF.Main_Form_Content {
                 Button button = sender as Button;
                 if (button != null) {
                     if (tabControlLogs.SelectedIndex == 0) {
-                        //Intake Tab
-                        IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
-                        if (selectedIntakeLog != null) {
-
-                            IntakeLogService intakeLogService = new IntakeLogService();
-                            intakeLogService.Delete(selectedIntakeLog.id);
-                        }
-                        var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog).Reverse<IntakeLog>();
-                        IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
-                    }
-                    else if (tabControlLogs.SelectedIndex == 1) 
-                    {
-                        //Biometrics Tab
-                        BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
-                        if (selectedBiometricsLog != null) {
-                            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
-                            biometricsLogsService.Delete(selectedBiometricsLog.id);
-                        }
-                        var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog).Reverse<BiometricsLog>();
-                        BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+                        DeleteIntakeLog(button);
+                    } else if (tabControlLogs.SelectedIndex == 1) {
+                        DeleteBiometricsLog(button);
                     }
                 }
-            } catch(IntakeLogException ex){
+            } catch (IntakeLogException ex) {
                 MessageBox.Show(ex.Message);
-            }catch(BiometricsLogException ex) {
+            } catch (BiometricsLogException ex) {
                 MessageBox.Show(ex.Message);
-            } catch(Exception ex) {
+            } catch (Exception ex) {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void DeleteIntakeLog(Button button) {
+            IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
+            if (selectedIntakeLog == null)
+                return;
+
+            IntakeLogService intakeLogService = new IntakeLogService();
+            intakeLogService.Delete(selectedIntakeLog.id);
+
+            var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog).Reverse<IntakeLog>();
+            IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
+        }
+
+        private void DeleteBiometricsLog(Button button) {
+            BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
+            if (selectedBiometricsLog == null)
+                return;
+
+            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
+            biometricsLogsService.Delete(selectedBiometricsLog.id);
+
+            var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog).Reverse<BiometricsLog>();
+            BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
         }
         /// <summary>
         /// Handles the click event for the update button, updating the selected log entry.
