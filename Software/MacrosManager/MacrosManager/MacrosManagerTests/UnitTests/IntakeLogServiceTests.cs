@@ -278,5 +278,55 @@ namespace MacrosManagerTests.UnitTests {
             Assert.Throws<IntakeLogServiceException>(() => _service.GetAllByTrackedItem(trackedItem));
         }
 
+        [Fact]
+        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ReturnsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            var date = DateTime.Now.Date;
+            var userId = 1;
+            var trackedItemId = 1;
+            var expectedIntakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = trackedItemId, idUser = userId, idIntakeType = 1 },
+                new IntakeLog { id = 2, intakeTime = DateTime.Now, amount = 5.2m, idFood = 1, idUser = 2, idIntakeType = 2 },
+                new IntakeLog { id = 3, intakeTime = DateTime.Now, amount = 7.8m, idTrackedItem = trackedItemId, idUser = userId, idIntakeType = 1 }
+            };
+
+            _mockRepository.Setup(repo => repo.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId))
+                           .Returns(expectedIntakeLogs);
+
+            // Act
+            var result = _service.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId);
+
+            // Assert
+            Assert.Equal(expectedIntakeLogs.Count, result.Count);
+            // Additional assertions based on your business logic
+        }
+
+        [Fact]
+        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ThrowsIntakeLogServiceException_WhenRepositoryThrowsIntakeLogException() {
+            // Arrange
+            var date = DateTime.Now.Date;
+            var userId = 1;
+            var trackedItemId = 1;
+            _mockRepository.Setup(repo => repo.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId))
+                           .Throws(new IntakeLogException("Error retrieving intake logs!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId));
+        }
+
+        [Fact]
+        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var date = DateTime.Now.Date;
+            var userId = 1;
+            var trackedItemId = 1;
+            _mockRepository.Setup(repo => repo.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId))
+                           .Throws(new Exception("Error retrieving intake logs!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId));
+        }
+
     }
 }
