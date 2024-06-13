@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace MacrosManagerTests.UnitTests
+namespace MacrosManagerTests.UnitTests.CsvHelpersTests
 {
     public class CsvConverterUnitTests
     {
