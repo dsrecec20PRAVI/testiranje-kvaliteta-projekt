@@ -201,6 +201,37 @@ namespace MacrosManagerTests.UnitTests {
             Assert.Throws<IntakeLogServiceException>(() => _service.Update(intakeLog));
         }
 
+        [Fact]
+        public void Delete_DeletesIntakeLog_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            int intakeLogId = 1;
+
+            // Act
+            _service.Delete(intakeLogId);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Delete(intakeLogId), Times.Once);
+        }
+
+        [Fact]
+        public void Delete_ThrowsIntakeLogServiceDeleteException_WhenRepositoryThrowsIntakeLogDeleteException() {
+            // Arrange
+            int intakeLogId = 1;
+            _mockRepository.Setup(repo => repo.Delete(intakeLogId)).Throws(new IntakeLogDeleteException("Error deleting intake log!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceDeleteException>(() => _service.Delete(intakeLogId));
+        }
+
+        [Fact]
+        public void Delete_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            int intakeLogId = 1;
+            _mockRepository.Setup(repo => repo.Delete(intakeLogId)).Throws(new Exception("Error deleting intake log!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.Delete(intakeLogId));
+        }
 
     }
 }
