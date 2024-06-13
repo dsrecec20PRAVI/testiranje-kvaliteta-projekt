@@ -40,13 +40,29 @@ namespace MacrosManagerTests.UnitTests
         }
 
         [Fact]
-        public void Convert_GivenListWithOneObjectAndOneWrongColumnNameArePassed_ReturnsValidCsvString()
+        public void Convert_GivenListWithObjectsAndOneWrongColumnNameArePassed_ReturnsValidCsvString()
         {
             // Arrange
             DateTime date = DateTime.Now;
             List<BiometricsLog> log = GetBiometricsLogs(date);
             var columnNames = new[] { "date", "value", "wrongColumn" };
             var expectedCsvString = $"date,value,wrongColumn\r\n{date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)},75.5,\r\n{date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)},80.2,\r\n{date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)},70.8,\r\n";
+
+            // Act
+            var csvString = CsvConverter<BiometricsLog>.Convert(log, columnNames);
+
+            // Assert
+            Assert.Equal(expectedCsvString, csvString);
+        }
+
+        [Fact]
+        public void Convert_GivenListWithObjectsAndColumnNameWhichHasNullValueAndComplexObjectArePassed_ReturnsValidCsvStringWithEmptyData()
+        {
+            // Arrange
+            DateTime date = DateTime.Now;
+            List<BiometricsLog> log = GetBiometricsLogs(date);
+            var columnNames = new[] { "Biometric" };
+            var expectedCsvString = $"Biometric\r\nWeight\r\n\r\n\r\n";
 
             // Act
             var csvString = CsvConverter<BiometricsLog>.Convert(log, columnNames);
@@ -66,7 +82,7 @@ namespace MacrosManagerTests.UnitTests
                     value = 75.5m,
                     idUser = 123,
                     idBiometrics = 456,
-                    Biometric = null
+                    Biometric = new Biometric{ name = "Weight" }
 
                 },
                 new BiometricsLog
