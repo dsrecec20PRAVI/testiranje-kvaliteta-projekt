@@ -20,8 +20,8 @@ namespace BusinessLayer.GoalAnalysisHelpers
             string analysis = "";
 
             analysis += "You are tracking your " + biometricGoal.Biometric.name + "\n";
-            analysis += "You started this goal on " + biometricGoal.startingnDate.ToShortDateString() + "\n";
-            analysis += "The end goal date is " + biometricGoal.completionDate.ToShortDateString() + "\n";
+            analysis += "You started this goal on " + biometricGoal.startingnDate.ToString("dd/MM/yyyy") + "\n";
+            analysis += "The end goal date is " + biometricGoal.completionDate.ToString("dd/MM/yyyy") + "\n";
             analysis += "Your goal amount is " + biometricGoal.endAmount + "\n";
 
             //todo add more detailed analysis
