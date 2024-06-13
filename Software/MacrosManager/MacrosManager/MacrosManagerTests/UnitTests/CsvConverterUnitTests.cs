@@ -2,6 +2,7 @@
 using DataLayer;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,60 @@ namespace MacrosManagerTests.UnitTests
             // Act
             // Assert
             Assert.Throws<ArgumentException>(action);
+        }
+
+        [Fact]
+        public void Convert_GivenListWithOneObjectAndOneWrongColumnNameArePassed_ReturnsValidCsvString()
+        {
+            // Arrange
+            DateTime date = DateTime.Now;
+            List<BiometricsLog> log = GetBiometricsLogs(date);
+            var columnNames = new[] { "date", "value", "wrongColumn" };
+            var expectedCsvString = $"date,value,wrongColumn\r\n{date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)},75.5,\r\n{date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)},80.2,\r\n{date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)},70.8,\r\n";
+
+            // Act
+            var csvString = CsvConverter<BiometricsLog>.Convert(log, columnNames);
+
+            // Assert
+            Assert.Equal(expectedCsvString, csvString);
+        }
+
+        public List<BiometricsLog> GetBiometricsLogs(DateTime date)
+        {
+            List<BiometricsLog> biometricsLogs = new List<BiometricsLog>
+            {
+                new BiometricsLog
+                {
+                    id = 1,
+                    date = date,
+                    value = 75.5m,
+                    idUser = 123,
+                    idBiometrics = 456,
+                    Biometric = null
+
+                },
+                new BiometricsLog
+                {
+                    id = 2,
+                    date = date,
+                    value = 80.2m,
+                    idUser = 456,
+                    idBiometrics = 789,
+                    Biometric = null
+
+                },
+                new BiometricsLog
+                {
+                    id = 3,
+                    date = date,
+                    value = 70.8m,
+                    idUser = 789,
+                    idBiometrics = 123,
+                    Biometric = null
+                }
+            };
+
+            return biometricsLogs;
         }
     }
 }
