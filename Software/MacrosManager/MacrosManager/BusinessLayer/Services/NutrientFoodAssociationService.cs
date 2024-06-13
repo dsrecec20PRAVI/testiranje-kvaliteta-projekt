@@ -12,7 +12,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class NutrientFoodAssociationService : IService<NutrientFoodAssociation> {
-        private NutrientFoodAssociationRepository repository;
+        private readonly NutrientFoodAssociationRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the NutrientFoodAssociationService class.

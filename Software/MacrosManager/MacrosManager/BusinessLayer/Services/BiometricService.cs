@@ -11,7 +11,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricService : IService<Biometric> {
-        private BiometricRepository repository;
+        private readonly BiometricRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the BiometricService class.

@@ -33,6 +33,13 @@ namespace PresentationLayerWPF.MainFormContent {
         /// </summary>
         /// <author>dsrecec20</author>
         public UserControlAddLog() {
+            intakeLogService = new IntakeLogService();
+            intakeTypeService = new IntakeTypeService();
+            idIntakeType = intakeTypeService
+                .GetAll()
+                .Where(type => type.type == "Custom log")
+                .Select(type => type.id)
+                .FirstOrDefault();
             InitializeComponent();
 
 
@@ -48,7 +55,11 @@ namespace PresentationLayerWPF.MainFormContent {
         }
 
         private List<TrackedItem> trackedItems;
-        public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        private ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        private IntakeLogService intakeLogService;
+        private IntakeTypeService intakeTypeService;
+        private int idIntakeType;
+
         /// <summary>
         /// Represents a ViewModel for chosen tracked items.
         /// </summary>
@@ -69,7 +80,7 @@ namespace PresentationLayerWPF.MainFormContent {
             public double Amount {
                 get { return _amount; }
                 set {
-                    if (_amount != value) {
+                    if (Math.Abs(_amount - value) > double.Epsilon) {
                         _amount = value;
                         OnPropertyChanged(nameof(Amount));
                     }
@@ -108,7 +119,7 @@ namespace PresentationLayerWPF.MainFormContent {
             cbTrackedItems.ItemsSource = itemsToShow;
             cbTrackedItems.SelectedIndex = 0;
 
-            if (itemsToShow.Count() == 0) {
+            if (!itemsToShow.Any()) {
                 cbTrackedItems.IsEnabled = false;
                 return;
             }
@@ -163,57 +174,58 @@ namespace PresentationLayerWPF.MainFormContent {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         /// <author>dsrecec20</author>
-        private void btnAddToLog_Click(object sender, RoutedEventArgs e) {
-            bool err = false;
+        private async void btnAddToLog_Click(object sender, RoutedEventArgs e) {
             try {
-                IntakeLogService intakeLogService = new IntakeLogService();
                 var userId = LoggedUserSingleton.Instance.User.id;
-                IntakeTypeService intakeTypeService = new IntakeTypeService();
-                var idIntakeType = intakeTypeService
-                                    .GetAll()
-                                    .Where(type => type.type == "Custom log")
-                                    .Select(type => type.id)
-                                    .FirstOrDefault();
-                if (idIntakeType != null) {
-                    foreach (var chosenTrackedItem in chosenTrackedItems) {
 
-                        if (int.TryParse(chosenTrackedItem.Amount.ToString(), out _)) {
-                            IntakeLog intakeLog = new IntakeLog {
-                                amount = (decimal)chosenTrackedItem.Amount,
-                                intakeTime = DateTime.Now,
-                                idTrackedItem = chosenTrackedItem.TrackedItem.id,
-                                idUser = userId,
-                                idIntakeType = idIntakeType
-                            };
-                            intakeLogService.Add(intakeLog);
-                        } else {
-                            MessageBox.Show("Please enter a valid numeric amount.");
-                            err = true;
-                        }
-                    }
-                } else {
-                    err = true;
+                if (idIntakeType < 0) {
                     MessageBox.Show("Hold on quickly while we try to fix the intake type");
+                    return;
                 }
-            }catch(IntakeLogServiceException ex) {
-                err = true;
-                MessageBox.Show(ex.Message);
-            }catch(IntakeTypeServiceException ex) {
-                err = true;
-                MessageBox.Show(ex.Message);  
-            }catch(Exception ex) {
-                err = true;
-                MessageBox.Show(ex.Message);
-            }
-            if (!err) {
-                MessageBox.Show("Successfully added macro log");
-            }
 
-            // Continue with other logic if needed
+                var intakeLogs = CreateIntakeLogs();
+
+                if (intakeLogs.Count == 0) {
+                    return;
+                }
+
+                await intakeLogService.AddMultipleAsync(intakeLogs);
+
+                MessageBox.Show("Successfully added macro log");
+            } catch (IntakeLogServiceException ex) {
+                MessageBox.Show(ex.Message);
+            } catch (IntakeTypeServiceException ex) {
+                MessageBox.Show(ex.Message);
+            } catch (Exception ex) {
+                MessageBox.Show(ex.Message);
+            }
         }
 
-        private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
+        private List<IntakeLog> CreateIntakeLogs() {
+            var userId = LoggedUserSingleton.Instance.User.id;
+
+            var intakeLogs = chosenTrackedItems
+                .Select(chosenTrackedItem => {
+                    if (!double.TryParse(chosenTrackedItem.Amount.ToString(), out var amount)) {
+                        MessageBox.Show("Please enter a valid numeric amount.");
+                        return null;
+                    }
+
+                    return new IntakeLog {
+                        amount = (decimal)amount,
+                        intakeTime = DateTime.Now,
+                        idTrackedItem = chosenTrackedItem.TrackedItem.id,
+                        idUser = userId,
+                        idIntakeType = idIntakeType
+                    };
+                })
+                .Where(intakeLog => intakeLog != null)
+                .ToList();
+
+            return intakeLogs;
+        }
+
+        private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e) {
 
         }
     }

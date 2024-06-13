@@ -157,32 +157,43 @@ namespace PresentationLayerWPF.Main_Form_Content {
             string searchText = txtSearch.Text.ToLower();
             try {
                 if (tabControlLogs.SelectedIndex == 0) {
-                    // Intake Logs Tab
-                    IEnumerable<IntakeLog> filteredIntakeLogs = AllLogs.Where(log =>
-                         (log.intakeTime.ToString("yyyy-MM-dd HH:mm") ?? "").ToLower().Contains(searchText) ||
-                         (log.amount.ToString() ?? "").ToLower().Contains(searchText) ||
-                         (log.TrackedItem?.name ?? "").ToLower().Contains(searchText) ||
-                         (log.Food?.name ?? "").ToLower().Contains(searchText) ||
-                         (log.IntakeType?.type ?? "").ToLower().Contains(searchText)
-                     ).Reverse<IntakeLog>();
-
-                    IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
-
+                    FilterIntakeLogs(searchText);
                 } else if (tabControlLogs.SelectedIndex == 1) {
-                    IEnumerable<BiometricsLog> filteredBiometricsLogs = AllBiometricLogs.Where(log =>
-                        (log.date.ToString("yyyy-MM-dd") ?? "").ToLower().Contains(searchText) ||
-                        (log.value.ToString() ?? "").ToLower().Contains(searchText) ||
-                        (log.Biometric?.name ?? "").ToLower().Contains(searchText)
-                    ).Reverse<BiometricsLog>();
-                    BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+                    FilterBiometricsLogs(searchText);
                 }
             } catch (IntakeLogException ex) {
-                MessageBox.Show(ex.Message);
+                ShowErrorMessage(ex.Message);
             } catch (BiometricsLogException ex) {
-                MessageBox.Show(ex.Message);
+                ShowErrorMessage(ex.Message);
             } catch (Exception ex) {
-                MessageBox.Show(ex.Message);
+                ShowErrorMessage(ex.Message);
             }
+        }
+
+        private void FilterIntakeLogs(string searchText) {
+            IEnumerable<IntakeLog> filteredIntakeLogs = AllLogs.Where(log =>
+                (log.intakeTime.ToString("yyyy-MM-dd HH:mm") ?? "").ToLower().Contains(searchText) ||
+                (log.amount.ToString() ?? "").ToLower().Contains(searchText) ||
+                (log.TrackedItem?.name ?? "").ToLower().Contains(searchText) ||
+                (log.Food?.name ?? "").ToLower().Contains(searchText) ||
+                (log.IntakeType?.type ?? "").ToLower().Contains(searchText)
+            ).Reverse<IntakeLog>();
+
+            IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
+        }
+
+        private void FilterBiometricsLogs(string searchText) {
+            IEnumerable<BiometricsLog> filteredBiometricsLogs = AllBiometricLogs.Where(log =>
+                (log.date.ToString("yyyy-MM-dd") ?? "").ToLower().Contains(searchText) ||
+                (log.value.ToString() ?? "").ToLower().Contains(searchText) ||
+                (log.Biometric?.name ?? "").ToLower().Contains(searchText)
+            ).Reverse<BiometricsLog>();
+
+            BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+        }
+
+        private void ShowErrorMessage(string message) {
+            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         /// <summary>
         /// Handles the click event for the delete button, deleting the selected log entry.
@@ -195,35 +206,40 @@ namespace PresentationLayerWPF.Main_Form_Content {
                 Button button = sender as Button;
                 if (button != null) {
                     if (tabControlLogs.SelectedIndex == 0) {
-                        //Intake Tab
-                        IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
-                        if (selectedIntakeLog != null) {
-
-                            IntakeLogService intakeLogService = new IntakeLogService();
-                            intakeLogService.Delete(selectedIntakeLog.id);
-                        }
-                        var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog).Reverse<IntakeLog>();
-                        IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
-                    }
-                    else if (tabControlLogs.SelectedIndex == 1) 
-                    {
-                        //Biometrics Tab
-                        BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
-                        if (selectedBiometricsLog != null) {
-                            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
-                            biometricsLogsService.Delete(selectedBiometricsLog.id);
-                        }
-                        var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog).Reverse<BiometricsLog>();
-                        BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+                        DeleteIntakeLog(button);
+                    } else if (tabControlLogs.SelectedIndex == 1) {
+                        DeleteBiometricsLog(button);
                     }
                 }
-            } catch(IntakeLogException ex){
+            } catch (IntakeLogException ex) {
                 MessageBox.Show(ex.Message);
-            }catch(BiometricsLogException ex) {
+            } catch (BiometricsLogException ex) {
                 MessageBox.Show(ex.Message);
-            } catch(Exception ex) {
+            } catch (Exception ex) {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void DeleteIntakeLog(Button button) {
+            IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
+            if (selectedIntakeLog == null)
+                return;
+
+            intakeLogService.Delete(selectedIntakeLog.id);
+
+            var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog).Reverse<IntakeLog>();
+            IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
+        }
+
+        private void DeleteBiometricsLog(Button button) {
+            BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
+            if (selectedBiometricsLog == null)
+                return;
+
+            biometricsLogsService.Delete(selectedBiometricsLog.id);
+
+            var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog).Reverse<BiometricsLog>();
+            BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
         }
         /// <summary>
         /// Handles the click event for the update button, updating the selected log entry.
@@ -234,35 +250,39 @@ namespace PresentationLayerWPF.Main_Form_Content {
         private void btnUpdate_Click(object sender, RoutedEventArgs e) {
             try {
                 Button button = sender as Button;
-                if (button != null) {
-                    if (tabControlLogs.SelectedIndex == 0) {
-                        //Intake Tab
-                        IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
-                        if (selectedIntakeLog != null) {
+                if (button == null)
+                    return;
 
-                            IntakeLogService intakeLogService = new IntakeLogService();
-                            intakeLogService.Update(selectedIntakeLog);
-                        }
-                        var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog);
-                        IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
-                    } else if (tabControlLogs.SelectedIndex == 1) {
-                        //Biometrics Tab
-                        BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
-                        if (selectedBiometricsLog != null) {
-                            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
-                            biometricsLogsService.Update(selectedBiometricsLog);
-                        }
-                        var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog);
-                        BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
-                    }
+                if (tabControlLogs.SelectedIndex == 0) {
+                    UpdateIntakeLog(button);
+                } else if (tabControlLogs.SelectedIndex == 1) {
+                    UpdateBiometricsLog(button);
                 }
-            } catch (IntakeLogException ex) {
-                MessageBox.Show(ex.Message);
-            } catch (BiometricsLogException ex) {
-                MessageBox.Show(ex.Message);
             } catch (Exception ex) {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void UpdateIntakeLog(Button button) {
+            IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
+            if (selectedIntakeLog == null)
+                return;
+
+            intakeLogService.Update(selectedIntakeLog);
+
+            var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog);
+            IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
+        }
+
+        private void UpdateBiometricsLog(Button button) {
+            BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
+            if (selectedBiometricsLog == null)
+                return;
+
+            biometricsLogsService.Update(selectedBiometricsLog);
+
+            var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog);
+            BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
         }
     }
 }

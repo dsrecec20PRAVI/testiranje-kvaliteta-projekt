@@ -53,8 +53,8 @@ namespace DataLayer.Repositories {
             try {
                 using (var context = new MyAppModel()) {
                     return context.NutrientFoodAssociations
-                        .Where(x => x.idFood == id)
-                        .ToList().FirstOrDefault();
+                        .AsEnumerable()
+                        .FirstOrDefault(x => x.idFood == id);
                 }
             } catch (Exception ex) {
                 throw new NutrientFoodAssociationException("Failed to retrieve nutrient-food association by ID.", ex);

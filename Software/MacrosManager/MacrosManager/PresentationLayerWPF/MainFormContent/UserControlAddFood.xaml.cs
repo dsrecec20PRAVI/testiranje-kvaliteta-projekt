@@ -29,7 +29,7 @@ namespace PresentationLayerWPF.MainFormContent {
     /// </summary>
     public partial class UserControlAddFood : UserControl {
         private List<TrackedItem> trackedItems;
-        public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        private ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
 
         public class ChosenTrackedItems : INotifyPropertyChanged {
             private TrackedItem _trackedItem;
@@ -47,7 +47,7 @@ namespace PresentationLayerWPF.MainFormContent {
             public double Amount {
                 get { return _amount; }
                 set {
-                    if (_amount != value) {
+                    if (Math.Abs(_amount - value) > double.Epsilon) {
                         _amount = value;
                         OnPropertyChanged(nameof(Amount));
                     }
@@ -74,8 +74,7 @@ namespace PresentationLayerWPF.MainFormContent {
             ReloadTrackedItemsCombobox();
         }
 
-        private void UserControlAddFood_Loaded(object sender, RoutedEventArgs e)
-        {
+        private void UserControlAddFood_Loaded(object sender, RoutedEventArgs e) {
             this.Focus();
         }
 
@@ -98,7 +97,7 @@ namespace PresentationLayerWPF.MainFormContent {
             cbTrackedItems.ItemsSource = itemsToShow;
             cbTrackedItems.SelectedIndex = 0;
 
-            if (itemsToShow.Count() == 0) {
+            if (!itemsToShow.Any()) {
                 cbTrackedItems.IsEnabled = false;
                 return;
             }
@@ -134,48 +133,19 @@ namespace PresentationLayerWPF.MainFormContent {
                 FoodService foodService = new FoodService();
                 NutrientFoodAssociationService nutrientFoodAssociationService = new NutrientFoodAssociationService();
 
-                try {
-                    if (foodService.Exists(txtFoodName.Text)) {
-                        MessageBox.Show("Food with this name already exists");
-                        return;
-                    }
-                } catch (FoodServiceException ex) {
-                    HandleException("Error checking existing food", ex);
+                if (CheckExistingFood(foodService, txtFoodName.Text)) {
+                    MessageBox.Show("Food with this name already exists");
                     return;
                 }
 
-                List<NutrientFoodAssociation> nutrientFoodAssociations = new List<NutrientFoodAssociation>();
-                foreach (var item in chosenTrackedItems) {
-                    if (item.TrackedItem != null) {
-                        nutrientFoodAssociations.Add(new NutrientFoodAssociation {
-                            idFood = IndexManager.GetNextId<Food>(),
-                            idTrackedItem = item.TrackedItem.id,
-                            amount = (decimal?)item.Amount
-                        });
-                    }
-                }
+                List<NutrientFoodAssociation> nutrientFoodAssociations = CreateNutrientFoodAssociations();
 
                 if (nutrientFoodAssociations.Any()) {
                     bool isLiquidChecked = isLiquid.IsChecked.HasValue && isLiquid.IsChecked.Value;
 
-                    try {
-                        foodService.Add(new Food {
-                            name = txtFoodName.Text,
-                            description = txtDescription.Text,
-                            isLiquid = isLiquidChecked,
-                            isverified = false,
-                        });
-                    } catch (FoodServiceException ex) {
-                        HandleException("Error while adding food", ex);
-                        return;
-                    }
+                    AddNewFood(foodService, txtFoodName.Text, txtDescription.Text, isLiquidChecked);
 
-                    try {
-                        nutrientFoodAssociationService.AddRange(nutrientFoodAssociations);
-                    } catch (NutrientFoodAssociationServiceException ex) {
-                        HandleException("Error adding nutrient-food associations", ex);
-                        return;
-                    }
+                    AddNutrientFoodAssociations(nutrientFoodAssociationService, nutrientFoodAssociations);
                 }
             } catch (Exception ex) {
                 HandleException("Undefined error has occurred when trying to enter food", ex);
@@ -183,6 +153,51 @@ namespace PresentationLayerWPF.MainFormContent {
                 SetBiometricMessage("Food successfully added!", Brushes.Blue);
             }
         }
+
+        private bool CheckExistingFood(FoodService foodService, string foodName) {
+            try {
+                return foodService.Exists(foodName);
+            } catch (FoodServiceException ex) {
+                HandleException("Error checking existing food", ex);
+                return false;
+            }
+        }
+
+        private List<NutrientFoodAssociation> CreateNutrientFoodAssociations() {
+            List<NutrientFoodAssociation> nutrientFoodAssociations = new List<NutrientFoodAssociation>();
+            foreach (var item in chosenTrackedItems) {
+                if (item.TrackedItem != null) {
+                    nutrientFoodAssociations.Add(new NutrientFoodAssociation {
+                        idFood = IndexManager.GetNextId<Food>(),
+                        idTrackedItem = item.TrackedItem.id,
+                        amount = (decimal?)item.Amount
+                    });
+                }
+            }
+            return nutrientFoodAssociations;
+        }
+
+        private void AddNewFood(FoodService foodService, string foodName, string description, bool isLiquidChecked) {
+            try {
+                foodService.Add(new Food {
+                    name = foodName,
+                    description = description,
+                    isLiquid = isLiquidChecked,
+                    isverified = false,
+                });
+            } catch (FoodServiceException ex) {
+                HandleException("Error while adding food", ex);
+            }
+        }
+
+        private void AddNutrientFoodAssociations(NutrientFoodAssociationService nutrientFoodAssociationService, List<NutrientFoodAssociation> nutrientFoodAssociations) {
+            try {
+                nutrientFoodAssociationService.AddRange(nutrientFoodAssociations);
+            } catch (NutrientFoodAssociationServiceException ex) {
+                HandleException("Error adding nutrient-food associations", ex);
+            }
+        }
+
         /// <summary>
         /// Handles exceptions by displaying an error message box with the specified error details.
         /// </summary>
@@ -228,10 +243,8 @@ namespace PresentationLayerWPF.MainFormContent {
             ReloadTrackedItemsCombobox();
         }
 
-        private void UserControlAddFood_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.F1)
-            {
+        private void UserControlAddFood_PreviewKeyDown(object sender, KeyEventArgs e) {
+            if (e.Key == Key.F1) {
                 OpenPdfFile("MacrosManagerProfile.pdf");
             }
         }
@@ -244,18 +257,15 @@ namespace PresentationLayerWPF.MainFormContent {
         /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
         /// </summary>
         /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName)
-        {
+        private void OpenPdfFile(string fileName) {
 
-            try
-            {
+            try {
                 string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
                 string resourcesPath = System.IO.Path.Combine(appDirectory, "Resources", fileName);
                 string filePath = System.IO.Path.Combine(resourcesPath);
 
 
-                var pdfViewer = new PdfViewer()
-                {
+                var pdfViewer = new PdfViewer() {
                     Width = double.NaN,
                     Height = double.NaN,
                     SizeMode = SizeModes.FitToWidth,
@@ -264,8 +274,7 @@ namespace PresentationLayerWPF.MainFormContent {
 
                 pdfViewer.Document = PdfDocument.Load(filePath);
 
-                var scrollViewer = new ScrollViewer
-                {
+                var scrollViewer = new ScrollViewer {
                     Content = pdfViewer,
                     HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
                     VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
@@ -279,8 +288,7 @@ namespace PresentationLayerWPF.MainFormContent {
 
                 pdfViewer.Focus();
 
-                var pdfViewerWindow = new Window
-                {
+                var pdfViewerWindow = new Window {
                     Content = scrollViewer,
                     Title = "Login",
                     Width = double.NaN,
@@ -289,14 +297,10 @@ namespace PresentationLayerWPF.MainFormContent {
                 };
 
                 scrollViewer.Focus();
-                pdfViewerWindow.Show(); 
-            }
-            catch (System.IO.FileNotFoundException ex)
-            {
+                pdfViewerWindow.Show();
+            } catch (System.IO.FileNotFoundException ex) {
                 MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

@@ -30,7 +30,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class GoalExpectationDeleteException : GoalExpectationException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the GoalExpectationDeleteException class with a specified error message.
@@ -48,7 +47,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public GoalExpectationDeleteException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -57,7 +55,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class GoalExpectationUpdateException : GoalExpectationException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the GoalExpectationUpdateException class with a specified error message.
@@ -75,7 +72,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public GoalExpectationUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 

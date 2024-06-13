@@ -216,7 +216,7 @@ namespace PresentationLayerWPF.MainFormContent
             }
             catch (Exception ex)
             {
-                throw;
+                MessageBox.Show($"Unexpected error occured: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error); ;
             }
         }
 
@@ -448,9 +448,9 @@ namespace PresentationLayerWPF.MainFormContent
             GoalExpectation goalExpectation = new GoalExpectation();
             var goalExpectationService = new GoalExpectationService();
 
-            if (currentAmount > endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "less than");
-            if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
-            if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
+            if (currentAmount > endAmount) goalExpectation = goalExpectationService.GetAll().Find(ge => ge.name == "less than");
+            if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().Find(ge => ge.name == "maintain");
+            if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().Find(ge => ge.name == "more than");
 
             BiometricsGoal newBiometricGoal = new BiometricsGoal
             {

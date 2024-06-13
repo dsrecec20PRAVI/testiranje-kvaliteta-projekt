@@ -6,6 +6,8 @@ using BusinessLayer.Exceptions;
 using DataLayer.Exceptions;
 using DataLayer;
 using EntityLayer.Singletons;
+using System.Data.Entity;
+using System.Threading.Tasks;
 
 namespace BusinessLayer.Services {
     /// <summary>
@@ -13,7 +15,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogService : IService<IntakeLog> {
-        private IntakeLogRepository repository;
+        private readonly IntakeLogRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the IntakeLogService class.
@@ -21,6 +23,16 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public IntakeLogService() {
             repository = new IntakeLogRepository();
+        }
+
+        /// <summary>
+        /// Adds multiple IntakeLog entities asynchronously.
+        /// </summary>
+        /// <param name="intakeLogs">The list of IntakeLog entities to be added.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
+        /// <author>dsrecec20</author>
+        public async Task AddMultipleAsync(List<IntakeLog> intakeLogs) {
+            await repository.AddRangeAsync(intakeLogs);
         }
 
         /// <summary>
@@ -45,7 +57,7 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public List<IntakeLog> GetAllIntakeLogs() {
             try {
-                return (List<IntakeLog>)repository.GetAllIntakeLogs();
+                return repository.GetAllIntakeLogs();
             } catch (IntakeLogException ex) {
                 throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
             } catch (Exception ex) {
@@ -106,7 +118,7 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public List<IntakeLog> GetAllByTrackedItem(TrackedItem trackedItem) {
             try {
-                return (List<IntakeLog>)repository.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User);
+                return repository.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User);
             } catch (IntakeLogException ex) {
                 throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
             } catch (Exception ex) {
@@ -118,7 +130,7 @@ namespace BusinessLayer.Services {
         {
             try
             {
-                return (List<IntakeLog>)repository.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId);
+                return repository.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId);
             } catch (IntakeLogException ex)
             {
                 throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
