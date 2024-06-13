@@ -1,0 +1,92 @@
+﻿using BusinessLayer.Exceptions;
+using BusinessLayer.Services;
+using DataLayer.Repositories;
+using DataLayer;
+using Moq;
+using System.Collections.Generic;
+using System;
+using Xunit;
+using DataLayer.Exceptions;
+
+namespace MacrosManagerTests.UnitTests {
+    public class IntakeLogServiceTests {
+
+        private readonly Mock<IIntakeLogRepository> _mockRepository;
+        private readonly IntakeLogService _service;
+
+        public IntakeLogServiceTests() {
+            _mockRepository = new Mock<IIntakeLogRepository>();
+            _service = new IntakeLogService(_mockRepository.Object);
+        }
+
+        [Fact]
+        public void GetAll_ReturnsAllIntakeLogs() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 },
+                new IntakeLog { id = 2, intakeTime = DateTime.Now, amount = 5.2m, idTrackedItem = null, idFood = 1, idUser = 2, idIntakeType = 2 },
+                new IntakeLog { id = 3, intakeTime = DateTime.Now, amount = 7.8m, idTrackedItem = 2, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+
+            _mockRepository.Setup(repo => repo.GetAll()).Returns(intakeLogs);
+
+            // Act
+            var result = _service.GetAll();
+
+            // Assert
+            Assert.Equal(intakeLogs.Count, result.Count);
+        }
+
+        [Fact]
+        public void GetAll_ThrowsIntakeLogServiceException_WhenRepositoryThrows() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAll()).Throws(new IntakeLogException("error fetching the data!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAll());
+        }
+
+        [Fact]
+        public void GetAll_ThrowsGeneralException_WhenRepositoryThrows() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAll()).Throws(new Exception("error fetching the data!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAll());
+        }
+
+        [Fact]
+        public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsException() {
+            // Arrange
+            var intakeLog = new IntakeLog { /* Initialize properties */ };
+            _mockRepository.Setup(repo => repo.Add(intakeLog)).Throws(new Exception());
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.Add(intakeLog));
+        }
+
+        [Fact]
+        public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsIntakeLogInsertException() {
+            // Arrange
+            var intakeLog = new IntakeLog { /* Initialize properties */ };
+            _mockRepository.Setup(repo => repo.Add(intakeLog)).Throws(new IntakeLogInsertException("Error inserting the data!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceInsertException>(() => _service.Add(intakeLog));
+        }
+
+        [Fact]
+        public void Add_AddsIntakeLog_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            var intakeLog = new IntakeLog { /* Initialize properties */ };
+
+            // Act
+            _service.Add(intakeLog);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Add(intakeLog), Times.Once);
+        }
+
+    }
+}

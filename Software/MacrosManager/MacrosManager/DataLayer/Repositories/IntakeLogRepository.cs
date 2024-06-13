@@ -13,7 +13,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to intake log entities in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class IntakeLogRepository : IRepository<IntakeLog> {
+    public class IntakeLogRepository : IIntakeLogRepository {
         /// <summary>
         /// Adds a new intake log entity to the database.
         /// </summary>
