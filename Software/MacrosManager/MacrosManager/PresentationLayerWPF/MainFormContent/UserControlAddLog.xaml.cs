@@ -190,7 +190,7 @@ namespace PresentationLayerWPF.MainFormContent {
                     return;
                 }
 
-                await intakeLogService.AddMultipleAsync(intakeLogs);
+                intakeLogService.AddRange(intakeLogs);
 
                 MessageBox.Show("Successfully added macro log");
             } catch (IntakeLogServiceException ex) {

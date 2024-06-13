@@ -15,7 +15,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogService : IService<IntakeLog> {
-        private readonly IIntakeLogRepository repository;
+        private readonly IntakeLogRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the IntakeLogService class.
@@ -25,7 +25,7 @@ namespace BusinessLayer.Services {
             repository = new IntakeLogRepository();
         }
         public IntakeLogService(IIntakeLogRepository repository) {
-            this.repository = repository;
+            this.repository = (IntakeLogRepository)repository;
         }
 
         /// <summary>
@@ -37,6 +37,16 @@ namespace BusinessLayer.Services {
         public async Task AddMultipleAsync(List<IntakeLog> intakeLogs) {
             try {
                 await repository.AddRangeAsync(intakeLogs);
+            } catch (IntakeLogException ex) {
+                throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogInsertException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        public void AddRange(List<IntakeLog> intakeLogs) {
+            try {
+                repository.AddRange(intakeLogs);
             } catch (IntakeLogException ex) {
                 throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
             } catch (Exception ex) {
