@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using BusinessLayer.CsvConverters;
 using BusinessLayer.GoalAnalysisHelpers;
 using BusinessLayer.Services;
 using DataLayer;
@@ -64,7 +65,9 @@ namespace PresentationLayerWPF.MainFormContent
         {
             if (intakeLogsDataSet != null && intakeLogsDataSet.Count > 0)
             {
-                GraphDrawer.DrawScatterPlot(plotIntakeGraph.Plot, intakeLogsDataSet.Select(log => new GoalGraphItem(log.amount, log.intakeTime)).ToList());
+                var graphData = intakeLogsDataSet.Select(log => new GoalGraphItem(log.amount, log.intakeTime)).ToList();
+                GraphDrawer graphDrawer = new GraphDrawer(plotIntakeGraph.Plot, graphData);
+                graphDrawer.DrawScatterPlot();
                 plotIntakeGraph.Refresh();
             }
         }
@@ -89,12 +92,14 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void btnSaveAsCsv_Click(object sender, RoutedEventArgs e)
         {
-            
-
             try
             {
-                IntakeLogCsvConverter csvConverter = new IntakeLogCsvConverter(intakeLogsDataSet);
-                var path = csvConverter.SaveFile("MacrosManagerIntakeLogs");
+                string csvString = CsvConverter<IntakeLog>.Convert(intakeLogsDataSet, new[] { "TrackedItem", "amount", "intakeTime" });
+                string fileName = $"MacrosManagerIntakeLogs{DateTime.Now.ToLongDateString()}";
+                var csvManager = new CsvFileManager();
+                csvManager.SaveFile(fileName, csvString);
+
+                var path = csvManager.GetLastSavePath();
                 MessageBox.Show("Succesfully saved at " + path);
             }
             catch (Exception)

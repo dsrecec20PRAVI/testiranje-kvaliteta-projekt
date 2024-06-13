@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using BusinessLayer.CsvConverters;
 using BusinessLayer.GoalAnalysisHelpers;
 using BusinessLayer.Services;
 using DataLayer;
@@ -64,7 +65,8 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void DrawGraph()
         {
-            GraphDrawer.DrawScatterPlot(plotDataGraph.Plot, biometricGoalDataSet);
+            GraphDrawer graphDrawer = new GraphDrawer(plotDataGraph.Plot, biometricGoalDataSet);
+            graphDrawer.DrawScatterPlot();
             plotDataGraph.Refresh();
         }
 
@@ -75,7 +77,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void LoadBiometricLogDataSet()
         {
-            biometricGoalDataSet = GoalGraphItemConverter.ConvertBiometricsLogs(biometricLogs);
+            biometricGoalDataSet = BiometricLogGraphItemConverter.ConvertBiometricsLogs(biometricLogs);
             biometricGoalDataSet = biometricGoalDataSet.OrderBy(bl => bl.dateTime).ToList();
         }
 
@@ -83,8 +85,12 @@ namespace PresentationLayerWPF.MainFormContent
         {
             try
             {
-                BiometricGoalsCsvConverter csvConverter = new BiometricGoalsCsvConverter(biometricLogs);
-                var path = csvConverter.SaveFile("MacrosManagerBiometricLogs");
+                string csvString = CsvConverter<BiometricsLog>.Convert(biometricLogs, new[] { "Biometric", "value", "date" });
+                string fileName = $"MacrosManagerBiometricLogs{DateTime.Now.ToLongDateString()}.csv";
+                var csvManager = new CsvFileManager();
+                csvManager.SaveFile(fileName, csvString);
+
+                var path = csvManager.GetLastSavePath();
                 MessageBox.Show("Succesfully saved at " + path);
             }
             catch (Exception)
