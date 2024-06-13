@@ -9,7 +9,6 @@ using Xunit;
 using DataLayer.Exceptions;
 using System.Threading.Tasks;
 using EntityLayer.Singletons;
-using DataLayer.Indexes;
 
 namespace MacrosManagerTests.UnitTests {
     public class IntakeLogServiceTests {
