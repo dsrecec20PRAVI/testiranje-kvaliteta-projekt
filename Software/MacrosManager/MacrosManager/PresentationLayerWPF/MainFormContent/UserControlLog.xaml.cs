@@ -234,35 +234,41 @@ namespace PresentationLayerWPF.Main_Form_Content {
         private void btnUpdate_Click(object sender, RoutedEventArgs e) {
             try {
                 Button button = sender as Button;
-                if (button != null) {
-                    if (tabControlLogs.SelectedIndex == 0) {
-                        //Intake Tab
-                        IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
-                        if (selectedIntakeLog != null) {
+                if (button == null)
+                    return;
 
-                            IntakeLogService intakeLogService = new IntakeLogService();
-                            intakeLogService.Update(selectedIntakeLog);
-                        }
-                        var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog);
-                        IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
-                    } else if (tabControlLogs.SelectedIndex == 1) {
-                        //Biometrics Tab
-                        BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
-                        if (selectedBiometricsLog != null) {
-                            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
-                            biometricsLogsService.Update(selectedBiometricsLog);
-                        }
-                        var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog);
-                        BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
-                    }
+                if (tabControlLogs.SelectedIndex == 0) {
+                    UpdateIntakeLog(button);
+                } else if (tabControlLogs.SelectedIndex == 1) {
+                    UpdateBiometricsLog(button);
                 }
-            } catch (IntakeLogException ex) {
-                MessageBox.Show(ex.Message);
-            } catch (BiometricsLogException ex) {
-                MessageBox.Show(ex.Message);
             } catch (Exception ex) {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void UpdateIntakeLog(Button button) {
+            IntakeLog selectedIntakeLog = button.DataContext as IntakeLog;
+            if (selectedIntakeLog == null)
+                return;
+
+            IntakeLogService intakeLogService = new IntakeLogService();
+            intakeLogService.Update(selectedIntakeLog);
+
+            var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog);
+            IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
+        }
+
+        private void UpdateBiometricsLog(Button button) {
+            BiometricsLog selectedBiometricsLog = button.DataContext as BiometricsLog;
+            if (selectedBiometricsLog == null)
+                return;
+
+            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
+            biometricsLogsService.Update(selectedBiometricsLog);
+
+            var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog);
+            BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
         }
     }
 }
