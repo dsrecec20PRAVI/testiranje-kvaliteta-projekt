@@ -15,7 +15,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogService : IService<IntakeLog> {
-        private readonly IntakeLogRepository repository;
+        private readonly IIntakeLogRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the IntakeLogService class.
@@ -25,7 +25,7 @@ namespace BusinessLayer.Services {
             repository = new IntakeLogRepository();
         }
         public IntakeLogService(IIntakeLogRepository repository) {
-            this.repository = (IntakeLogRepository)repository;
+            this.repository = repository;
         }
 
         /// <summary>

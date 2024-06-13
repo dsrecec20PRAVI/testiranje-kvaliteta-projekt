@@ -9,6 +9,7 @@ using Xunit;
 using DataLayer.Exceptions;
 using System.Threading.Tasks;
 using EntityLayer.Singletons;
+using DataLayer.Indexes;
 
 namespace MacrosManagerTests.UnitTests {
     public class IntakeLogServiceTests {
@@ -336,6 +337,50 @@ namespace MacrosManagerTests.UnitTests {
 
             // Act & Assert
             Assert.Throws<IntakeLogServiceException>(() => _service.GetAllByCurrentDateAndUserIdAndTrackedItemId(date, userId, trackedItemId));
+        }
+
+        [Fact]
+        public void AddRange_AddsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 },
+                new IntakeLog { id = 2, intakeTime = DateTime.Now, amount = 5.2m, idTrackedItem = null, idFood = 1, idUser = 2, idIntakeType = 2 },
+                new IntakeLog { id = 3, intakeTime = DateTime.Now, amount = 7.8m, idTrackedItem = 2, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+
+            // Act
+            _service.AddRange(intakeLogs);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.AddRange(intakeLogs), Times.Once);
+        }
+
+        [Fact]
+        public void AddRange_ThrowsIntakeLogInsertException_WhenRepositoryThrowsIntakeLogException() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+            _mockRepository.Setup(repo => repo.AddRange(intakeLogs)).Throws(new IntakeLogException("Error adding intake logs."));
+
+            // Act & Assert
+            var exception = Assert.Throws<IntakeLogInsertException>(() => _service.AddRange(intakeLogs));
+            Assert.Equal("Error retrieving intake logs.", exception.Message);
+        }
+
+        [Fact]
+        public void AddRange_ThrowsIntakeLogInsertException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+            _mockRepository.Setup(repo => repo.AddRange(intakeLogs)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogInsertException>(() => _service.AddRange(intakeLogs));
         }
 
     }
