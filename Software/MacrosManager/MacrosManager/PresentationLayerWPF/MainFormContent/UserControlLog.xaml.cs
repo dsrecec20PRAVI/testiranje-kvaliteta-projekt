@@ -157,32 +157,43 @@ namespace PresentationLayerWPF.Main_Form_Content {
             string searchText = txtSearch.Text.ToLower();
             try {
                 if (tabControlLogs.SelectedIndex == 0) {
-                    // Intake Logs Tab
-                    IEnumerable<IntakeLog> filteredIntakeLogs = AllLogs.Where(log =>
-                         (log.intakeTime.ToString("yyyy-MM-dd HH:mm") ?? "").ToLower().Contains(searchText) ||
-                         (log.amount.ToString() ?? "").ToLower().Contains(searchText) ||
-                         (log.TrackedItem?.name ?? "").ToLower().Contains(searchText) ||
-                         (log.Food?.name ?? "").ToLower().Contains(searchText) ||
-                         (log.IntakeType?.type ?? "").ToLower().Contains(searchText)
-                     ).Reverse<IntakeLog>();
-
-                    IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
-
+                    FilterIntakeLogs(searchText);
                 } else if (tabControlLogs.SelectedIndex == 1) {
-                    IEnumerable<BiometricsLog> filteredBiometricsLogs = AllBiometricLogs.Where(log =>
-                        (log.date.ToString("yyyy-MM-dd") ?? "").ToLower().Contains(searchText) ||
-                        (log.value.ToString() ?? "").ToLower().Contains(searchText) ||
-                        (log.Biometric?.name ?? "").ToLower().Contains(searchText)
-                    ).Reverse<BiometricsLog>();
-                    BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+                    FilterBiometricsLogs(searchText);
                 }
             } catch (IntakeLogException ex) {
-                MessageBox.Show(ex.Message);
+                ShowErrorMessage(ex.Message);
             } catch (BiometricsLogException ex) {
-                MessageBox.Show(ex.Message);
+                ShowErrorMessage(ex.Message);
             } catch (Exception ex) {
-                MessageBox.Show(ex.Message);
+                ShowErrorMessage(ex.Message);
             }
+        }
+
+        private void FilterIntakeLogs(string searchText) {
+            IEnumerable<IntakeLog> filteredIntakeLogs = AllLogs.Where(log =>
+                (log.intakeTime.ToString("yyyy-MM-dd HH:mm") ?? "").ToLower().Contains(searchText) ||
+                (log.amount.ToString() ?? "").ToLower().Contains(searchText) ||
+                (log.TrackedItem?.name ?? "").ToLower().Contains(searchText) ||
+                (log.Food?.name ?? "").ToLower().Contains(searchText) ||
+                (log.IntakeType?.type ?? "").ToLower().Contains(searchText)
+            ).Reverse<IntakeLog>();
+
+            IntakeLogs = new ObservableCollection<IntakeLog>(filteredIntakeLogs);
+        }
+
+        private void FilterBiometricsLogs(string searchText) {
+            IEnumerable<BiometricsLog> filteredBiometricsLogs = AllBiometricLogs.Where(log =>
+                (log.date.ToString("yyyy-MM-dd") ?? "").ToLower().Contains(searchText) ||
+                (log.value.ToString() ?? "").ToLower().Contains(searchText) ||
+                (log.Biometric?.name ?? "").ToLower().Contains(searchText)
+            ).Reverse<BiometricsLog>();
+
+            BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+        }
+
+        private void ShowErrorMessage(string message) {
+            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         /// <summary>
         /// Handles the click event for the delete button, deleting the selected log entry.
