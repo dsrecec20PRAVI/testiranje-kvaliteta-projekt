@@ -1,7 +1,6 @@
 ﻿using DataLayer;
 using DataLayer.Indexes;
 using DataLayer.Repositories;
-using MacrosManagerTests.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;

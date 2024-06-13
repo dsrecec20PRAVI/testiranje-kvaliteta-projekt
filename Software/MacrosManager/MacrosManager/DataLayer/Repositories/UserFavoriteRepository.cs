@@ -4,14 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DataLayer.Exceptions;
-using MacrosManagerTests.Interfaces;
 
 namespace DataLayer.Repositories {
     /// <summary>
     /// Repository class for managing operations related to user favorites in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class UserFavoriteRepository : IRepository<UserFavorite>, IUserFavoriteRepository {
+    public class UserFavoriteRepository : IRepository<UserFavorite> {
         /// <summary>
         /// Adds a new user favorite to the database.
         /// </summary>

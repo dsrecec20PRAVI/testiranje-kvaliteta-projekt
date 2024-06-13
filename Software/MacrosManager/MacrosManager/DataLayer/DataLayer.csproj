@@ -99,7 +99,6 @@
     <Compile Include="Repositories\IntakeLogRepository.cs" />
     <Compile Include="Repositories\IntakeTypeRepository.cs" />
     <Compile Include="Repositories\IRepository.cs" />
-    <Compile Include="Repositories\IUserFavoriteRepository.cs" />
     <Compile Include="Repositories\MeasurementUnitRepository.cs" />
     <Compile Include="Repositories\NutrientFoodAssociatonRepository.cs" />
     <Compile Include="Repositories\TrackedItemRepository.cs" />

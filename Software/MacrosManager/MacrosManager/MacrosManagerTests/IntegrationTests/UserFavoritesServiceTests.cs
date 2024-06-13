@@ -3,7 +3,6 @@ using DataLayer;
 using DataLayer.Repositories;
 using FakeItEasy;
 using MacrosManagerTests.DatabaseHelpers;
-using MacrosManagerTests.Interfaces;
 using System;
 using Xunit;
 
@@ -98,7 +97,6 @@ namespace MacrosManagerTests.IntegrationTests
         public void AddUserFavorite_GivenUserFavoriteExists_ThrowsException()
         {
             // Arrange
-            var repo = A.Fake<IUserFavoriteRepository>();
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite
             {
@@ -106,7 +104,6 @@ namespace MacrosManagerTests.IntegrationTests
                 idFood = 1,
                 dateAdded = DateTime.Now
             };
-            A.CallTo(() => repo.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood)).Returns(userFavorite);
 
             // Act
             Action testCode = () => userFavoritesService.AddUserFavorite(userFavorite);
@@ -119,7 +116,6 @@ namespace MacrosManagerTests.IntegrationTests
         public void AddUserFavorite_GivenUserFavoriteNotExists_AddUserFavorite()
         {
             // Arrange
-            var repo = A.Fake<IUserFavoriteRepository>();
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite
             {
@@ -139,7 +135,6 @@ namespace MacrosManagerTests.IntegrationTests
         public void UpdateUserFavorite_GivenUserFavoriteExists_UpdateUserFavorite()
         {
             // Arrange
-            var repo = A.Fake<IUserFavoriteRepository>();
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite
             {
@@ -159,7 +154,6 @@ namespace MacrosManagerTests.IntegrationTests
         public void UpdateUserFavorite_GivenUserFavoriteNotExists_ThrowsException()
         {
             // Arrange
-            var repo = A.Fake<IUserFavoriteRepository>();
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite();
             userFavorite.idUser = 13;
@@ -190,15 +184,13 @@ namespace MacrosManagerTests.IntegrationTests
             // Assert
             Assert.NotNull(result);
         }
-
         [Fact]
         public void RemoveUserFavorite_GivenUserFavoriteNotExists_ThrowsException()
         {
             // Arrange
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite();
-            userFavorite.idUser = 13;
-            userFavorite.idFood = 5;
+            userFavorite.idUser = 26;
 
             // Act
             Action result = () => userFavoritesService.RemoveUserFavorite(userFavorite);
