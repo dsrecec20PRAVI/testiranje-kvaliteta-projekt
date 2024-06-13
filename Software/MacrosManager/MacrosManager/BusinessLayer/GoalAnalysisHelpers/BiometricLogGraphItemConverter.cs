@@ -10,7 +10,7 @@ namespace BusinessLayer.GoalAnalysisHelpers
     /// <summary>
     /// Used for converting different logs and log lists do GoalGraphItem objects or lists. (vdraganic21)
     /// </summary>
-    public static class BiometricsLogConverter
+    public static class BiometricLogGraphItemConverter
     {
         /// <summary>
         /// Converts a list of BiometricsLog objects into GoalGraphItem objects. (vdraganic21)
@@ -23,8 +23,7 @@ namespace BusinessLayer.GoalAnalysisHelpers
 
             biometricsLogs.ForEach(bl =>
             {
-                GoalGraphItem goalGraphItem = new GoalGraphItem(bl.value, bl.date);
-                goalGraphItems.Add(goalGraphItem);
+                goalGraphItems.Add(ConvertBiometricsLog(bl));
             });
 
             return goalGraphItems;

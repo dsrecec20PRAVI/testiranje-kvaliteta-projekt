@@ -77,7 +77,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void LoadBiometricLogDataSet()
         {
-            biometricGoalDataSet = GoalGraphItemConverter.ConvertBiometricsLogs(biometricLogs);
+            biometricGoalDataSet = BiometricLogGraphItemConverter.ConvertBiometricsLogs(biometricLogs);
             biometricGoalDataSet = biometricGoalDataSet.OrderBy(bl => bl.dateTime).ToList();
         }
 

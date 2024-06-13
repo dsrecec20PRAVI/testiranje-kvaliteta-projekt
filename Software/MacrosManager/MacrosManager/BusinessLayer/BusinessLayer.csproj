@@ -97,10 +97,8 @@
     <Compile Include="GoalAnalysisHelpers\BiometricGoalAnalyser.cs" />
     <Compile Include="GoalAnalysisHelpers\BiometricLogGraphItemConverter.cs" />
     <Compile Include="GoalAnalysisHelpers\IntakeGoalAnalyser.cs" />
-    <Compile Include="GoalAnalysisHelpers\IntakeLogGraphItemConverter.cs" />
     <Compile Include="Services\BiometricsGoalService.cs" />
     <Compile Include="GoalAnalysisHelpers\GoalGraphItem.cs" />
-    <Compile Include="GoalAnalysisHelpers\GoalGraphItemConverter.cs" />
     <Compile Include="Services\BiometricsLogsService.cs" />
     <Compile Include="Services\BiometricService.cs" />
     <Compile Include="Services\FoodService.cs" />
