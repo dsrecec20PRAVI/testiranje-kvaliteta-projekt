@@ -22,6 +22,7 @@ using System.Windows.Shapes;
 using Patagames.Pdf.Net.Controls.Wpf;
 using Patagames.Pdf.Net;
 using PresentationLayerWPF.Verifiers;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.MainFormContent
 {
