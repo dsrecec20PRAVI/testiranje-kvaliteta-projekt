@@ -27,7 +27,6 @@ namespace PresentationLayerWPF.MainFormContent
     public partial class UserControlFood : UserControl
     {
         private readonly FoodService foodService = new FoodService();
-        private readonly UserFavoritesService userFavoritesService1 = new UserFavoritesService();
         private List<FoodModel> originalFoods;
 
         public class FoodModel : INotifyPropertyChanged

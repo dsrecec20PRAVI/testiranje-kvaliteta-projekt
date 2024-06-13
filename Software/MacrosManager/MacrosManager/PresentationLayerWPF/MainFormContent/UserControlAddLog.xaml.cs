@@ -55,7 +55,7 @@ namespace PresentationLayerWPF.MainFormContent {
         }
 
         private List<TrackedItem> trackedItems;
-        public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        private ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
         private IntakeLogService intakeLogService;
         private IntakeTypeService intakeTypeService;
         private int idIntakeType;
@@ -80,7 +80,7 @@ namespace PresentationLayerWPF.MainFormContent {
             public double Amount {
                 get { return _amount; }
                 set {
-                    if (_amount != value) {
+                    if (Math.Abs(_amount - value) > double.Epsilon) {
                         _amount = value;
                         OnPropertyChanged(nameof(Amount));
                     }

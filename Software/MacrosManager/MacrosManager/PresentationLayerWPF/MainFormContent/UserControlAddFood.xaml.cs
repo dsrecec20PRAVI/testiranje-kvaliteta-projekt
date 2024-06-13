@@ -29,7 +29,7 @@ namespace PresentationLayerWPF.MainFormContent {
     /// </summary>
     public partial class UserControlAddFood : UserControl {
         private List<TrackedItem> trackedItems;
-        public ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
+        private ObservableCollection<ChosenTrackedItems> chosenTrackedItems = new ObservableCollection<ChosenTrackedItems>();
 
         public class ChosenTrackedItems : INotifyPropertyChanged {
             private TrackedItem _trackedItem;
@@ -47,7 +47,7 @@ namespace PresentationLayerWPF.MainFormContent {
             public double Amount {
                 get { return _amount; }
                 set {
-                    if (_amount != value) {
+                    if (Math.Abs(_amount - value) > double.Epsilon) {
                         _amount = value;
                         OnPropertyChanged(nameof(Amount));
                     }

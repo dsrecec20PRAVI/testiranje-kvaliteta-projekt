@@ -448,9 +448,9 @@ namespace PresentationLayerWPF.MainFormContent
             GoalExpectation goalExpectation = new GoalExpectation();
             var goalExpectationService = new GoalExpectationService();
 
-            if (currentAmount > endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "less than");
-            if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
-            if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
+            if (currentAmount > endAmount) goalExpectation = goalExpectationService.GetAll().Find(ge => ge.name == "less than");
+            if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().Find(ge => ge.name == "maintain");
+            if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().Find(ge => ge.name == "more than");
 
             BiometricsGoal newBiometricGoal = new BiometricsGoal
             {
