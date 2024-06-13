@@ -109,7 +109,7 @@ namespace PresentationLayerWPF.Login_and_Registration_Forms
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerRegAndBio.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerRegAndBio.pdf");
             }
         }
 

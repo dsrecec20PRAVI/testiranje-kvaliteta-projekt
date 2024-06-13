@@ -503,7 +503,7 @@ namespace PresentationLayerWPF.MainFormContent
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerGoals.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerGoals.pdf");
             }
         }
 

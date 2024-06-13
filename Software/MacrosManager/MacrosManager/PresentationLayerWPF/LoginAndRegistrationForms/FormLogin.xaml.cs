@@ -75,7 +75,7 @@ namespace PresentationLayerWPF.Login_and_Registration_Forms
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerLogin.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerLogin.pdf");
             }
         }
     }

@@ -217,7 +217,7 @@ namespace PresentationLayerWPF.MainFormContent {
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerLog.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerLog.pdf");
             }
         }
     }

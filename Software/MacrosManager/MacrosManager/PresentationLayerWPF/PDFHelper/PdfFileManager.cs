@@ -8,7 +8,7 @@ using System.Windows;
 
 namespace PresentationLayerWPF.PDFHelper
 {
-    public static class OpenPdfFile
+    public static class PdfFileManager
     {
         public static void OpenPdf(string fileName)
         {
@@ -27,12 +27,17 @@ namespace PresentationLayerWPF.PDFHelper
             }
             catch (FileNotFoundException ex)
             {
-                MessageBox.Show($"PDF file not found: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                HandleError(ex, "PDF file not found");
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                HandleError(ex, "Error opening PDF");
             }
+        }
+
+        private static void HandleError(Exception ex, string customMessage)
+        {
+            MessageBox.Show($"{customMessage}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

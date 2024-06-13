@@ -135,7 +135,7 @@ namespace PresentationLayerWPF.MainFormContent
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerFood.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerFood.pdf");
             }
         }
 

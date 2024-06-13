@@ -39,28 +39,47 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             InitializeComponent();
 
-            DateTime dateOfBirth = LoggedUserSingleton.Instance.User.dateOfBirth;
-            bool sex = LoggedUserSingleton.Instance.User.sex;
-            int ageInYears = CalculateAgeInYears(dateOfBirth, DateTime.Now);
-            string gender = WhatGender(sex);
-            string biometricHeight = BiometricsOfUserHeight(LoggedUserSingleton.Instance.User.id);
-            string biometricWeight = BiometricsOfUserWeight(LoggedUserSingleton.Instance.User.id);
+            int ageInYears;
+            string gender, biometricHeight, biometricWeight;
+
+            InitializeUserProfileBiometrics(out ageInYears, out gender, out biometricHeight, out biometricWeight);
 
             var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
             Loaded += UserControlProfile_Loaded;
 
-            foreach (var textBox in textBoxes)
-            {
-                textBox.IsReadOnly = true;
-            }
+            SetReadonly(textBoxes);
 
+            InitializeTextBoxes(ageInYears, gender, biometricHeight, biometricWeight);
+        }
 
+        private void InitializeUserProfileBiometrics(out int ageInYears, out string gender, out string biometricHeight, out string biometricWeight)
+        {
+            DateTime dateOfBirth = LoggedUserSingleton.Instance.User.dateOfBirth;
+            bool sex = LoggedUserSingleton.Instance.User.sex;
+            ageInYears = CalculateAgeInYears(dateOfBirth, DateTime.Now);
+            gender = WhatGender(sex);
+            biometricHeight = BiometricsOfUserHeight(LoggedUserSingleton.Instance.User.id);
+            biometricWeight = BiometricsOfUserWeight(LoggedUserSingleton.Instance.User.id);
+        }
+
+        private void InitializeTextBoxes(int ageInYears, string gender, string biometricHeight, string biometricWeight)
+        {
             txtHeight.Text = biometricHeight;
             txtWeight.Text = biometricWeight;
             txtSex.Text = gender;
             txtAge.Text = ageInYears.ToString();
         }
+
+        private void SetReadonly(List<TextBox> textBoxes)
+        {
+            foreach (var textBox in textBoxes)
+            {
+                textBox.IsReadOnly = true;
+            }
+        }
+
+        
 
         /// <summary>
         /// This method calls upon the methods in the Service file, 
@@ -141,7 +160,7 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerProfile.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerProfile.pdf");
             }
         }
 
@@ -169,6 +188,11 @@ namespace PresentationLayerWPF.Main_Form_Content
 
             var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
+            SetBorderProperties(borderBrush, borderThickness, textBoxes);
+        }
+
+        private static void SetBorderProperties(SolidColorBrush borderBrush, Thickness borderThickness, List<TextBox> textBoxes)
+        {
             foreach (var textBox in textBoxes)
             {
                 textBox.BorderBrush = borderBrush;
@@ -211,12 +235,7 @@ namespace PresentationLayerWPF.Main_Form_Content
 
             var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
-            foreach (var textBox in textBoxes)
-            {
-                textBox.BorderBrush = borderBrush;
-                textBox.BorderThickness = borderThickness;
-            }
-
+            SetBorderProperties(borderBrush, borderThickness, textBoxes);
         }
 
         private void AddBiometrics(BiometricsLog biometricsLog, BiometricsLogsService biometricsLogsService)

@@ -202,7 +202,7 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerToday.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerToday.pdf");
             }
         }
         private void btnAddNewGoal_Click(object sender, RoutedEventArgs e)

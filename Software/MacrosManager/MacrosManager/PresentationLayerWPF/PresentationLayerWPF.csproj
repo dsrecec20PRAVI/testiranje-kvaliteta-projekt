@@ -125,7 +125,7 @@
     <Compile Include="MainFormContent\UserControlIntakeGoalDetails.xaml.cs">
       <DependentUpon>UserControlIntakeGoalDetails.xaml</DependentUpon>
     </Compile>
-    <Compile Include="PDFHelper\OpenPdfFile.cs" />
+    <Compile Include="PDFHelper\PdfFileManager.cs" />
     <Compile Include="Verifiers\DoubleTextBoxVerifier.cs" />
     <Compile Include="Verifiers\RegistrationVerifier.cs" />
     <Page Include="DebugScreens\DebugScreen.xaml">

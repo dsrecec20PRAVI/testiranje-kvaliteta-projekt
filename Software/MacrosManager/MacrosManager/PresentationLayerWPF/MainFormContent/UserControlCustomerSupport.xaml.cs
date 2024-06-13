@@ -45,7 +45,7 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile.OpenPdf("MacrosManagerProfile.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerProfile.pdf");
             }
         }
 
