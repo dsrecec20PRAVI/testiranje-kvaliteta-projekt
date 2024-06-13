@@ -24,8 +24,6 @@ namespace BusinessLayer.GoalAnalysisHelpers
             analysis += "The end goal date is " + biometricGoal.completionDate.ToString("dd/MM/yyyy") + "\n";
             analysis += "Your goal amount is " + biometricGoal.endAmount + "\n";
 
-            //todo add more detailed analysis
-
             return analysis;
         }
     }
