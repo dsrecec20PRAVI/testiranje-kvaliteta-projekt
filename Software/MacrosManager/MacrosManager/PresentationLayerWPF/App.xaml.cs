@@ -17,8 +17,6 @@ namespace PresentationLayerWPF
     public partial class App : Application
     {
         private DispatcherTimer notificationTimer;
-
-
         /// <summary>
         /// This method creates a DispatcherTimer that activates a thread that ticks down the hours.
         /// </summary>
@@ -26,29 +24,40 @@ namespace PresentationLayerWPF
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            InitializeNotificationTimer();
+            ShowLoginForm();
+        }
 
+        private static void ShowLoginForm()
+        {
+            Login_and_Registration_Forms.FormLogin formLogin = new Login_and_Registration_Forms.FormLogin();
+            formLogin.Show();
+        }
+
+        private void InitializeNotificationTimer()
+        {
             notificationTimer = new DispatcherTimer();
             notificationTimer.Interval = TimeSpan.FromHours(5);
             notificationTimer.Tick += NotificationTimer_Tick;
             notificationTimer.Start();
-
-            Login_and_Registration_Forms.FormLogin formLogin = new Login_and_Registration_Forms.FormLogin();
-
-            formLogin.Show();
         }
 
         private void NotificationTimer_Tick(object sender, EventArgs e)
         {
-            ShowToastNotification();
+            ShowToastNotification("Be sure to check your inputs often!");
         }
-
-
         /// <summary>
         /// This method gets the xml string and converts it to a Toastable notification, which is then shown in the bottom corner
         /// </summary>
-        private void ShowToastNotification()
+        private void ShowToastNotification(string message)
         {
-            var message = "Be sure to check your inputs often!";
+            XmlDocument toastXml = GenerateToastXml(message);
+            var toast = new ToastNotification(toastXml);
+            ToastNotificationManager.CreateToastNotifier("Macros Manager").Show(toast);
+        }
+
+        private static XmlDocument GenerateToastXml(string message)
+        {
             var xml = $@"<?xml version=""1.0"" encoding=""utf-8""?>
                 <toast>
                     <visual>
@@ -60,12 +69,8 @@ namespace PresentationLayerWPF
 
             var toastXml = new XmlDocument();
             toastXml.LoadXml(xml);
-
-
-            var toast = new ToastNotification(toastXml);
-            ToastNotificationManager.CreateToastNotifier("Macros Manager").Show(toast);
+            return toastXml;
         }
-
     }
 }
 

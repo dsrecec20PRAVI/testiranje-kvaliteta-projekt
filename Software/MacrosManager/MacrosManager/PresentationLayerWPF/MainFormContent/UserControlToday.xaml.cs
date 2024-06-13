@@ -19,6 +19,7 @@ using DataLayer;
 using EntityLayer.Singletons;
 using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.Main_Form_Content
 {
@@ -161,7 +162,7 @@ namespace PresentationLayerWPF.Main_Form_Content
             _activeIntakeGoals = new ObservableCollection<IntakeGoal>(intakeGoalsList);
 
             BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
-            List<BiometricsLog> biometricsLogsList = new List<BiometricsLog>();
+            List<BiometricsLog> biometricsLogsList = new List<BiometricsLog>(); //Maknuti
 
             List<TodayBiometricsGoal> todayBiometricsGoals = new List<TodayBiometricsGoal>();
 
@@ -201,72 +202,9 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile("MacrosManagerToday.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerToday.pdf");
             }
         }
-
-
-        /// <summary>
-        /// This method opens a pdf file which contains instructions for specific screens
-        /// It takes the main root of the project, opens up the Resources folder, gets the pdf and than it gives it the values
-        /// needed to be shown properly in a newely made window.
-        /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
-        /// </summary>
-        /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName)
-        {
-
-            try
-            {
-                string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string resourcesPath = System.IO.Path.Combine("Resources", fileName);
-                string filePath = System.IO.Path.Combine(appDirectory, resourcesPath);
-
-                var pdfViewer = new PdfViewer()
-                {
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    SizeMode = SizeModes.FitToWidth,
-                    Document = PdfDocument.Load(filePath),
-                };
-
-                pdfViewer.Document = PdfDocument.Load(filePath);
-
-                var scrollViewer = new ScrollViewer
-                {
-                    Content = pdfViewer,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    CanContentScroll = true,
-                };
-
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
-
-                pdfViewer.Focus();
-
-                var pdfViewerWindow = new Window
-                {
-                    Content = scrollViewer,
-                    Title = "Login",
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                };
-
-                scrollViewer.Focus();
-                pdfViewerWindow.Show();
-            } catch (System.IO.FileNotFoundException ex)
-            {
-                MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            } catch (Exception ex)
-            {
-                MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
         private void btnAddNewGoal_Click(object sender, RoutedEventArgs e)
         {
 
@@ -295,8 +233,8 @@ namespace PresentationLayerWPF.Main_Form_Content
                 TodayIntakeGoal selectedTodayIntakeGoal = button.DataContext as TodayIntakeGoal;
                 if (selectedTodayIntakeGoal != null)
                 {
-                    var intakeGoal = selectedTodayIntakeGoal.IntakeGoals;
-                    var amount = selectedTodayIntakeGoal.IntakeAmount;
+                    var intakeGoal = selectedTodayIntakeGoal.IntakeGoals; //Maknuti
+                    var amount = selectedTodayIntakeGoal.IntakeAmount; //Maknuti
 
                     IntakeLogService intakeLogService = new IntakeLogService();
                     IntakeLog intakeLog = new IntakeLog();
@@ -360,7 +298,7 @@ namespace PresentationLayerWPF.Main_Form_Content
                 if (selectedTodayBiometricsGoal != null)
                 {
                     var biometricsGoal = selectedTodayBiometricsGoal.BiometricsGoals;
-                    var amount = selectedTodayBiometricsGoal.BiometricsAmount;
+                    var amount = selectedTodayBiometricsGoal.BiometricsAmount; //Maknuti
 
                     BiometricsLogsService biometricsLogService = new BiometricsLogsService();
                     BiometricsLog biometricsLog = new BiometricsLog();

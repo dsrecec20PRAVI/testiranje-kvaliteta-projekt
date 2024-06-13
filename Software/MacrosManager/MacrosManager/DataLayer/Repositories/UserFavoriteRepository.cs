@@ -33,12 +33,14 @@ namespace DataLayer.Repositories {
         /// <param name="idUser">The ID of the user for whom to retrieve the favorite.</param>
         /// <returns>The user favorite with the specified user ID.</returns>
         /// <author>dsrecec20</author>
-        public UserFavorite GetById(int idUser) {
+        public UserFavorite GetById(int id) {
             try {
                 using (var context = new MyAppModel()) {
                     return context.UserFavorites
-                        .Where(x => x.idUser == idUser)
-                        .ToList().FirstOrDefault();
+                        .Where(x => x.idUser == id)
+                        .AsEnumerable()
+                        .ToList()
+                        .FirstOrDefault();
                 }
             } catch (Exception ex) {
                 throw new UserFavoriteException("Failed to retrieve user favorite by ID.", ex);
@@ -121,11 +123,11 @@ namespace DataLayer.Repositories {
         /// </summary>
         /// <param name="idUser">The ID of the user whose favorites should be deleted.</param>
         /// <author>dsrecec20</author>
-        public void Delete(int idUser) {
+        public void Delete(int id) {
             try {
                 using (var context = new MyAppModel()) {
                     var favoritesToDelete = context.UserFavorites
-                        .Where(x => x.idUser == idUser)
+                        .Where(x => x.idUser == id)
                         .ToList();
 
                     if (favoritesToDelete.Any()) {

@@ -21,6 +21,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Patagames.Pdf.Net.Controls.Wpf;
 using Patagames.Pdf.Net;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.MainFormContent {
     /// <summary>
@@ -225,8 +226,12 @@ namespace PresentationLayerWPF.MainFormContent {
             return intakeLogs;
         }
 
-        private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e) {
-
+        private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.F1)
+            {
+                PdfFileManager.OpenPdf("MacrosManagerLog.pdf");
+            }
         }
     }
 }

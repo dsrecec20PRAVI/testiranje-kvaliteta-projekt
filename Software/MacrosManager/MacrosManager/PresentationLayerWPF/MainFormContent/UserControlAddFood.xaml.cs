@@ -22,6 +22,7 @@ using System.Windows.Shapes;
 using System.Xml.Linq;
 using Patagames.Pdf.Net.Controls.Wpf;
 using Patagames.Pdf.Net;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.MainFormContent {
     /// <summary>
@@ -52,7 +53,7 @@ namespace PresentationLayerWPF.MainFormContent {
                         OnPropertyChanged(nameof(Amount));
                     }
                 }
-            }
+            } //Private field i enkapsulacija u public
 
             public event PropertyChangedEventHandler PropertyChanged;
 
@@ -243,66 +244,13 @@ namespace PresentationLayerWPF.MainFormContent {
             ReloadTrackedItemsCombobox();
         }
 
-        private void UserControlAddFood_PreviewKeyDown(object sender, KeyEventArgs e) {
-            if (e.Key == Key.F1) {
-                OpenPdfFile("MacrosManagerProfile.pdf");
+        private void UserControlAddFood_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.F1)
+            {
+                PdfFileManager.OpenPdf("MacrosManagerProfile.pdf");
             }
         }
 
-
-        /// <summary>
-        /// This method opens a pdf file which contains instructions for specific screens
-        /// It takes the main root of the project, opens up the Resources folder, gets the pdf and than it gives it the values
-        /// needed to be shown properly in a newely made window.
-        /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
-        /// </summary>
-        /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName) {
-
-            try {
-                string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string resourcesPath = System.IO.Path.Combine(appDirectory, "Resources", fileName);
-                string filePath = System.IO.Path.Combine(resourcesPath);
-
-
-                var pdfViewer = new PdfViewer() {
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    SizeMode = SizeModes.FitToWidth,
-                    Document = PdfDocument.Load(filePath),
-                };
-
-                pdfViewer.Document = PdfDocument.Load(filePath);
-
-                var scrollViewer = new ScrollViewer {
-                    Content = pdfViewer,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    CanContentScroll = true,
-                };
-
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
-
-                pdfViewer.Focus();
-
-                var pdfViewerWindow = new Window {
-                    Content = scrollViewer,
-                    Title = "Login",
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                };
-
-                scrollViewer.Focus();
-                pdfViewerWindow.Show();
-            } catch (System.IO.FileNotFoundException ex) {
-                MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            } catch (Exception ex) {
-                MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
     }
 }

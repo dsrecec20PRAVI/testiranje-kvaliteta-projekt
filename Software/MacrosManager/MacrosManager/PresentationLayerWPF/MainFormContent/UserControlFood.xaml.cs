@@ -3,9 +3,11 @@ using BusinessLayer.Exceptions;
 using BusinessLayer.Services;
 using DataLayer;
 using EntityLayer.Singletons;
+using PresentationLayerWPF.PDFHelper;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -114,8 +116,13 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
+
         private void UserControlFood_PreviewKeyDown(object sender, KeyEventArgs e)
         {
+            if (e.Key == Key.F1)
+            {
+                PdfFileManager.OpenPdf("MacrosManagerFood.pdf");
+            }
         }
 
         private void btnAddNewFood_Click(object sender, RoutedEventArgs e)
@@ -236,19 +243,17 @@ namespace PresentationLayerWPF.MainFormContent
         private void btnAddFavorite_Click(object sender, RoutedEventArgs e)
         {
             UserFavoritesService userFavoritesService = new UserFavoritesService();
-            if (dgFood.SelectedItem != null)
+            if (dgFood.SelectedItem != null && dgFood.SelectedItem is FoodModel selectedFood)
             {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    var idFood = selectedFood.id;
+                var idFood = selectedFood.id;
 
-                    bool isFoodInFavorites = userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id)
-                        .Any(favorite => favorite.idFood == idFood);
+                bool isFoodInFavorites = userFavoritesService
+                    .GetUserFavorites(LoggedUserSingleton.Instance.User.id)
+                    .Any(favorite => favorite.idFood == idFood);
 
-                    HandleFavorites(userFavoritesService, userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id), idFood);
+                HandleFavorites(userFavoritesService, userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id), idFood);
 
-                    ToggleAddFavoriteButtonText();
-                }
+                ToggleAddFavoriteButtonText();
             }
             if (UserFavoritesExist())
             {
@@ -273,11 +278,13 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void HandleFavorites(UserFavoritesService userFavoritesService, List<UserFavorite> userFavorites, int idFood)
         {
-            if (userFavorites.Any(favorite => favorite.idFood == idFood))
+            var isFoodInfavorites = userFavorites.Any(favorite => favorite.idFood == idFood);
+            var message = isFoodInfavorites ? "Favorite Removed" : "Favorite Added";
+
+            if (isFoodInfavorites)
             {
                 var userFavoriteToRemove = userFavorites.FirstOrDefault(favorite => favorite.idFood == idFood);
                 userFavoritesService.RemoveUserFavorite(userFavoriteToRemove);
-                MessageBox.Show("Food removed from the favorites.", "Favorite Removed", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
@@ -289,8 +296,8 @@ namespace PresentationLayerWPF.MainFormContent
                 };
 
                 userFavoritesService.AddUserFavorite(userFavorite);
-                MessageBox.Show("Food added to the favorites.", "Favorite Added", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+            MessageBox.Show($"Food {(isFoodInfavorites ? "removed from" : "added to")} the favorites", message, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -351,7 +358,6 @@ namespace PresentationLayerWPF.MainFormContent
         private bool UserFavoritesExist()
         {
             UserFavoritesService userFavoritesService = new UserFavoritesService();
-
             var userFavorites = userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id);
             return userFavorites != null && userFavorites.Any();
         }

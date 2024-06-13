@@ -20,6 +20,7 @@ using EntityLayer.Singletons;
 using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
 using PresentationLayerWPF.Login_and_Registration_Forms;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.Main_Form_Content
 {
@@ -38,26 +39,47 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             InitializeComponent();
 
-            DateTime dateOfBirth = LoggedUserSingleton.Instance.User.dateOfBirth;
-            bool sex = LoggedUserSingleton.Instance.User.sex;
-            int ageInYears = CalculateAgeInYears(dateOfBirth, DateTime.Now);
-            string gender = WhatGender(sex);
-            string biometricHeight = BiometricsOfUserHeight(LoggedUserSingleton.Instance.User.id);
-            string biometricWeight = BiometricsOfUserWeight(LoggedUserSingleton.Instance.User.id);
+            int ageInYears;
+            string gender, biometricHeight, biometricWeight;
 
+            InitializeUserProfileBiometrics(out ageInYears, out gender, out biometricHeight, out biometricWeight);
+
+            var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
             Loaded += UserControlProfile_Loaded;
-            txtHeight.IsReadOnly = true;
-            txtWeight.IsReadOnly = true;
-            txtAge.IsReadOnly = true;
-            txtSex.IsReadOnly = true;
 
+            SetReadonly(textBoxes);
 
+            InitializeTextBoxes(ageInYears, gender, biometricHeight, biometricWeight);
+        }
+
+        private void InitializeUserProfileBiometrics(out int ageInYears, out string gender, out string biometricHeight, out string biometricWeight)
+        {
+            DateTime dateOfBirth = LoggedUserSingleton.Instance.User.dateOfBirth;
+            bool sex = LoggedUserSingleton.Instance.User.sex;
+            ageInYears = CalculateAgeInYears(dateOfBirth, DateTime.Now);
+            gender = WhatGender(sex);
+            biometricHeight = BiometricsOfUserHeight(LoggedUserSingleton.Instance.User.id);
+            biometricWeight = BiometricsOfUserWeight(LoggedUserSingleton.Instance.User.id);
+        }
+
+        private void InitializeTextBoxes(int ageInYears, string gender, string biometricHeight, string biometricWeight)
+        {
             txtHeight.Text = biometricHeight;
             txtWeight.Text = biometricWeight;
             txtSex.Text = gender;
             txtAge.Text = ageInYears.ToString();
         }
+
+        private void SetReadonly(List<TextBox> textBoxes)
+        {
+            foreach (var textBox in textBoxes)
+            {
+                textBox.IsReadOnly = true;
+            }
+        }
+
+        
 
         /// <summary>
         /// This method calls upon the methods in the Service file, 
@@ -71,7 +93,7 @@ namespace PresentationLayerWPF.Main_Form_Content
 
             List<BiometricsLog> biometricsList = biometricsLogsService.GetAllFromUser(id);
 
-            return biometricsList.Where(b => b.idBiometrics == 1).OrderByDescending(b => b.date).LastOrDefault().value.ToString("F2");
+            return biometricsList.Where(b => b.idBiometrics == 1).OrderByDescending(b => b.date).LastOrDefault()?.value.ToString("F2");
         }
 
 
@@ -87,7 +109,7 @@ namespace PresentationLayerWPF.Main_Form_Content
             
             List<BiometricsLog> biometricsList = biometricsLogsService.GetAllFromUser(id);
 
-            return biometricsList.Where(b => b.idBiometrics == 2).OrderByDescending(b => b.date).LastOrDefault().value.ToString("F2");
+            return biometricsList.Where(b => b.idBiometrics == 2).OrderByDescending(b => b.date).LastOrDefault()?.value.ToString("F2");
         }
 
 
@@ -114,14 +136,7 @@ namespace PresentationLayerWPF.Main_Form_Content
         /// <author>Duje Blažević</author>
         private string WhatGender(bool isGender)
         {
-            if (isGender)
-            {
-                return "Male";
-            }
-            else
-            {
-                return "Female";
-            }
+            return isGender ? "Male" : "Female";
         }
 
         private void UserControlProfile_Loaded(object sender, RoutedEventArgs e)
@@ -145,77 +160,13 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile("MacrosManagerProfile.pdf");
-            }
-        }
-
-
-        /// <summary>
-        /// This method opens a pdf file which contains instructions for specific screens
-        /// It takes the main root of the project, opens up the Resources folder, gets the pdf and than it gives it the values
-        /// needed to be shown properly in a newely made window.
-        /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
-        /// </summary>
-        /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName)
-        {
-
-            try
-            {
-                string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string resourcesPath = System.IO.Path.Combine("Resources", fileName);
-                string filePath = System.IO.Path.Combine(appDirectory, resourcesPath);
-
-                var pdfViewer = new PdfViewer()
-                {
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    SizeMode = SizeModes.FitToWidth,
-                    Document = PdfDocument.Load(filePath),
-                };
-
-                pdfViewer.Document = PdfDocument.Load(filePath);
-
-                var scrollViewer = new ScrollViewer
-                {
-                    Content = pdfViewer,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    CanContentScroll = true,
-                };
-
-                {
-                    scrollViewer.PreviewMouseWheel += (sender, e) =>
-                        e.Handled = true;
-                };
-
-                pdfViewer.Focus();
-
-                var pdfViewerWindow = new Window
-                {
-                    Content = scrollViewer,
-                    Title = "Login",
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                };
-
-                scrollViewer.Focus();
-                pdfViewerWindow.Show();
-            }
-            catch (System.IO.FileNotFoundException ex)
-            {
-                MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                PdfFileManager.OpenPdf("MacrosManagerProfile.pdf");
             }
         }
 
         private void ImageAchievements_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-
+            throw new NotSupportedException();
         }
 
         /// <summary>
@@ -232,16 +183,21 @@ namespace PresentationLayerWPF.Main_Form_Content
             txtHeight.IsReadOnly = false;
             txtWeight.IsReadOnly = false;
 
-            txtHeight.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
-            txtWeight.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
-            txtAge.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
-            txtSex.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
+            var borderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#20BEC8"));
+            var borderThickness = new Thickness(1);
 
+            var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
-            txtHeight.BorderThickness = new Thickness(1);
-            txtWeight.BorderThickness = new Thickness(1);
-            txtAge.BorderThickness = new Thickness(1);
-            txtSex.BorderThickness = new Thickness(1);
+            SetBorderProperties(borderBrush, borderThickness, textBoxes);
+        }
+
+        private static void SetBorderProperties(SolidColorBrush borderBrush, Thickness borderThickness, List<TextBox> textBoxes)
+        {
+            foreach (var textBox in textBoxes)
+            {
+                textBox.BorderBrush = borderBrush;
+                textBox.BorderThickness = borderThickness;
+            }
         }
 
         /// <summary>
@@ -274,17 +230,12 @@ namespace PresentationLayerWPF.Main_Form_Content
             txtHeight.IsReadOnly = true;
             txtWeight.IsReadOnly = true;
 
+            var borderBrush = new SolidColorBrush(Colors.LightGray);
+            var borderThickness = new Thickness(1);
 
-            txtHeight.BorderBrush = new SolidColorBrush(Colors.LightGray);
-            txtWeight.BorderBrush = new SolidColorBrush(Colors.LightGray);
-            txtAge.BorderBrush = new SolidColorBrush(Colors.LightGray);
-            txtSex.BorderBrush = new SolidColorBrush(Colors.LightGray);
+            var textBoxes = new List<TextBox> { txtHeight, txtWeight, txtAge, txtSex };
 
-
-            txtHeight.BorderThickness = new Thickness(1);
-            txtWeight.BorderThickness = new Thickness(1);
-            txtAge.BorderThickness = new Thickness(1);
-            txtSex.BorderThickness = new Thickness(1);
+            SetBorderProperties(borderBrush, borderThickness, textBoxes);
         }
 
         private void AddBiometrics(BiometricsLog biometricsLog, BiometricsLogsService biometricsLogsService)
