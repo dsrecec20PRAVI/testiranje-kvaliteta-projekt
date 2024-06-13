@@ -17,10 +17,23 @@ namespace MacrosManagerTests.UnitTests
             // Arrange
             List<BiometricsLog> log = null;
             var columnNames = new[] { "date", "weight" };
+            Action action = () => CsvConverter<BiometricsLog>.Convert(log, columnNames);
 
             // Act
+            // Assert
+            Assert.Throws<ArgumentException>(action);
+        }
+
+
+        [Fact]
+        public void Convert_GivenEmptyListIsPassed_ThrowsArgumentException()
+        {
+            // Arrange
+            List<BiometricsLog> log = new List<BiometricsLog>();
+            var columnNames = new[] { "date", "weight" };
             Action action = () => CsvConverter<BiometricsLog>.Convert(log, columnNames);
-            
+
+            // Act
             // Assert
             Assert.Throws<ArgumentException>(action);
         }
