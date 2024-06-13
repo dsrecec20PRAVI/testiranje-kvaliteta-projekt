@@ -53,7 +53,6 @@ namespace PresentationLayerWPF
         private void stackPanelGoals_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             SetGoals();
-
         }
 
         private void stackPanelFood_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
