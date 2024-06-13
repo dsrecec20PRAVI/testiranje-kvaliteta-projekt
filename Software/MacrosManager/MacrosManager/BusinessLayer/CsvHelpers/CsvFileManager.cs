@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BusinessLayer.FileManagers;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -14,6 +15,12 @@ namespace BusinessLayer.CsvConverters
     public class CsvFileManager
     {
         private string lastSavePath = "";
+        private readonly IFileManager fileManager;
+
+        public CsvFileManager(IFileManager fileManager)
+        {
+            this.fileManager = fileManager;
+        }
 
         /// <summary>
         /// Saves the provided CSV string to a file with the specified fileName in the application's base directory. (vdraganic21)
@@ -26,7 +33,7 @@ namespace BusinessLayer.CsvConverters
             string fullFileName = $"{fileName}.csv";
             lastSavePath = Path.Combine(baseDirectory, fullFileName);
 
-            File.WriteAllText(lastSavePath, csvString);
+            fileManager.Save(lastSavePath, csvString);
         }
 
         /// <summary>

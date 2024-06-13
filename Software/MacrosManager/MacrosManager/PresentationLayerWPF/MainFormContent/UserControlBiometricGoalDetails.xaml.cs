@@ -1,5 +1,6 @@
 ﻿using BusinessLayer;
 using BusinessLayer.CsvConverters;
+using BusinessLayer.FileManagers;
 using BusinessLayer.GoalAnalysisHelpers;
 using BusinessLayer.Services;
 using DataLayer;
@@ -87,7 +88,7 @@ namespace PresentationLayerWPF.MainFormContent
             {
                 string csvString = CsvConverter<BiometricsLog>.Convert(biometricLogs, new[] { "Biometric", "value", "date" });
                 string fileName = $"MacrosManagerBiometricLogs{DateTime.Now.ToLongDateString()}.csv";
-                var csvManager = new CsvFileManager();
+                var csvManager = new CsvFileManager(new FileManager());
                 csvManager.SaveFile(fileName, csvString);
 
                 var path = csvManager.GetLastSavePath();

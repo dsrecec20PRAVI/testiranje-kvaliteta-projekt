@@ -1,5 +1,6 @@
 ﻿using BusinessLayer;
 using BusinessLayer.CsvConverters;
+using BusinessLayer.FileManagers;
 using BusinessLayer.GoalAnalysisHelpers;
 using BusinessLayer.Services;
 using DataLayer;
@@ -96,7 +97,7 @@ namespace PresentationLayerWPF.MainFormContent
             {
                 string csvString = CsvConverter<IntakeLog>.Convert(intakeLogsDataSet, new[] { "TrackedItem", "amount", "intakeTime" });
                 string fileName = $"MacrosManagerIntakeLogs{DateTime.Now.ToLongDateString()}";
-                var csvManager = new CsvFileManager();
+                var csvManager = new CsvFileManager(new FileManager());
                 csvManager.SaveFile(fileName, csvString);
 
                 var path = csvManager.GetLastSavePath();
