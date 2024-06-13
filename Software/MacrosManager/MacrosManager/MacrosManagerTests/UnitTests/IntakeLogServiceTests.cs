@@ -57,6 +57,43 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
+        public void GetAllIntakeLogs_ReturnsAllIntakeLogs() {
+            // Arrange
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 },
+                new IntakeLog { id = 2, intakeTime = DateTime.Now, amount = 5.2m, idTrackedItem = null, idFood = 1, idUser = 2, idIntakeType = 2 },
+                new IntakeLog { id = 3, intakeTime = DateTime.Now, amount = 7.8m, idTrackedItem = 2, idFood = null, idUser = 1, idIntakeType = 1 }
+            };
+
+            _mockRepository.Setup(repo => repo.GetAllIntakeLogs()).Returns(intakeLogs);
+
+            // Act
+            var result = _service.GetAllIntakeLogs();
+
+            // Assert
+            Assert.Equal(intakeLogs.Count, result.Count);
+        }
+
+        [Fact]
+        public void GetAllIntakeLogs_ThrowsIntakeLogServiceException_WhenRepositoryThrows() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAllIntakeLogs()).Throws(new IntakeLogException("error fetching the data!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAllIntakeLogs());
+        }
+
+        [Fact]
+        public void GetAllIntakeLogs_ThrowsGeneralException_WhenRepositoryThrows() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAllIntakeLogs()).Throws(new Exception("error fetching the data!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAllIntakeLogs());
+        }
+
+        [Fact]
         public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsException() {
             // Arrange
             var intakeLog = new IntakeLog { /* Initialize properties */ };
