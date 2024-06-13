@@ -125,6 +125,7 @@
     <Compile Include="MainFormContent\UserControlIntakeGoalDetails.xaml.cs">
       <DependentUpon>UserControlIntakeGoalDetails.xaml</DependentUpon>
     </Compile>
+    <Compile Include="PDFHelper\OpenPdfFile.cs" />
     <Compile Include="Verifiers\DoubleTextBoxVerifier.cs" />
     <Compile Include="Verifiers\RegistrationVerifier.cs" />
     <Page Include="DebugScreens\DebugScreen.xaml">
@@ -311,7 +312,9 @@
     <None Include="Resources\MacrosManager.pdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Resources\MacrosManagerFood.pdf" />
+    <None Include="Resources\MacrosManagerFood.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Resources\MacrosManagerGoals.pdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -15,6 +15,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.Main_Form_Content
 {
@@ -44,48 +45,9 @@ namespace PresentationLayerWPF.Main_Form_Content
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile("MacrosManagerProfile.pdf");
+                OpenPdfFile.OpenPdf("MacrosManagerProfile.pdf");
             }
         }
-
-
-
-        /// <summary>
-        /// This method opens a pdf file which contains instructions for specific screens
-        /// It takes the main root of the project, opens up the Resources folder, gets the pdf and than it gives it the values
-        /// needed to be shown properly in a newely made window.
-        /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
-        /// </summary>
-        /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName)
-        {
-            try
-            {
-                string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string resourcesPath = System.IO.Path.Combine("Resources", fileName);
-                string filePath = System.IO.Path.Combine(appDirectory, resourcesPath);
-
-                if (!System.IO.File.Exists(filePath))
-                {
-                    throw new System.IO.FileNotFoundException($"The file {fileName} was not found.", filePath);
-                }
-
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = filePath,
-                    UseShellExecute = true 
-                });
-            }
-            catch (System.IO.FileNotFoundException ex)
-            {
-                MessageBox.Show($"PDF file not found: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
 
         private void ImageBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {

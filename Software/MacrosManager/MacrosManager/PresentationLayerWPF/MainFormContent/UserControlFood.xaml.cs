@@ -3,6 +3,7 @@ using BusinessLayer.Exceptions;
 using BusinessLayer.Services;
 using DataLayer;
 using EntityLayer.Singletons;
+using PresentationLayerWPF.PDFHelper;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -129,9 +130,13 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
+
         private void UserControlFood_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            //TODO
+            if (e.Key == Key.F1)
+            {
+                OpenPdfFile.OpenPdf("MacrosManagerFood.pdf");
+            }
         }
 
         private void btnAddNewFood_Click(object sender, RoutedEventArgs e)
