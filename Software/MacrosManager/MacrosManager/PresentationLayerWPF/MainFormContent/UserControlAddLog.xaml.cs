@@ -119,7 +119,7 @@ namespace PresentationLayerWPF.MainFormContent {
             cbTrackedItems.ItemsSource = itemsToShow;
             cbTrackedItems.SelectedIndex = 0;
 
-            if (itemsToShow.Count() == 0) {
+            if (!itemsToShow.Any()) {
                 cbTrackedItems.IsEnabled = false;
                 return;
             }
@@ -178,7 +178,7 @@ namespace PresentationLayerWPF.MainFormContent {
             try {
                 var userId = LoggedUserSingleton.Instance.User.id;
 
-                if (idIntakeType == null) {
+                if (idIntakeType < 0) {
                     MessageBox.Show("Hold on quickly while we try to fix the intake type");
                     return;
                 }
@@ -225,8 +225,7 @@ namespace PresentationLayerWPF.MainFormContent {
             return intakeLogs;
         }
 
-        private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
+        private void UserControlAddLog_PreviewKeyDown(object sender, KeyEventArgs e) {
 
         }
     }

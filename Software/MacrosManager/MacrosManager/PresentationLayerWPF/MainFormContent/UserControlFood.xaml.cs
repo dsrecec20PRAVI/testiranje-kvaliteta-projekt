@@ -95,7 +95,7 @@ namespace PresentationLayerWPF.MainFormContent
             try {
                 foodModels = ConvertToFoodModels(foodService.GetAll());
             } catch (FoodServiceException ex) {
-                MessageBox.Show("An error occurred while retrieving food models.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"An error occurred while retrieving food models. {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             return foodModels;
         }

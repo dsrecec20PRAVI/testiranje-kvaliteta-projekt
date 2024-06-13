@@ -74,8 +74,7 @@ namespace PresentationLayerWPF.MainFormContent {
             ReloadTrackedItemsCombobox();
         }
 
-        private void UserControlAddFood_Loaded(object sender, RoutedEventArgs e)
-        {
+        private void UserControlAddFood_Loaded(object sender, RoutedEventArgs e) {
             this.Focus();
         }
 
@@ -98,7 +97,7 @@ namespace PresentationLayerWPF.MainFormContent {
             cbTrackedItems.ItemsSource = itemsToShow;
             cbTrackedItems.SelectedIndex = 0;
 
-            if (itemsToShow.Count() == 0) {
+            if (!itemsToShow.Any()) {
                 cbTrackedItems.IsEnabled = false;
                 return;
             }
@@ -198,7 +197,7 @@ namespace PresentationLayerWPF.MainFormContent {
                 HandleException("Error adding nutrient-food associations", ex);
             }
         }
-        
+
         /// <summary>
         /// Handles exceptions by displaying an error message box with the specified error details.
         /// </summary>
@@ -244,10 +243,8 @@ namespace PresentationLayerWPF.MainFormContent {
             ReloadTrackedItemsCombobox();
         }
 
-        private void UserControlAddFood_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.F1)
-            {
+        private void UserControlAddFood_PreviewKeyDown(object sender, KeyEventArgs e) {
+            if (e.Key == Key.F1) {
                 OpenPdfFile("MacrosManagerProfile.pdf");
             }
         }
@@ -260,18 +257,15 @@ namespace PresentationLayerWPF.MainFormContent {
         /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
         /// </summary>
         /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName)
-        {
+        private void OpenPdfFile(string fileName) {
 
-            try
-            {
+            try {
                 string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
                 string resourcesPath = System.IO.Path.Combine(appDirectory, "Resources", fileName);
                 string filePath = System.IO.Path.Combine(resourcesPath);
 
 
-                var pdfViewer = new PdfViewer()
-                {
+                var pdfViewer = new PdfViewer() {
                     Width = double.NaN,
                     Height = double.NaN,
                     SizeMode = SizeModes.FitToWidth,
@@ -280,8 +274,7 @@ namespace PresentationLayerWPF.MainFormContent {
 
                 pdfViewer.Document = PdfDocument.Load(filePath);
 
-                var scrollViewer = new ScrollViewer
-                {
+                var scrollViewer = new ScrollViewer {
                     Content = pdfViewer,
                     HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
                     VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
@@ -295,8 +288,7 @@ namespace PresentationLayerWPF.MainFormContent {
 
                 pdfViewer.Focus();
 
-                var pdfViewerWindow = new Window
-                {
+                var pdfViewerWindow = new Window {
                     Content = scrollViewer,
                     Title = "Login",
                     Width = double.NaN,
@@ -305,14 +297,10 @@ namespace PresentationLayerWPF.MainFormContent {
                 };
 
                 scrollViewer.Focus();
-                pdfViewerWindow.Show(); 
-            }
-            catch (System.IO.FileNotFoundException ex)
-            {
+                pdfViewerWindow.Show();
+            } catch (System.IO.FileNotFoundException ex) {
                 MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

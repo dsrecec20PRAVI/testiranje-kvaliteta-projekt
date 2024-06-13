@@ -225,7 +225,6 @@ namespace PresentationLayerWPF.Main_Form_Content {
             if (selectedIntakeLog == null)
                 return;
 
-            IntakeLogService intakeLogService = new IntakeLogService();
             intakeLogService.Delete(selectedIntakeLog.id);
 
             var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog).Reverse<IntakeLog>();
@@ -237,7 +236,6 @@ namespace PresentationLayerWPF.Main_Form_Content {
             if (selectedBiometricsLog == null)
                 return;
 
-            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
             biometricsLogsService.Delete(selectedBiometricsLog.id);
 
             var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog).Reverse<BiometricsLog>();
@@ -270,7 +268,6 @@ namespace PresentationLayerWPF.Main_Form_Content {
             if (selectedIntakeLog == null)
                 return;
 
-            IntakeLogService intakeLogService = new IntakeLogService();
             intakeLogService.Update(selectedIntakeLog);
 
             var filteredIntakeLogs = AllLogs.Where(log => log != selectedIntakeLog);
@@ -282,7 +279,6 @@ namespace PresentationLayerWPF.Main_Form_Content {
             if (selectedBiometricsLog == null)
                 return;
 
-            BiometricsLogsService biometricsLogsService = new BiometricsLogsService();
             biometricsLogsService.Update(selectedBiometricsLog);
 
             var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog);

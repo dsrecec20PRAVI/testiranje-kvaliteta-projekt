@@ -28,7 +28,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeTypeDeleteException : IntakeTypeException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the IntakeTypeDeleteException class with a specified error message.
@@ -44,7 +43,6 @@ namespace DataLayer.Exceptions {
         /// <param name="message">The error message that explains the reason for the exception.</param>
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         public IntakeTypeDeleteException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -53,7 +51,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeTypeUpdateException : IntakeTypeException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the IntakeTypeUpdateException class with a specified error message.
@@ -69,7 +66,6 @@ namespace DataLayer.Exceptions {
         /// <param name="message">The error message that explains the reason for the exception.</param>
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         public IntakeTypeUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 

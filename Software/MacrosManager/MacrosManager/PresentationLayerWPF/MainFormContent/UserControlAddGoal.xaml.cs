@@ -216,7 +216,7 @@ namespace PresentationLayerWPF.MainFormContent
             }
             catch (Exception ex)
             {
-                throw;
+                MessageBox.Show($"Unexpected error occured: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error); ;
             }
         }
 
