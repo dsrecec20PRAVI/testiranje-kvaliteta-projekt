@@ -19,7 +19,6 @@ namespace BusinessLayer.Services
         {
             repository = new UserFavoriteRepository();
         }
-
         public UserFavorite GetUserFavorite(int userId, int foodId)
         {
             var userFavorite = repository.GetByIdUserAndIdFood(userId, foodId);
@@ -45,41 +44,33 @@ namespace BusinessLayer.Services
 
         public void AddUserFavorite(UserFavorite userFavorite)
         {
-            var userFavoriteExists = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
-            if (userFavoriteExists != null)
-            {
-                throw new Exception("User favorite already exists");
-            }
+            ValidateUserFavorite(userFavorite);
             repository.Add(userFavorite);
         }
 
+        private void ValidateUserFavorite(UserFavorite userFavorite)
+        {
+            var existingFavorite = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
+            foreach (var favorite in repository.GetListById(userFavorite.idUser))
+            {
+                if (favorite.idFood == userFavorite.idFood)
+                {
+                    throw new InvalidOperationException("This favorite already exists.");
+                }
+            }
+        }
         public void UpdateUserFavorite(UserFavorite userFavorite)
         {
-            var userFavoriteExists = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
-            if (userFavoriteExists == null)
-            {
-                throw new Exception("User favorite does not exist");
-            }
             repository.Update(userFavorite);
         }
 
         public void RemoveUserFavorite(UserFavorite userFavorite)
         {
-            var userFavoriteExists = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
-            if (userFavoriteExists == null)
-            {
-                throw new Exception("User favorite does not exist");
-            }
             repository.DeleteASingleFavorite(userFavorite.idUser, userFavorite.idFood);
         }
 
         public void RemoveAllUserFavorites(UserFavorite userFavorite)
         {
-            var userFavorites = repository.GetListById(userFavorite.idUser);
-            if (userFavorites.Count == 0)
-            {
-                throw new Exception("User favorite does not exist");
-            }
             repository.Delete(userFavorite.idUser);
         }
 

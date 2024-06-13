@@ -1,5 +1,6 @@
 ﻿using BusinessLayer.Services;
 using DataLayer;
+using DataLayer.Exceptions;
 using DataLayer.Repositories;
 using FakeItEasy;
 using MacrosManagerTests.DatabaseHelpers;
@@ -94,7 +95,7 @@ namespace MacrosManagerTests.IntegrationTests
         }
 
         [Fact]
-        public void AddUserFavorite_GivenUserFavoriteExists_ThrowsException()
+        public void AddUserFavorite_GivenUserFavoriteExists_ThrowsInvalidOperationException()
         {
             // Arrange
             var userFavoritesService = new UserFavoritesService();
@@ -109,7 +110,7 @@ namespace MacrosManagerTests.IntegrationTests
             Action testCode = () => userFavoritesService.AddUserFavorite(userFavorite);
 
             // Assert
-            Assert.Throws<Exception>(testCode);
+            Assert.Throws<InvalidOperationException>(testCode);
         }
 
         [Fact]
@@ -125,14 +126,14 @@ namespace MacrosManagerTests.IntegrationTests
             };
 
             // Act
-            Action result = () => userFavoritesService.AddUserFavorite(userFavorite);
+            userFavoritesService.AddUserFavorite(userFavorite);
 
             // Assert
-            Assert.NotNull(result);
+            Assert.NotNull(userFavoritesService.GetUserFavorite(userFavorite.idUser, userFavorite.idFood));
         }
 
         [Fact]
-        public void UpdateUserFavorite_GivenUserFavoriteExists_UpdateUserFavorite()
+        public void UpdateUserFavorite_GivenUserFavoriteExists_UpdateUserFavoriteDate()
         {
             // Arrange
             var userFavoritesService = new UserFavoritesService();
@@ -144,10 +145,15 @@ namespace MacrosManagerTests.IntegrationTests
             };
 
             // Act
-            Action result = () => userFavoritesService.UpdateUserFavorite(userFavorite);
+            userFavoritesService.UpdateUserFavorite(userFavorite);
+            var result = userFavoritesService.GetUserFavorite(userFavorite.idUser, userFavorite.idFood);
 
             // Assert
-            Assert.NotNull(result);
+            Assert.Multiple(() =>
+            {
+                Assert.NotNull(result);
+                Assert.Equal(userFavorite.dateAdded.Value.Date, result.dateAdded.Value.Date);
+            });
         }
 
         [Fact]
@@ -155,15 +161,18 @@ namespace MacrosManagerTests.IntegrationTests
         {
             // Arrange
             var userFavoritesService = new UserFavoritesService();
-            var userFavorite = new UserFavorite();
-            userFavorite.idUser = 13;
-            userFavorite.idFood = 5;
+            var userFavorite = new UserFavorite()
+            {
+                idUser = 26,
+                idFood = 5,
+                dateAdded = DateTime.Now
+            };
 
             // Act
-            Action result = () => userFavoritesService.UpdateUserFavorite(userFavorite);
+            userFavoritesService.UpdateUserFavorite(userFavorite);
 
             // Assert
-            Assert.Throws<Exception>(result);
+            Assert.Throws<Exception>(() => userFavoritesService.GetUserFavorite(userFavorite.idUser, userFavorite.idFood));
         }
 
         [Fact]
@@ -196,7 +205,7 @@ namespace MacrosManagerTests.IntegrationTests
             Action result = () => userFavoritesService.RemoveUserFavorite(userFavorite);
 
             // Assert
-            Assert.Throws<Exception>(result);
+            Assert.Throws<UserFavoriteDeleteException>(result);
         }
 
         [Fact]
@@ -206,13 +215,12 @@ namespace MacrosManagerTests.IntegrationTests
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite();
             userFavorite.idUser = 1;
-            userFavorite.idFood = 5;
 
             // Act
             Action result = () => userFavoritesService.RemoveUserFavorite(userFavorite);
 
             // Assert
-            Assert.Throws<Exception>(result);
+            Assert.Throws<UserFavoriteDeleteException>(result);
         }
 
         [Fact]
@@ -240,9 +248,10 @@ namespace MacrosManagerTests.IntegrationTests
 
             // Act
             Action result = () => userFavoritesService.RemoveAllUserFavorites(userFavorite);
+            
 
             // Assert
-            Assert.Throws<Exception>(result);
+            Assert.Throws<UserFavoriteDeleteException>(result);
         }
 
     }
