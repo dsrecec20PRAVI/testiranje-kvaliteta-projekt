@@ -8,6 +8,7 @@ using System;
 using Xunit;
 using DataLayer.Exceptions;
 using System.Threading.Tasks;
+using EntityLayer.Singletons;
 
 namespace MacrosManagerTests.UnitTests {
     public class IntakeLogServiceTests {
@@ -231,6 +232,50 @@ namespace MacrosManagerTests.UnitTests {
 
             // Act & Assert
             Assert.Throws<IntakeLogServiceException>(() => _service.Delete(intakeLogId));
+        }
+
+        [Fact]
+        public void GetAllByTrackedItem_ReturnsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+            // Arrange
+            var trackedItem = new TrackedItem { /* Initialize tracked item properties */ };
+            var expectedIntakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = trackedItem.id, idUser = 1, idIntakeType = 1 },
+                new IntakeLog { id = 2, intakeTime = DateTime.Now, amount = 5.2m, idFood = 1, idUser = 2, idIntakeType = 2 },
+                new IntakeLog { id = 3, intakeTime = DateTime.Now, amount = 7.8m, idTrackedItem = trackedItem.id, idUser = 1, idIntakeType = 1 }
+            };
+
+            _mockRepository.Setup(repo => repo.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User))
+                           .Returns(expectedIntakeLogs);
+
+            // Act
+            var result = _service.GetAllByTrackedItem(trackedItem);
+
+            // Assert
+            Assert.Equal(expectedIntakeLogs.Count, result.Count);
+            // Additional assertions based on your business logic
+        }
+
+        [Fact]
+        public void GetAllByTrackedItem_ThrowsIntakeLogServiceException_WhenRepositoryThrowsIntakeLogException() {
+            // Arrange
+            var trackedItem = new TrackedItem { /* Initialize tracked item properties */ };
+            _mockRepository.Setup(repo => repo.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User))
+                           .Throws(new IntakeLogException("Error retrieving intake logs!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAllByTrackedItem(trackedItem));
+        }
+
+        [Fact]
+        public void GetAllByTrackedItem_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var trackedItem = new TrackedItem { /* Initialize tracked item properties */ };
+            _mockRepository.Setup(repo => repo.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User))
+                           .Throws(new Exception("Error retrieving intake logs!"));
+
+            // Act & Assert
+            Assert.Throws<IntakeLogServiceException>(() => _service.GetAllByTrackedItem(trackedItem));
         }
 
     }
