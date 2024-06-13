@@ -59,57 +59,33 @@ namespace PresentationLayerWPF.Main_Form_Content
         /// <author>Duje Blažević</author>
         private void OpenPdfFile(string fileName)
         {
-
             try
             {
                 string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
                 string resourcesPath = System.IO.Path.Combine("Resources", fileName);
                 string filePath = System.IO.Path.Combine(appDirectory, resourcesPath);
 
-
-                var pdfViewer = new PdfViewer()
+                if (!System.IO.File.Exists(filePath))
                 {
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    SizeMode = SizeModes.FitToWidth,
-                    Document = PdfDocument.Load(filePath),
-                };
+                    throw new System.IO.FileNotFoundException($"The file {fileName} was not found.", filePath);
+                }
 
-                pdfViewer.Document = PdfDocument.Load(filePath);
-
-                var scrollViewer = new ScrollViewer
+                Process.Start(new ProcessStartInfo
                 {
-                    Content = pdfViewer,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    CanContentScroll = true,
-                };
-
-                scrollViewer.PreviewMouseWheel += (sender, e) => e.Handled = true;
-
-                pdfViewer.Focus();
-
-                var pdfViewerWindow = new Window
-                {
-                    Content = scrollViewer,
-                    Title = "Login",
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                };
-
-                scrollViewer.Focus();
-                pdfViewerWindow.Show();
+                    FileName = filePath,
+                    UseShellExecute = true 
+                });
             }
             catch (System.IO.FileNotFoundException ex)
             {
-                MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"PDF file not found: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         private void ImageBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
