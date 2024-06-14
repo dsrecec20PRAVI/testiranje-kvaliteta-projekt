@@ -12,13 +12,18 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>mcrnolatec</author>
     public class UserService {
-        private UserRepository repository;
+        private IUserRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the UserService class.
         /// </summary>
         public UserService() {
-            repository = new UserRepository();
+            this.repository = new UserRepository();
+        }
+
+        public UserService(IUserRepository repository)
+        {
+            this.repository = repository;
         }
 
         /// <summary>
@@ -69,7 +74,6 @@ namespace BusinessLayer.Services {
         public void AddUser(User user) {
             try
             {
-                user.id = IndexManager.GetNextId<User>();
                 repository.Add(user);
             } catch (UserException ex)
             {
@@ -114,9 +118,9 @@ namespace BusinessLayer.Services {
             {
                 repository.Delete(id);
             }
-            catch (UserDeleteException ex)
+            catch (UserException ex)
             {
-                throw new UserDeleteException("Error occurred while deleting user.", ex);
+                throw new UserException("Error occurred while deleting user.", ex);
             }
             catch (Exception ex)
             {

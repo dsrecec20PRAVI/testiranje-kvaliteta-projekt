@@ -102,6 +102,7 @@
     <Compile Include="Repositories\IntakeTypeRepository.cs" />
     <Compile Include="Repositories\INutrientFoodAssociationRepository.cs" />
     <Compile Include="Repositories\IRepository.cs" />
+    <Compile Include="Repositories\IUserRepository.cs" />
     <Compile Include="Repositories\MeasurementUnitRepository.cs" />
     <Compile Include="Repositories\NutrientFoodAssociatonRepository.cs" />
     <Compile Include="Repositories\TrackedItemRepository.cs" />

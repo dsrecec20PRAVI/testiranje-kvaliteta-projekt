@@ -1,4 +1,5 @@
 ﻿using DataLayer.Exceptions;
+using DataLayer.Indexes;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Migrations;
@@ -10,7 +11,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to users in the data layer.
     /// </summary>
     /// <authors>dsrecec20 & mcrnolatec</authors>
-    public class UserRepository : IRepository<User> {
+    public class UserRepository : IUserRepository {
         /// <summary>
         /// Retrieves all users from the database.
         /// </summary>
@@ -69,6 +70,7 @@ namespace DataLayer.Repositories {
         public void Add(User entity) {
             try {
                 using (var context = new MyAppModel()) {
+                    entity.id = IndexManager.GetNextId<User>();
                     context.Users.Add(entity);
                     context.SaveChanges();
                 }
