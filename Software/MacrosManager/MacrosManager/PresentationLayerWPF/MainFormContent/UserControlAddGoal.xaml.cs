@@ -180,14 +180,14 @@ namespace PresentationLayerWPF.MainFormContent
 
         private bool IsGoalActive(int userId, int trackedItemId)
         {
-            var intakeGoalService = new IntakeGoalService();
+            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
             var usersIntakeGoals = intakeGoalService.GetAllByUserId(userId);
             return usersIntakeGoals.Exists(ig => ig.idTrackedItem == trackedItemId && ig.endDate > DateTime.Today);
         }
 
         private void TryAddIntakeGoal(IntakeGoal newIntakeGoal)
         {
-            var intakeGoalService = new IntakeGoalService();
+            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
             try
             {
                 intakeGoalService.Add(newIntakeGoal);

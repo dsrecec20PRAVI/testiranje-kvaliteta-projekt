@@ -153,7 +153,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void LoadIntakeGoals()
         {
-            IntakeGoalService intakeGoalService = new IntakeGoalService();
+            IntakeGoalService intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
 
             try
             {
