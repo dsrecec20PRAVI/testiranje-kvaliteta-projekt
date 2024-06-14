@@ -11,7 +11,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to measuring unit entities in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class MeasuringUnitRepository : IRepository<MeasuringUnit> {
+    public class MeasuringUnitRepository : IMeasuringUnitRepository {
         /// <summary>
         /// Adds a new measuring unit entity to the database.
         /// </summary>

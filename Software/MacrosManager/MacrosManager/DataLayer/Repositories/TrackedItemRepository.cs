@@ -11,7 +11,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to tracked items in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class TrackedItemRepository : IRepository<TrackedItem> {
+    public class TrackedItemRepository : ITrackedItemRepository {
         /// <summary>
         /// Adds a new tracked item to the database.
         /// </summary>

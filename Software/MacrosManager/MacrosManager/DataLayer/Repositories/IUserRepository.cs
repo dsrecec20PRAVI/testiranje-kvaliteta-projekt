@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataLayer.Repositories
+{
+    public interface IUserRepository : IRepository<User>
+    {
+        User GetUserByEmailAndPassword(string email, string password);
+        bool Exists(User myUser);
+    }
+}

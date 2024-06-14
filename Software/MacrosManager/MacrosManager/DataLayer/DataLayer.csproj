@@ -102,11 +102,14 @@
     <Compile Include="Repositories\IIntakeTypeRepository.cs" />
     <Compile Include="Repositories\IBiometricsGoalRepository.cs" />
     <Compile Include="Repositories\IIntakeGoalRepository.cs" />
+    <Compile Include="Repositories\IMeasuringUnitRepository.cs" />
     <Compile Include="Repositories\IntakeGoalRepository.cs" />
     <Compile Include="Repositories\IntakeLogRepository.cs" />
     <Compile Include="Repositories\IntakeTypeRepository.cs" />
     <Compile Include="Repositories\INutrientFoodAssociationRepository.cs" />
     <Compile Include="Repositories\IRepository.cs" />
+    <Compile Include="Repositories\ITrackedItemRepository.cs" />
+    <Compile Include="Repositories\IUserRepository.cs" />
     <Compile Include="Repositories\IUserFavoriteRepository.cs" />
     <Compile Include="Repositories\MeasurementUnitRepository.cs" />
     <Compile Include="Repositories\NutrientFoodAssociatonRepository.cs" />
