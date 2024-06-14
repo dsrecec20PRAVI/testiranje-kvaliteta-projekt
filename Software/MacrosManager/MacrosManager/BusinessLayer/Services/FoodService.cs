@@ -2,6 +2,7 @@
 using BusinessLayer.Services;
 using DataLayer;
 using DataLayer.Exceptions;
+using DataLayer.Repositories;
 using EntityLayer.Cash;
 using EntityLayer.Singletons.Cache;
 using System;
@@ -16,7 +17,7 @@ namespace BusinessLayer {
     /// </summary>
     /// <author>dsrecec20</author>
     public class FoodService : IService<Food> {
-        private readonly FoodRepository repository;
+        private readonly IFoodRepository repository;
         private readonly ICacheable<Food> foodCache;
 
         /// <summary>
@@ -26,6 +27,12 @@ namespace BusinessLayer {
         public FoodService() {
             repository = new FoodRepository();
             foodCache = CacheableService.Instance.GetCache<Food>();
+        }
+
+        public FoodService(IFoodRepository repository, ICacheable<Food> foodCache) 
+        {
+            this.repository = repository;
+            this.foodCache = foodCache;
         }
 
         /// <summary>
@@ -47,7 +54,6 @@ namespace BusinessLayer {
             {
                 throw new FoodServiceException("An unexpected error occurred in FoodService.", ex);
             }
-
         }
 
         /// <summary>
@@ -86,7 +92,8 @@ namespace BusinessLayer {
         /// </summary>
         /// <param name="newFood">The Food entity to be added.</param>
         /// <author>dsrecec20</author>
-        public void Add(Food newFood) {
+        public void Add(Food newFood) 
+        {
             try {
                 repository.Add(newFood);
             } catch (FoodInsertException ex) {

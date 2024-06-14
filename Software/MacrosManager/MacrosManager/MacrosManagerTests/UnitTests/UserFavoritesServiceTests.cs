@@ -14,7 +14,6 @@ namespace MacrosManagerTests.UnitTests
 {
     public class UserFavoritesServiceTests
     {
-        private readonly UserFavoritesService _userFavoritesService;
 
         [Fact]
         public void UserFavoritesService_WhenUserFavoritesServiceIsCreated_CreatesUserFavoritesService()
