@@ -97,6 +97,7 @@
     <Compile Include="Repositories\GoalExpectationRepository.cs" />
     <Compile Include="Repositories\IBiometricsLogsRepository.cs" />
     <Compile Include="Repositories\IIntakeLogRepository.cs" />
+    <Compile Include="Repositories\IMeasuringUnitRepository.cs" />
     <Compile Include="Repositories\IntakeGoalRepository.cs" />
     <Compile Include="Repositories\IntakeLogRepository.cs" />
     <Compile Include="Repositories\IntakeTypeRepository.cs" />

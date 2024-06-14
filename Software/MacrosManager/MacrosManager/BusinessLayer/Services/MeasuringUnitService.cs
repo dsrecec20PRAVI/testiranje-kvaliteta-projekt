@@ -11,14 +11,18 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class MeasuringUnitService : IService<MeasuringUnit> {
-        private MeasuringUnitRepository repository;
+        private IMeasuringUnitRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the MeasuringUnitService class.
         /// </summary>
         /// <author>dsrecec20</author>
         public MeasuringUnitService() {
-            repository = new MeasuringUnitRepository();
+            this.repository = new MeasuringUnitRepository();
+        }
+        public MeasuringUnitService(IMeasuringUnitRepository repository)
+        {
+            this.repository = repository;
         }
 
         /// <summary>
