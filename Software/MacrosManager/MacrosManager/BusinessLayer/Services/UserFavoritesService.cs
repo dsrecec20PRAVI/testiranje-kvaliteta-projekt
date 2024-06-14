@@ -14,8 +14,7 @@ namespace BusinessLayer.Services
 {
     public class UserFavoritesService
     {
-        private UserFavoriteRepository repository;
-        private readonly IUserFavoriteRepository _repository;
+        private readonly IUserFavoriteRepository repository;
 
         public UserFavoritesService()
         {
@@ -23,7 +22,7 @@ namespace BusinessLayer.Services
         }
         public UserFavoritesService(IUserFavoriteRepository repository)
         {
-            this._repository = repository;
+            this.repository = repository;
         }
         public UserFavorite GetUserFavorite(int userId, int foodId)
         {
@@ -38,45 +37,50 @@ namespace BusinessLayer.Services
         public List<UserFavorite> GetUserFavorites(int userId)
         {
             var userFavorites = repository.GetListById(userId);
-
             if (userFavorites.Count == 0)
             {
                 return null;
             }
-
             return userFavorites;
         }
 
 
         public void AddUserFavorite(UserFavorite userFavorite)
         {
-            ValidateUserFavorite(userFavorite);
-            repository.Add(userFavorite);
-        }
-
-        private void ValidateUserFavorite(UserFavorite userFavorite)
-        {
             var existingFavorite = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
-            foreach (var favorite in repository.GetListById(userFavorite.idUser))
+            if (existingFavorite != null)
             {
-                if (favorite.idFood == userFavorite.idFood)
-                {
-                    throw new InvalidOperationException("This favorite already exists.");
-                }
+                throw new InvalidOperationException("This favorite already exists.");
             }
+            repository.Add(userFavorite);
         }
         public void UpdateUserFavorite(UserFavorite userFavorite)
         {
+            var existingFavorite = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
+            if (existingFavorite == null)
+            {
+                throw new UserFavoriteUpdateException("User favorite does not exist");
+            }
             repository.Update(userFavorite);
         }
 
         public void RemoveUserFavorite(UserFavorite userFavorite)
         {
+            var existingFavorite = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
+            if (existingFavorite == null)
+            {
+                throw new UserFavoriteDeleteException("User favorite does not exist");
+            }
             repository.DeleteASingleFavorite(userFavorite.idUser, userFavorite.idFood);
         }
 
         public void RemoveAllUserFavorites(UserFavorite userFavorite)
         {
+            var existingFavorite = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);   
+            if (existingFavorite == null)
+            {
+                throw new UserFavoriteDeleteException("User favorite does not exist");
+            }
             repository.Delete(userFavorite.idUser);
         }
 
