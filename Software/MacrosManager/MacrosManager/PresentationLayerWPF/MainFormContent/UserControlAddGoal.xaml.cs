@@ -180,14 +180,14 @@ namespace PresentationLayerWPF.MainFormContent
 
         private bool IsGoalActive(int userId, int trackedItemId)
         {
-            var intakeGoalService = new IntakeGoalService();
+            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
             var usersIntakeGoals = intakeGoalService.GetAllByUserId(userId);
             return usersIntakeGoals.Exists(ig => ig.idTrackedItem == trackedItemId && ig.endDate > DateTime.Today);
         }
 
         private void TryAddIntakeGoal(IntakeGoal newIntakeGoal)
         {
-            var intakeGoalService = new IntakeGoalService();
+            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
             try
             {
                 intakeGoalService.Add(newIntakeGoal);
@@ -304,7 +304,7 @@ namespace PresentationLayerWPF.MainFormContent
         /// </summary>
         private void LoadBiometrics()
         {
-            BiometricService biometricService = new BiometricService();
+            BiometricService biometricService = new BiometricService(new BiometricRepository());
             biometrics = biometricService.GetAll();
         }
 
@@ -486,7 +486,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private bool IsBiometricGoalActive(int userId, int biometricId)
         {
-            var biometricGoalService = new BiometricsGoalService();
+            var biometricGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
             var usersBiometricGoals = biometricGoalService.GetAllByUserId(userId);
             return usersBiometricGoals.Exists(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
         }
@@ -505,7 +505,7 @@ namespace PresentationLayerWPF.MainFormContent
         private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, double currentAmount, Biometric biometric)
         {
             var biometricsLogService = new BiometricsLogsService();
-            var biometricGoalService = new BiometricsGoalService();
+            var biometricGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
             try
             {
                 biometricsLogService.LogAmount(currentAmount, biometric);

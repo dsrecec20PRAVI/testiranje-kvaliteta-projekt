@@ -11,13 +11,13 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeGoalService : IService<IntakeGoal> {
-        private IntakeGoalRepository repository;
+        private readonly IIntakeGoalRepository repository;
         /// <summary>
         /// Initializes a new instance of the IntakeGoalService class.
         /// </summary>
         /// <author>dsrecec20</author>
-        public IntakeGoalService() {
-            repository = new IntakeGoalRepository();
+        public IntakeGoalService(IIntakeGoalRepository repository) {
+            this.repository = repository;
         }
         /// <summary>
         /// Retrieves all IntakeGoal entities.

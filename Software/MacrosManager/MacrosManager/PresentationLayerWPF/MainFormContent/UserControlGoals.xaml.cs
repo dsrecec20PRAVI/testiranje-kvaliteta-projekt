@@ -16,6 +16,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using BusinessLayer.Services;
 using DataLayer;
+using DataLayer.Repositories;
 using EntityLayer.Singletons;
 using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
@@ -132,7 +133,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void LoadBiometricGoals()
         {
-            BiometricsGoalService biometricsGoalService = new BiometricsGoalService();
+            BiometricsGoalService biometricsGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
 
             try
             {
@@ -152,7 +153,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void LoadIntakeGoals()
         {
-            IntakeGoalService intakeGoalService = new IntakeGoalService();
+            IntakeGoalService intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
 
             try
             {
