@@ -4,6 +4,7 @@ using DataLayer.Exceptions;
 using DataLayer.Repositories;
 using FakeItEasy;
 using MacrosManagerIntegrationTests.DatabaseHelpers;
+using MacrosManagerIntegrationTests.DatabaseManagers;
 using System;
 using Xunit;
 
@@ -13,8 +14,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
     {
         public UserFavoritesServiceTests()
         {
-            FoodDatabaseManager.Clear();
-            FoodDatabaseManager.AddMockData();
+            FoodDatabaseHelper.ResetDatabase();
         }
 
         [Fact]
