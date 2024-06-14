@@ -362,10 +362,6 @@
       <Project>{ff226208-41a9-4544-9e87-873c2a8c1e9a}</Project>
       <Name>BusinessLayer</Name>
     </ProjectReference>
-    <ProjectReference Include="..\DataLayer\DataLayer.csproj">
-      <Project>{2605a4cb-b652-44fb-a2fe-f00fc35f9a4f}</Project>
-      <Name>DataLayer</Name>
-    </ProjectReference>
     <ProjectReference Include="..\EntityLayer\EntityLayer.csproj">
       <Project>{233a5fe7-27bc-4561-a927-d2765194ebba}</Project>
       <Name>EntityLayer</Name>
