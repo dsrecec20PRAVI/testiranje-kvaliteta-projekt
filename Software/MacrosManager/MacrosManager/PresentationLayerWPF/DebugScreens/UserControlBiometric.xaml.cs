@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.Exceptions;
 using BusinessLayer.Services;
 using DataLayer;
+using DataLayer.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +32,7 @@ namespace PresentationLayerWPF.DebugScreens
 
         private void btnDeleteBiometric_Click(object sender, RoutedEventArgs e)
         {
-            var biometricService = new BiometricService();
+            var biometricService = new BiometricService(new BiometricRepository());
 
             Biometric biometric = dataGridBiometrics.SelectedItem as Biometric;
 
@@ -42,7 +43,7 @@ namespace PresentationLayerWPF.DebugScreens
 
         private void btnAddBiometric_Click(object sender, RoutedEventArgs e)
         {
-            var biometricService = new BiometricService();
+            var biometricService = new BiometricService(new BiometricRepository());
 
             Biometric biometric = new Biometric
             {
@@ -73,7 +74,7 @@ namespace PresentationLayerWPF.DebugScreens
 
         private void LoadBiometrics()
         {
-            var biometricService = new BiometricService();
+            var biometricService = new BiometricService(new BiometricRepository());
             var biometrics = biometricService.GetAll();
             dataGridBiometrics.ItemsSource = biometrics;
 

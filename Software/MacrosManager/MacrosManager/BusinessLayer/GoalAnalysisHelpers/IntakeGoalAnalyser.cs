@@ -12,7 +12,7 @@ namespace BusinessLayer.GoalAnalysisHelpers
     /// </summary>
     public class IntakeGoalAnalyser
     {
-        private IntakeGoal intakeGoal;
+        private readonly IntakeGoal intakeGoal;
 
         /// <summary>
         /// Initializes a new instance of the IntakeGoalAnalyser class with the specified IntakeGoal. (vdraganic21)
@@ -32,11 +32,9 @@ namespace BusinessLayer.GoalAnalysisHelpers
             string analysis = "";
 
             analysis += "You are tracking your " + intakeGoal.TrackedItem.name + ".\n";
-            analysis += "You started this goal on " + intakeGoal.intakeDate.ToString() + ".\n";
-            analysis += "The end goal date is " + intakeGoal.endDate.ToString() + ".\n";
+            analysis += "You started this goal on " + intakeGoal.intakeDate?.ToString("dd/MM/yyyy") + ".\n";
+            analysis += "The end goal date is " + intakeGoal.endDate?.ToString("dd/MM/yyyy") + ".\n";
             analysis += "Your goal amount is " + (int)intakeGoal.amount + intakeGoal.TrackedItem.MeasuringUnit.abbreviation + ".\n";
-
-            //todo add more detailed analysis
 
             return analysis;
         }

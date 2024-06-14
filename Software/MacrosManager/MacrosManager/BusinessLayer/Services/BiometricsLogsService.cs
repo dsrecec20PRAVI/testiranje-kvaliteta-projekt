@@ -13,7 +13,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricsLogsService : IService<BiometricsLog> {
-        private BiometricsLogsRepository repository;
+        private readonly IBiometricsLogsRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the BiometricsLogsService class.
@@ -22,7 +22,9 @@ namespace BusinessLayer.Services {
         public BiometricsLogsService() {
             repository = new BiometricsLogsRepository();
         }
-
+        public BiometricsLogsService(IBiometricsLogsRepository repository) {
+            this.repository = repository;
+        }
         /// <summary>
         /// Retrieves all BiometricsLog entities.
         /// </summary>
@@ -67,7 +69,7 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public List<BiometricsLog> GetAllBiometricsLogs() {
             try {
-                return (List<BiometricsLog>)repository.GetAllBiometricsLogs();
+                return repository.GetAllBiometricsLogs();
             } catch (BiometricsLogsServiceRetrieveException ex) {
                 throw new BiometricsLogsServiceRetrieveException("Error retrieving biometrics logs.", ex);
             } catch (Exception ex) {
@@ -82,7 +84,6 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public void Add(BiometricsLog newBiometricsLog) {
             try {
-                newBiometricsLog.id = IndexManager.GetNextId<BiometricsLog>();
                 repository.Add(newBiometricsLog);
             } catch (BiometricsLogInsertException ex) {
                 throw new BiometricsLogsServiceInsertException("Error adding biometrics log.", ex);
@@ -141,7 +142,7 @@ namespace BusinessLayer.Services {
         {
             try
             {
-                return (List<BiometricsLog>)repository.GetByBiometric(biometric, LoggedUserSingleton.Instance.User);
+                return repository.GetByBiometric(biometric, LoggedUserSingleton.Instance.User);
             }
             catch (BiometricsLogsServiceRetrieveException ex)
             {

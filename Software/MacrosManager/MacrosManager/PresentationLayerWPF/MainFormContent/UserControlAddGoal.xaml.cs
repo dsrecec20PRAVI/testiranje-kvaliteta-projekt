@@ -21,6 +21,8 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Patagames.Pdf.Net.Controls.Wpf;
 using Patagames.Pdf.Net;
+using PresentationLayerWPF.Verifiers;
+using PresentationLayerWPF.PDFHelper;
 
 namespace PresentationLayerWPF.MainFormContent
 {
@@ -100,7 +102,6 @@ namespace PresentationLayerWPF.MainFormContent
         {
             GoalExpectationService goalExpectationService = new GoalExpectationService();
             goalExpectations = goalExpectationService.GetAll();
-            //TODO: Use cache
         }
 
         /// <summary>
@@ -120,7 +121,6 @@ namespace PresentationLayerWPF.MainFormContent
         {
             TrackedItemService trackedItemService = new TrackedItemService();
             trackedItems = trackedItemService.GetAll();
-            //TODO: Use cache
         }
 
         /// <summary>
@@ -150,30 +150,44 @@ namespace PresentationLayerWPF.MainFormContent
 
             if (user == null)
             {
-                SetMessage("User not logged in!", Brushes.Red);
+                SetMessage("User is not logged in!", Brushes.Red);
                 return;
             }
 
-            IntakeGoal newIntakeGoal = new IntakeGoal
-            {
-                intakeDate = DateTime.Today,
-                amount = intakeAmount,
-                endDate = goalDate.Value,
-                idGoalExpectation = goalExpectation.id,
-                idTrackedItem = trackedItem.id,
-                idUser = user.id,
-            };
+            IntakeGoal newIntakeGoal = CreateNewIntakeGoal(trackedItem, goalExpectation, goalDate.Value, intakeAmount, user.id);
 
-            var intakeGoalService = new IntakeGoalService();
-
-            var usersIntakeGoals = intakeGoalService.GetAllByUserId(user.id);
-
-            if (usersIntakeGoals.Any(ig => ig.idTrackedItem == trackedItem.id && ig.endDate > DateTime.Today))
+            if (IsGoalActive(user.id, trackedItem.id))
             {
                 SetMessage("A goal of that type is already active!", Brushes.Red);
                 return;
             }
 
+            TryAddIntakeGoal(newIntakeGoal);
+        }
+
+        private IntakeGoal CreateNewIntakeGoal(TrackedItem trackedItem, GoalExpectation goalExpectation, DateTime goalDate, decimal intakeAmount, int userId)
+        {
+            return new IntakeGoal
+            {
+                intakeDate = DateTime.Today,
+                amount = intakeAmount,
+                endDate = goalDate,
+                idGoalExpectation = goalExpectation.id,
+                idTrackedItem = trackedItem.id,
+                idUser = userId,
+            };
+        }
+
+        private bool IsGoalActive(int userId, int trackedItemId)
+        {
+            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
+            var usersIntakeGoals = intakeGoalService.GetAllByUserId(userId);
+            return usersIntakeGoals.Exists(ig => ig.idTrackedItem == trackedItemId && ig.endDate > DateTime.Today);
+        }
+
+        private void TryAddIntakeGoal(IntakeGoal newIntakeGoal)
+        {
+            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
             try
             {
                 intakeGoalService.Add(newIntakeGoal);
@@ -208,16 +222,8 @@ namespace PresentationLayerWPF.MainFormContent
             TrackedItem trackedItem = cbTrackItems.SelectedItem as TrackedItem;
             if (trackedItem == null) return;
             MeasuringUnitService measuringUnitService = new MeasuringUnitService();
-
-            try
-            {
-                String measuringUnitAbbreviation = measuringUnitService.Get(trackedItem.idMeasuringUnit).abbreviation;
-                lblIntakeMeasurementUnit.Content = measuringUnitAbbreviation;
-            }
-            catch (Exception ex)
-            {
-                throw;
-            }
+            String measuringUnitAbbreviation = measuringUnitService.Get(trackedItem.idMeasuringUnit).abbreviation;
+            lblIntakeMeasurementUnit.Content = measuringUnitAbbreviation;
         }
 
         /// <summary>
@@ -298,9 +304,8 @@ namespace PresentationLayerWPF.MainFormContent
         /// </summary>
         private void LoadBiometrics()
         {
-            BiometricService biometricService = new BiometricService();
+            BiometricService biometricService = new BiometricService(new BiometricRepository());
             biometrics = biometricService.GetAll();
-            //TODO: Use cache
         }
 
         /// <summary>
@@ -411,29 +416,11 @@ namespace PresentationLayerWPF.MainFormContent
         private void AddBiometricGoal()
         {
             Biometric biometric = cbBiometrics.SelectedItem as Biometric;
-            var biometricId = biometric.id;
             var startDate = DateTime.Today;
             var endDate = dpBiometricGoalDate.SelectedDate;
-            double currentAmount;
-            double endAmount;
 
-            if (txtBiometricCurrentAmount.Text == "" || txtBiometricEndAmount.Text == "")
+            if (!ValidateBiometricGoalInput(biometric, startDate, endDate, txtBiometricCurrentAmount.Text, txtBiometricEndAmount.Text, out double currentAmount, out double endAmount))
             {
-                SetBiometricMessage("Please provide both current and target amounts.", Brushes.Red);
-                return;
-            }
-
-            if (!double.TryParse(txtBiometricCurrentAmount.Text, out currentAmount) ||
-                !double.TryParse(txtBiometricEndAmount.Text, out endAmount) ||
-                currentAmount < 0 || endAmount < 0)
-            {
-                SetBiometricMessage("Invalid input for amounts. Please enter non-negative numeric values.", Brushes.Red);
-                return;
-            }
-
-            if (startDate >= endDate)
-            {
-                SetBiometricMessage("End date must be after the current date.", Brushes.Red);
                 return;
             }
 
@@ -445,34 +432,80 @@ namespace PresentationLayerWPF.MainFormContent
                 return;
             }
 
-            GoalExpectation goalExpectation = new GoalExpectation();
-            var goalExpectationService = new GoalExpectationService();
+            GoalExpectation goalExpectation = DetermineGoalExpectation(currentAmount, endAmount);
 
-            if (currentAmount > endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "less than");
-            if (currentAmount == endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "maintain");
-            if (currentAmount < endAmount) goalExpectation = goalExpectationService.GetAll().FirstOrDefault(ge => ge.name == "more than");
+            BiometricsGoal newBiometricGoal = CreateNewBiometricGoal(biometric.id, startDate, endDate.Value, endAmount, user.id, goalExpectation.id);
 
-            BiometricsGoal newBiometricGoal = new BiometricsGoal
-            {
-                startingnDate = startDate,
-                completionDate = endDate.Value,
-                endAmount = (int)endAmount,
-                idBiometrics = biometricId,
-                idUser = user.id,
-                idGoal = goalExpectation.id
-            };
-
-            var biometricGoalService = new BiometricsGoalService();
-            var usersBiometricGoals = biometricGoalService.GetAllByUserId(user.id);
-
-            if (usersBiometricGoals.Any(bg => bg.idBiometrics == biometric.id && bg.completionDate > DateTime.Today))
+            if (IsBiometricGoalActive(user.id, biometric.id))
             {
                 SetBiometricMessage("A goal for that biometric is already active!", Brushes.Red);
                 return;
             }
 
-            var biometricsLogService = new BiometricsLogsService();
+            TryAddBiometricGoal(newBiometricGoal, currentAmount, biometric);
+        }
 
+        private bool ValidateBiometricGoalInput(Biometric biometric, DateTime startDate, DateTime? endDate, string currentAmountText, string endAmountText, out double currentAmount, out double endAmount)
+        {
+            currentAmount = 0;
+            endAmount = 0;
+
+            if (txtBiometricCurrentAmount.Text == "" || txtBiometricEndAmount.Text == "")
+            {
+                SetBiometricMessage("Please provide both current and target amounts.", Brushes.Red);
+                return false;
+            }
+
+            if (biometric == null || endDate == null || !double.TryParse(currentAmountText, out currentAmount) || !double.TryParse(endAmountText, out endAmount) || currentAmount < 0 || endAmount < 0)
+            {
+                SetBiometricMessage("Invalid input for amounts. Please enter non-negative numeric values.", Brushes.Red);
+                return false;
+            }
+
+            if (startDate >= endDate)
+            {
+                SetBiometricMessage("End date must be after the current date.", Brushes.Red);
+                return false;
+            }
+
+            return true;
+        }
+
+        private BiometricsGoal CreateNewBiometricGoal(int biometricId, DateTime startDate, DateTime endDate, double endAmount, int userId, int goalExpectationId)
+        {
+            return new BiometricsGoal
+            {
+                startingnDate = startDate,
+                completionDate = endDate,
+                endAmount = (int)endAmount,
+                idBiometrics = biometricId,
+                idUser = userId,
+                idGoal = goalExpectationId
+            };
+        }
+
+        private bool IsBiometricGoalActive(int userId, int biometricId)
+        {
+            var biometricGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
+            var usersBiometricGoals = biometricGoalService.GetAllByUserId(userId);
+            return usersBiometricGoals.Exists(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
+        }
+
+        private GoalExpectation DetermineGoalExpectation(double currentAmount, double endAmount)
+        {
+            var goalExpectationService = new GoalExpectationService();
+
+            if (currentAmount > endAmount) return goalExpectationService.GetAll().Find(ge => ge.name == "less than");
+#pragma warning disable S1244 // Floating point numbers should not be tested for equality
+            if (currentAmount == endAmount) return goalExpectationService.GetAll().Find(ge => ge.name == "maintain");
+#pragma warning restore S1244 // Floating point numbers should not be tested for equality
+            return goalExpectationService.GetAll().Find(ge => ge.name == "more than");
+        }
+
+        private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, double currentAmount, Biometric biometric)
+        {
+            var biometricsLogService = new BiometricsLogsService();
+            var biometricGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
             try
             {
                 biometricsLogService.LogAmount(currentAmount, biometric);
@@ -485,7 +518,6 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
-
         /// <summary>
         /// Sets the message content and text color for the biometric goal form. 
         /// </summary>
@@ -497,76 +529,12 @@ namespace PresentationLayerWPF.MainFormContent
             lblBiometricMessage.Foreground = color;
         }
 
-
         private void UserControlAddGoals_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.F1)
             {
-                OpenPdfFile("MacrosManagerGoals.pdf");
+                PdfFileManager.OpenPdf("MacrosManagerGoals.pdf");
             }
         }
-
-
-        /// <summary>
-        /// This method opens a pdf file which contains instructions for specific screens
-        /// It takes the main root of the project, opens up the Resources folder, gets the pdf and than it gives it the values
-        /// needed to be shown properly in a newely made window.
-        /// ScrollViewer is declared only for the responsibility of the window, so people can scroll if their screen is too small
-        /// </summary>
-        /// <author>Duje Blažević</author>
-        private void OpenPdfFile(string fileName)
-        {
-
-            try
-            {
-                string appDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string resourcesPath = System.IO.Path.Combine("Resources", fileName);
-                string filePath = System.IO.Path.Combine(appDirectory, resourcesPath);
-
-                var pdfViewer = new PdfViewer()
-                {
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    SizeMode = SizeModes.FitToWidth,
-                    Document = PdfDocument.Load(filePath),
-                };
-
-                pdfViewer.Document = PdfDocument.Load(filePath);
-
-                var scrollViewer = new ScrollViewer
-                {
-                    Content = pdfViewer,
-                    HorizontalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    VerticalScrollBarVisibility = ScrollBarVisibility.Visible,
-                    CanContentScroll = true,
-                };
-
-                scrollViewer.PreviewMouseWheel += (sender, e) => e.Handled = true;
-
-                pdfViewer.Focus();
-
-                var pdfViewerWindow = new Window
-                {
-                    Content = scrollViewer,
-                    Title = "Login",
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                };
-
-                scrollViewer.Focus();
-                pdfViewerWindow.Show();
-            }
-            catch (System.IO.FileNotFoundException ex)
-            {
-                MessageBox.Show($"PDF file not found.   {ex.Message} ", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error opening PDF: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-
     }
 }

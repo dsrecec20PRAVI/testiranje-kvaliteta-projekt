@@ -28,7 +28,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserFavoriteDeleteException : UserFavoriteException {
-        private Exception ex;
         /// <summary>
         /// Initializes a new instance of the UserFavoriteDeleteException class with a specified error message.
         /// </summary>
@@ -44,7 +43,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserFavoriteDeleteException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
     /// <summary>
@@ -52,7 +50,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserFavoriteUpdateException : UserFavoriteException {
-        private Exception ex;
         /// <summary>
         /// Initializes a new instance of the UserFavoriteUpdateException class with a specified error message.
         /// </summary>
@@ -68,7 +65,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserFavoriteUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
     /// <summary>

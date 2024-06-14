@@ -30,6 +30,9 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricsLogDeleteException : BiometricsLogException {
+        public BiometricsLogDeleteException(string message) : base(message) {
+        }
+
         /// <summary>
         /// Initializes a new instance of the BiometricsLogDeleteException class with a specified error message
         /// and a reference to the inner exception that is the cause of this exception.
@@ -46,7 +49,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricsLogUpdateException : BiometricsLogException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the BiometricsLogUpdateException class with a specified error message.
@@ -64,7 +66,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public BiometricsLogUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -72,6 +73,9 @@ namespace DataLayer.Exceptions {
     /// Represents an exception specifically for errors during the insertion of biometrics logs.
     /// </summary>
     public class BiometricsLogInsertException : BiometricsLogException {
+        public BiometricsLogInsertException(string message) : base(message) {
+        }
+
         /// <summary>
         /// Initializes a new instance of the BiometricsLogInsertException class with a specified error message
         /// and a reference to the inner exception that is the cause of this exception.

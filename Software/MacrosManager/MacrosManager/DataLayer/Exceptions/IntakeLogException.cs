@@ -30,7 +30,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogDeleteException : IntakeLogException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the IntakeLogDeleteException class with a specified error message.
@@ -48,7 +47,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public IntakeLogDeleteException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -57,7 +55,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogUpdateException : IntakeLogException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the IntakeLogUpdateException class with a specified error message.
@@ -75,7 +72,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public IntakeLogUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -84,6 +80,9 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogInsertException : IntakeLogException {
+        public IntakeLogInsertException(string message) : base(message) {
+        }
+
         /// <summary>
         /// Initializes a new instance of the IntakeLogInsertException class with a specified error message
         /// and a reference to the inner exception that is the cause of this exception.

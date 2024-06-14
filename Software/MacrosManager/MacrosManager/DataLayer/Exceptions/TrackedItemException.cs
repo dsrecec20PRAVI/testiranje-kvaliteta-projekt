@@ -34,7 +34,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class TrackedItemDeleteException : TrackedItemException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the TrackedItemDeleteException class with a specified error message.
@@ -52,7 +51,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public TrackedItemDeleteException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -61,7 +59,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class TrackedItemUpdateException : TrackedItemException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the TrackedItemUpdateException class with a specified error message.
@@ -79,7 +76,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public TrackedItemUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 

@@ -3,6 +3,7 @@ using BusinessLayer.Exceptions;
 using BusinessLayer.Services;
 using DataLayer;
 using EntityLayer.Singletons;
+using PresentationLayerWPF.PDFHelper;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,6 +19,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static PresentationLayerWPF.MainFormContent.UserControlFood;
 
 namespace PresentationLayerWPF.MainFormContent
 {
@@ -27,7 +29,6 @@ namespace PresentationLayerWPF.MainFormContent
     public partial class UserControlFood : UserControl
     {
         private readonly FoodService foodService = new FoodService();
-        private readonly UserFavoritesService userFavoritesService1 = new UserFavoritesService();
         private List<FoodModel> originalFoods;
 
         public class FoodModel : INotifyPropertyChanged
@@ -60,34 +61,23 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
-        public UserControlFood()
-        {
+        public UserControlFood() {
             InitializeComponent();
-            InitializeUIByUserRole();
-
-            originalFoods = foodService.GetAll().Select(food => new FoodModel
-            {
-                IsVerified = food.isverified,
-                id = food.id,
-                name = food.name,
-                isLiquid = food.isLiquid,
-                description = food.description
-            }).ToList();
-
-
+            SetAdminVisibility();
+            SetFavoritesEnabled();
             LoadData();
             Loaded += UserControlFood_Loaded;
         }
 
-        private void InitializeUIByUserRole()
-        {
-            if (LoggedUserSingleton.Instance.User.isAdmin)
-            {
+        private void SetAdminVisibility() {
+            if (LoggedUserSingleton.Instance.User.isAdmin) {
                 btnVerification.Visibility = Visibility.Visible;
                 btnDelete.Visibility = Visibility.Visible;
             }
-            if (UserFavoritesExist())
-            {
+        }
+
+        private void SetFavoritesEnabled() {
+            if (UserFavoritesExist()) {
                 btnFavorites.IsEnabled = true;
             }
         }
@@ -97,23 +87,20 @@ namespace PresentationLayerWPF.MainFormContent
             this.Focus();
         }
 
-        private void LoadData()
-        {
-            List<FoodModel> foods = new List<FoodModel>();
-            //foods = foodService.GetAllFoods();
-            //TODO napravi da dgFood sakriva IntakeLogs i NutrientFoodAssociations
-            foods = foodService.GetAll().Select(food => new FoodModel
-            {
-                IsVerified = food.isverified,
-                id = food.id,
-                name = food.name,
-                isLiquid = food.isLiquid,
-                description = food.description
-            }).ToList();
-
-            dgFood.ItemsSource = foods;
+        private void LoadData() {
+            dgFood.ItemsSource = GetFoodModels();
         }
 
+        private List<FoodModel> GetFoodModels() {
+            List<FoodModel> foodModels = new List<FoodModel>();
+            try {
+                foodModels = ConvertToFoodModels(foodService.GetAll());
+            } catch (FoodServiceException ex) {
+                MessageBox.Show($"An error occurred while retrieving food models. {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            return foodModels;
+        }
+        
         private void dgFood_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             if (e.PropertyName == "IntakeLogs" || e.PropertyName == "NutrientFoodAssociations" || e.PropertyName == "id")
@@ -129,9 +116,13 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
+
         private void UserControlFood_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            //TODO
+            if (e.Key == Key.F1)
+            {
+                PdfFileManager.OpenPdf("MacrosManagerFood.pdf");
+            }
         }
 
         private void btnAddNewFood_Click(object sender, RoutedEventArgs e)
@@ -139,116 +130,91 @@ namespace PresentationLayerWPF.MainFormContent
             MainFormGuiManager.SetMainFormContent(new UserControlAddFood());
         }
 
-        private void btnAddToIntakeLog_Click(object sender, RoutedEventArgs e)
-        {
-            bool success = true;
-            try
-            {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    if (double.TryParse(txtAmount.Text, out double amount) && amount > 0)
-                    {
-                        IntakeLogService intakeLogService = new IntakeLogService();
-                        var idUser = LoggedUserSingleton.Instance.User.id;
-                        IntakeLog intakeLogEntry = new IntakeLog
-                        {
-                            idFood = selectedFood.id,
-                            amount = (decimal)amount,
-                            idIntakeType = 1,
-                            idUser = idUser,
-                            intakeTime = DateTime.Now
-                        };
-
-                        intakeLogService.Add(intakeLogEntry);
-
+        private void btnAddToIntakeLog_Click(object sender, RoutedEventArgs e) {
+            try {
+                if (dgFood.SelectedItem is FoodModel selectedFood) {
+                    if (double.TryParse(txtAmount.Text, out double amount) && amount > 0) {
+                        AddFoodToIntakeLog(selectedFood, amount);
+                        MessageBox.Show("Successfully added food to intake log.", "Food added to intake log", MessageBoxButton.OK, MessageBoxImage.Information);
                         txtAmount.Text = string.Empty;
-                    }
-                    else
-                    {
+                        LoadData();
+                    } else {
                         MessageBox.Show("Please enter a valid positive number for the amount.", "Invalid Amount", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        success = false;
                     }
-                }
-                else
-                {
+                } else {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    success = false;
                 }
-                if (success)
-                    MessageBox.Show("Successfully added food to intake log.", "Food added to intake log", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (IntakeLogServiceException mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            catch (Exception mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            if (success)
-            {
-                LoadData();
+            } catch (IntakeLogServiceException ex) {
+                MessageBox.Show(ex.Message);
             }
         }
 
-        private void btnVerification_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (!(dgFood.SelectedItem is FoodModel selectedFood))
-                {
+        private void AddFoodToIntakeLog(FoodModel selectedFood, double amount) {
+            IntakeLogService intakeLogService = new IntakeLogService();
+            var idUser = LoggedUserSingleton.Instance.User.id;
+            IntakeLog intakeLogEntry = new IntakeLog {
+                idFood = selectedFood.id,
+                amount = (decimal)amount,
+                idIntakeType = 1,
+                idUser = idUser,
+                intakeTime = DateTime.Now
+            };
+
+            intakeLogService.Add(intakeLogEntry);
+        }
+
+        private void btnVerification_Click(object sender, RoutedEventArgs e) {
+            try {
+                if (!(dgFood.SelectedItem is FoodModel selectedFood)) {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-                var food = foodService.Get(selectedFood.id);
-                if (food == null)
-                {
-                    return;
+
+                UpdateVerificationStatus(selectedFood);
+
+                MessageBox.Show("Successfully changed verification status.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
+            } catch (FoodServiceException mess) {
+                MessageBox.Show(mess.Message);
+            } catch (Exception mess) {
+                MessageBox.Show(mess.Message);
+            }
+        }
+
+        private void UpdateVerificationStatus(FoodModel selectedFood) {
+            var food = foodService.Get(selectedFood.id);
+            if (food != null) {
+                if (selectedFood.IsVerified == null || selectedFood.IsVerified == false) {
+                    selectedFood.IsVerified = true;
+                } else {
+                    selectedFood.IsVerified = false;
                 }
 
-                selectedFood.IsVerified = selectedFood.IsVerified == null ? false : !selectedFood.IsVerified;
                 food.isverified = selectedFood.IsVerified;
                 foodService.Update(food);
                 LoadData();
-
-                MessageBox.Show("Successfully changed verification status.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (FoodServiceException mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            catch (Exception mess)
-            {
-                MessageBox.Show(mess.Message);
             }
         }
 
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (dgFood.SelectedItem is FoodModel selectedFood)
-                {
-                    var food = foodService.Get(selectedFood.id);
-                    if (food != null)
-                    {
-                        foodService.Delete(food.id);
-                        LoadData();
-                    }
-                }
-                else
-                {
+        private void btnDelete_Click(object sender, RoutedEventArgs e) {
+            try {
+                if (dgFood.SelectedItem is FoodModel selectedFood) {
+                    DeleteFood(selectedFood);
+                    LoadData();
+                    MessageBox.Show("Successfully deleted selected food.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
+                } else {
                     MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
-                MessageBox.Show("Successfully deleted selected food.", "Verification status changed", MessageBoxButton.OK, MessageBoxImage.Information);
+            } catch (FoodServiceException ex) {
+                MessageBox.Show(ex.Message);
+            } catch (Exception ex) {
+                MessageBox.Show(ex.Message);
             }
-            catch (FoodServiceException mess)
-            {
-                MessageBox.Show(mess.Message);
-            }
-            catch (Exception mess)
-            {
-                MessageBox.Show(mess.Message);
+        }
+
+        private void DeleteFood(FoodModel selectedFood) {
+            var food = foodService.Get(selectedFood.id);
+            if (food != null) {
+                foodService.Delete(food.id);
             }
         }
 
@@ -258,27 +224,15 @@ namespace PresentationLayerWPF.MainFormContent
 
             if (string.IsNullOrEmpty(txtSearch.Text))
             {
-                foods = MapFoods(foodService.GetAll());
+                foods = GetFoodModels();
             }
             else
             {
                 string searchText = txtSearch.Text.ToLower();
-                foods = MapFoods(foodService.GetAll().Where(food => food.name.ToLower().Contains(searchText)));
+                List<Food> filteredFoods = foodService.GetAllFoodsByFilter(searchText);
+                foods = ConvertToFoodModels(filteredFoods);
             }
-
             LoadSearchedData(foods);
-        }
-
-        private List<FoodModel> MapFoods(IEnumerable<Food> foodItems)
-        {
-            return foodItems.Select(food => new FoodModel
-            {
-                IsVerified = food.isverified,
-                id = food.id,
-                name = food.name,
-                isLiquid = food.isLiquid,
-                description = food.description
-            }).ToList();
         }
 
         private void LoadSearchedData(List<FoodModel> foods)
@@ -412,6 +366,20 @@ namespace PresentationLayerWPF.MainFormContent
         {
             LoadData();
             txtSearch.Text = string.Empty;
+        }
+        private List<FoodModel> ConvertToFoodModels(List<Food> foods) {
+            List<FoodModel> foodModels = new List<FoodModel>();
+            foreach (var food in foods) {
+                FoodModel foodModel = new FoodModel {
+                    IsVerified = food.isverified,
+                    id = food.id,
+                    name = food.name,
+                    isLiquid = food.isLiquid,
+                    description = food.description
+                };
+                foodModels.Add(foodModel);
+            }
+            return foodModels;
         }
     }
 }

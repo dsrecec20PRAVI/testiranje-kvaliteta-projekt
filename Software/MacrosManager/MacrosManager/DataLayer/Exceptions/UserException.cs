@@ -30,7 +30,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserDeleteException : UserException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the UserDeleteException class with a specified error message.
@@ -48,7 +47,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserDeleteException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -57,7 +55,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserUpdateException : UserException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the UserUpdateException class with a specified error message.
@@ -75,7 +72,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserUpdateException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -84,7 +80,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserInsertException : UserException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the UserInsertException class with a specified error message.
@@ -102,7 +97,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserInsertException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -111,7 +105,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserExistsException : UserException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the UserExistsException class with a specified error message.
@@ -129,7 +122,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserExistsException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 
@@ -138,7 +130,6 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class UserAuthenticationException : UserException {
-        private Exception ex;
 
         /// <summary>
         /// Initializes a new instance of the UserAuthenticationException class with a specified error message.
@@ -156,7 +147,6 @@ namespace DataLayer.Exceptions {
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
         public UserAuthenticationException(string message, Exception ex) : this(message) {
-            this.ex = ex;
         }
     }
 }
