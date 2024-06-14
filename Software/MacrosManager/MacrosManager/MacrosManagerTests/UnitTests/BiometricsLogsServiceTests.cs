@@ -101,5 +101,44 @@ namespace MacrosManagerTests.UnitTests {
             var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.GetAllFromUser(userId));
             Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
         }
+
+        [Fact]
+        public void GetAllBiometricsLogs_ReturnsBiometricsLogs_WhenRepositoryReturnsData() {
+            // Arrange
+            var biometricsLogs = new List<BiometricsLog>
+            {
+                new BiometricsLog { id = 1, date = DateTime.Now, value = 70.5m, idUser = 1, idBiometrics = 1 },
+                new BiometricsLog { id = 2, date = DateTime.Now, value = 65.2m, idUser = 1, idBiometrics = 2 },
+                new BiometricsLog { id = 3, date = DateTime.Now, value = 80.3m, idUser = 2, idBiometrics = 1 }
+            };
+            _mockRepository.Setup(repo => repo.GetAllBiometricsLogs()).Returns(biometricsLogs);
+
+            // Act
+            var result = _service.GetAllBiometricsLogs();
+
+            // Assert
+            Assert.Equal(biometricsLogs.Count, result.Count);
+            // Additional assertions can be made to verify the contents of 'result' match 'biometricsLogs'
+        }
+
+        [Fact]
+        public void GetAllBiometricsLogs_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAllBiometricsLogs()).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceRetrieveException>(() => _service.GetAllBiometricsLogs());
+            Assert.Equal("Error retrieving biometrics logs.", exception.Message);
+        }
+
+        [Fact]
+        public void GetAllBiometricsLogs_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAllBiometricsLogs()).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.GetAllBiometricsLogs());
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+        }
     }
 }
