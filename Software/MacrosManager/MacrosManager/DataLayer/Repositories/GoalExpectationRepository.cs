@@ -10,7 +10,8 @@ namespace DataLayer.Repositories {
     /// <summary>
     /// Repository class for managing operations related to goal expectation entities in the data layer.
     /// </summary>
-    public class GoalExpectationRepository : IRepository<GoalExpectation> {
+    public class GoalExpectationRepository : IRepository<GoalExpectation>, IGoalExpectationRepository
+    {
         /// <summary>
         /// Adds a new goal expectation entity to the database.
         /// </summary>
