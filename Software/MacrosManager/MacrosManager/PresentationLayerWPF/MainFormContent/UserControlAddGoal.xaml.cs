@@ -473,7 +473,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private bool IsBiometricGoalActive(int userId, int biometricId)
         {
-            var biometricGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
+            var biometricGoalService = new BiometricsGoalService();
             var usersBiometricGoals = biometricGoalService.GetAllByUserId(userId);
             return usersBiometricGoals.Exists(bg => bg.idBiometrics == biometricId && bg.completionDate > DateTime.Today);
         }
@@ -492,7 +492,7 @@ namespace PresentationLayerWPF.MainFormContent
         private void TryAddBiometricGoal(BiometricsGoal newBiometricGoal, double currentAmount, Biometric biometric)
         {
             var biometricsLogService = new BiometricsLogsService();
-            var biometricGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
+            var biometricGoalService = new BiometricsGoalService();
             try
             {
                 biometricsLogService.LogAmount(currentAmount, biometric);

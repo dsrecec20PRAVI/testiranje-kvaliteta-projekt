@@ -18,8 +18,14 @@ namespace BusinessLayer.Services {
         /// Initializes a new instance of the BiometricsGoalService class.
         /// </summary>
         /// <author>dsrecec20</author>
-        public BiometricsGoalService(IBiometricsGoalRepository repository) {
+        public BiometricsGoalService(IBiometricsGoalRepository repository)
+        {
             this.repository = repository;
+        }
+
+        public BiometricsGoalService()
+        {
+            this.repository = new BiometricsGoalRepository();
         }
 
         /// <summary>

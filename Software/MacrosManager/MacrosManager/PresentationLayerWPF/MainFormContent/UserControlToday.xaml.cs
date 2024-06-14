@@ -154,7 +154,7 @@ namespace PresentationLayerWPF.Main_Form_Content
 
         private void LoadActiveGoals()
         {
-            BiometricsGoalService biometricsGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
+            BiometricsGoalService biometricsGoalService = new BiometricsGoalService();
             List<BiometricsGoal> biometricsGoalsList = biometricsGoalService.GetAllActiveByUserId(LoggedUserSingleton.Instance.User.id);
             _activeBiometricGoals = new ObservableCollection<BiometricsGoal>(biometricsGoalsList);
 
