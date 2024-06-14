@@ -33,5 +33,49 @@ namespace MacrosManagerTests.UnitTests.Services
             //Assert
             Assert.Equal(biometricsList.ToString(), result.ToString());
         }
+
+        [Fact]
+        public void BiometricService_GivenAddIsCalledWithValidBiometric_NoErrorsAreThrown()
+        {
+            // Arrange
+            var fakeRepository = A.Fake<IRepository<Biometric>>();
+            var biometric = new Biometric { name = "Height", description = "Height of the person." };
+
+            A.CallTo(() => fakeRepository.Add(biometric)).DoesNothing();
+            var service = new BiometricService(fakeRepository);
+
+            // Act & Assert
+            var exception = Record.Exception(() => service.Add(biometric));
+            Assert.Null(exception);
+        }
+
+        [Fact]
+        public void BiometricService_GivenUpdateIsCalledWithValidBiometric_NoErrorsAreThrown()
+        {
+            // Arrange
+            var fakeRepository = A.Fake<IRepository<Biometric>>();
+            var biometric = new Biometric { name = "Height", description = "Height of the person." };
+
+            A.CallTo(() => fakeRepository.Update(biometric)).DoesNothing();
+            var service = new BiometricService(fakeRepository);
+
+            // Act & Assert
+            var exception = Record.Exception(() => service.Update(biometric));
+            Assert.Null(exception);
+        }
+
+        [Fact]
+        public void BiometricService_GivenDeleteIsCalledWithValidBiometric_NoErrorsAreThrown()
+        {
+            // Arrange
+            var fakeRepository = A.Fake<IRepository<Biometric>>();
+            var id = 1;
+            A.CallTo(() => fakeRepository.Delete(id)).DoesNothing();
+            var service = new BiometricService(fakeRepository);
+
+            // Act & Assert
+            var exception = Record.Exception(() => service.Delete(id));
+            Assert.Null(exception);
+        }
     }
 }
