@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MacrosManagerIntegrationTests.DatabaseManagers.MacrosManagerIntegrationTests.DatabaseManagers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,13 +9,17 @@ namespace MacrosManagerIntegrationTests.DatabaseManagers
 {
     internal class IntakeGoalDatabaseManager : DatabaseManager
     {
+        private static readonly IntakeGoalDatabaseManager instance = new IntakeGoalDatabaseManager();
+        private IntakeGoalDatabaseManager() { }
+        public static IntakeGoalDatabaseManager Instance => instance;
+
 #pragma warning disable CS0108 // Member hides inherited member; missing new keyword
-        protected static string clearCommand = @"
+        protected override string ClearCommand => @"
             USE [RPP2324_T03_DB];
             DELETE FROM [dbo].[IntakeGoals];
             ";
 
-        protected static string addMockDataCommand = @"
+        protected override string AddMockDataCommand => @"
             USE [RPP2324_T03_DB];
             INSERT INTO [dbo].[IntakeGoals] ([id], [idTrackedItem], [idUser], [amount], [intakeDate], [endDate], [idGoalExpectation])
             VALUES (10, 5, 13, 2000.000, '2024-01-29', '2024-07-01', 3),

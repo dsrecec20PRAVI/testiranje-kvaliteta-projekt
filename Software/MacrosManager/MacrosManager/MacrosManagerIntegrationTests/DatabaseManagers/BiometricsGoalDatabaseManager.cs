@@ -16,13 +16,17 @@ namespace MacrosManagerIntegrationTests.DatabaseManagers
     {
         internal class BiometricsGoalDatabaseManager : DatabaseManager
         {
+
+            private static readonly BiometricsGoalDatabaseManager instance = new BiometricsGoalDatabaseManager();
+            private BiometricsGoalDatabaseManager() { }
+            public static BiometricsGoalDatabaseManager Instance => instance;
 #pragma warning disable CS0108 // Member hides inherited member; missing new keyword
-            protected static string clearCommand = @"
+            protected override string ClearCommand => @"
                 USE [RPP2324_T03_DB];
                 DELETE FROM [dbo].[BiometricsGoals];
                 ";
 
-            protected static string addMockDataCommand = @"
+            protected override string AddMockDataCommand => @"
                 USE [RPP2324_T03_DB];
                 INSERT INTO [dbo].[BiometricsGoals] ([id], [idGoal], [idUser], [idBiometrics], [isActive], [endAmount], [completionDate], [startingnDate])
                 VALUES (7, 2, 13, 1, 0, 80, '2024-07-01'),
