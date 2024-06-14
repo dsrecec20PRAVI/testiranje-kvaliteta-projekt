@@ -13,7 +13,8 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
     {
         public UserFavoritesServiceTests()
         {
-            UserFavoritesDatabaseHelper.ResetDatabase();
+            FoodDatabaseManager.Clear();
+            FoodDatabaseManager.AddMockData();
         }
 
         [Fact]
@@ -120,7 +121,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite
             {
-                idUser = 13,
+                idUser = 18,
                 idFood = 5,
                 dateAdded = DateTime.Now
             };
