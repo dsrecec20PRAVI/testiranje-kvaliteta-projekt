@@ -15,14 +15,15 @@ namespace BusinessLayer.Services
     public class UserFavoritesService
     {
         private UserFavoriteRepository repository;
+        private readonly IUserFavoriteRepository _repository;
 
         public UserFavoritesService()
         {
             repository = new UserFavoriteRepository();
         }
-        public UserFavoritesService(UserFavoriteRepository repository)
+        public UserFavoritesService(IUserFavoriteRepository repository)
         {
-            this.repository = repository;
+            this._repository = repository;
         }
         public UserFavorite GetUserFavorite(int userId, int foodId)
         {
