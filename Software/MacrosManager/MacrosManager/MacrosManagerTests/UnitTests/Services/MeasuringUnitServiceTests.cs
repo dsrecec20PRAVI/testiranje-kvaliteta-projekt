@@ -44,6 +44,14 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Throws<MeasuringUnitServiceRetrieveException>(() => service.GetAll());
         }
+        [Fact]
+        public void GetAll_WhenThrownException_ThrowsMeasuringUnitServiceException()
+        {
+            var ex = new MeasuringUnitServiceException("Error in MeasuringUnitService.");
+            A.CallTo(() => repository.GetAll()).Throws(ex);
+
+            Assert.Throws<MeasuringUnitServiceException>(() => service.GetAll());
+        }
 
         [Fact]
         public void Get_ReturnsMeasuringUnitById()
@@ -64,6 +72,14 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Throws<MeasuringUnitServiceRetrieveException>(() => service.Get(1));
         }
+        [Fact]
+        public void Get_WhenThrownException_ThrowsMeasuringUnitServiceException()
+        {
+            var ex = new MeasuringUnitServiceException("Error in MeasuringUnitService");
+            A.CallTo(() => repository.GetById(A<int>.Ignored)).Throws(ex);
+
+            Assert.Throws<MeasuringUnitServiceException>(() => service.Get(1));
+        }
 
         [Fact]
         public void Add_CallsRepositoryAdd()
@@ -82,6 +98,14 @@ namespace MacrosManagerTests.UnitTests.Services
             A.CallTo(() => repository.Add(A<MeasuringUnit>.Ignored)).Throws(ex);
 
             Assert.Throws<MeasuringUnitServiceInsertException>(() => service.Add(new MeasuringUnit()));
+        }
+        [Fact]
+        public void Add_WhenThrownException_ThrowsMeasuringUnitServiceException()
+        {
+            var ex = new MeasuringUnitServiceException("Error in MeasuringUnitService.");
+            A.CallTo(() => repository.Add(A<MeasuringUnit>.Ignored)).Throws(ex);
+
+            Assert.Throws<MeasuringUnitServiceException>(() => service.Add(new MeasuringUnit()));
         }
 
         [Fact]
@@ -102,6 +126,14 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Throws<MeasuringUnitServiceUpdateException>(() => service.Update(new MeasuringUnit()));
         }
+        [Fact]
+        public void Update_WhenThrownException_ThrowsMeasuringUnitServiceException()
+        {
+            var ex = new MeasuringUnitServiceException("Error in MeasuringUnitService.");
+            A.CallTo(() => repository.Update(A<MeasuringUnit>.Ignored)).Throws(ex);
+
+            Assert.Throws<MeasuringUnitServiceException>(() => service.Update(new MeasuringUnit()));
+        }
 
         [Fact]
         public void Delete_CallsRepositoryDelete()
@@ -120,6 +152,14 @@ namespace MacrosManagerTests.UnitTests.Services
             A.CallTo(() => repository.Delete(A<int>.Ignored)).Throws(ex);
 
             Assert.Throws<MeasuringUnitServiceDeleteException>(() => service.Delete(1));
+        }
+        [Fact]
+        public void Delete_WhenThrownException_ThrowsMeasuringUnitServiceException()
+        {
+            var ex = new MeasuringUnitServiceException("Error in MeasuringUnitService.");
+            A.CallTo(() => repository.Delete(A<int>.Ignored)).Throws(ex);
+
+            Assert.Throws<MeasuringUnitServiceException>(() => service.Delete(1));
         }
     }
 }

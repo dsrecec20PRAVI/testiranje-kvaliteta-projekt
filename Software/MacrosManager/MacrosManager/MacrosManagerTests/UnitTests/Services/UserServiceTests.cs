@@ -96,6 +96,18 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Contains("Error occurred while retrieving users.", exception.Message);
         }
+        [Fact]
+        public void GetAll_WhenThrownException_ThrowsUserException()
+        {
+            var repo = A.Fake<IUserRepository>();
+            var ex = new UserException("");
+            A.CallTo(() => repo.GetAll()).Throws(ex);
+            var userService = new UserService(repo);
+
+            var exception = Assert.Throws<UserException>(() => userService.GetAll());
+
+            Assert.Contains("Error occurred while retrieving users.", exception.Message);
+        }
 
         [Fact]
         public void GetUser_WhenRepoThrowsException_ThrowsUserException()
@@ -109,12 +121,37 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Contains("Error occurred while retrieving user.", exception.Message);
         }
+        [Fact]
+        public void GetUser_WhenThrownException_ThrowsUserException()
+        {
+            var repo = A.Fake<IUserRepository>();
+            var ex = new UserException("");
+            A.CallTo(() => repo.GetUserByEmailAndPassword(A<string>.Ignored, A<string>.Ignored)).Throws(ex);
+            var userService = new UserService(repo);
+
+            var exception = Assert.Throws<UserException>(() => userService.GetUser("email@example.com", "password"));
+
+            Assert.Contains("Error occurred while retrieving user.", exception.Message);
+        }
 
         [Fact]
         public void AddUser_WhenRepoThrowsException_ThrowsUserException()
         {
             var repo = A.Fake<IUserRepository>();
             var ex = new UserInsertException("");
+            A.CallTo(() => repo.Add(A<User>.Ignored)).Throws(ex);
+            var userService = new UserService(repo);
+            var user = new User { email = "newuser@example.com", password = "newPassword" };
+
+            var exception = Assert.Throws<UserException>(() => userService.AddUser(user));
+
+            Assert.Contains("Error occurred while adding user.", exception.Message);
+        }
+        [Fact]
+        public void AddUser_WhenThrownException_ThrowsUserException()
+        {
+            var repo = A.Fake<IUserRepository>();
+            var ex = new UserException("");
             A.CallTo(() => repo.Add(A<User>.Ignored)).Throws(ex);
             var userService = new UserService(repo);
             var user = new User { email = "newuser@example.com", password = "newPassword" };
@@ -137,12 +174,37 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Contains("Error occurred while checking if the user exists.", exception.Message);
         }
+        [Fact]
+        public void Exists_WhenThrownException_ThrowsUserException()
+        {
+            var repo = A.Fake<IUserRepository>();
+            var ex = new UserException("");
+            A.CallTo(() => repo.Exists(A<User>.Ignored)).Throws(ex);
+            var userService = new UserService(repo);
+            var user = new User { email = "existinguser@example.com", password = "existingPassword" };
+
+            var exception = Assert.Throws<UserException>(() => userService.Exists(user));
+
+            Assert.Contains("Error occurred while checking if the user exists.", exception.Message);
+        }
 
         [Fact]
         public void DeleteUser_WhenRepoThrowsException_ThrowsUserException()
         {
             var repo = A.Fake<IUserRepository>();
             var ex = new UserDeleteException("");
+            A.CallTo(() => repo.Delete(A<int>.Ignored)).Throws(ex);
+            var userService = new UserService(repo);
+
+            var exception = Assert.Throws<UserException>(() => userService.DeleteUser(1));
+
+            Assert.Contains("Error occurred while deleting user.", exception.Message);
+        }
+        [Fact]
+        public void DeleteUser_WhenThrownException_ThrowsUserException()
+        {
+            var repo = A.Fake<IUserRepository>();
+            var ex = new UserException("");
             A.CallTo(() => repo.Delete(A<int>.Ignored)).Throws(ex);
             var userService = new UserService(repo);
 

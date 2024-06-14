@@ -25,6 +25,14 @@ namespace MacrosManagerTests.UnitTests.Services
         }
 
         [Fact]
+        public void TrackedItemService_WhenInitializedWithRepository_CreatesInstance()
+        {
+            var service = new TrackedItemService();
+
+            Assert.NotNull(service);
+        }
+
+        [Fact]
         public void GetAll_ReturnsAllItems()
         {
             A.CallTo(() => fakeRepository.GetAll()).Returns(new List<TrackedItem> {
@@ -36,6 +44,7 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Equal(2, items.Count);
         }
+        
 
         [Fact]
         public void Get_GivenId_ReturnsItem()
@@ -84,6 +93,13 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Throws<TrackedItemServiceRetrieveException>(() => service.GetAll());
         }
+        [Fact]
+        public void GetAll_WhenUnexpectedException_ThrowsServiceException()
+        {
+            A.CallTo(() => fakeRepository.GetAll()).Throws(new Exception("Test exception"));
+
+            Assert.Throws<TrackedItemServiceException>(() => service.GetAll());
+        }
 
         [Fact]
         public void Get_WhenRepositoryThrowsException_ThrowsServiceException()
@@ -91,6 +107,13 @@ namespace MacrosManagerTests.UnitTests.Services
             A.CallTo(() => fakeRepository.GetById(A<int>.Ignored)).Throws(new TrackedItemException("Test exception"));
 
             Assert.Throws<TrackedItemServiceRetrieveException>(() => service.Get(1));
+        }
+        [Fact]
+        public void Get_WhenUnexpectedException_ThrowsServiceException()
+        {
+            A.CallTo(() => fakeRepository.GetById(A<int>.Ignored)).Throws(new Exception("Test exception"));
+
+            Assert.Throws<TrackedItemServiceException>(() => service.Get(1));
         }
 
         [Fact]
@@ -102,6 +125,14 @@ namespace MacrosManagerTests.UnitTests.Services
 
             Assert.Throws<TrackedItemServiceInsertException>(() => service.Add(newItem));
         }
+        [Fact]
+        public void Add_WhenUnexpectedException_ThrowsServiceException()
+        {
+            var newItem = new TrackedItem { name = "New Item" };
+            A.CallTo(() => fakeRepository.Add(A<TrackedItem>.Ignored)).Throws(new Exception("Test exception"));
+
+            Assert.Throws<TrackedItemServiceException>(() => service.Add(newItem));
+        }
 
         [Fact]
         public void Update_WhenRepositoryThrowsException_ThrowsServiceException()
@@ -112,6 +143,15 @@ namespace MacrosManagerTests.UnitTests.Services
             // Act & Assert
             Assert.Throws<TrackedItemServiceUpdateException>(() => service.Update(updatedItem));
         }
+        [Fact]
+        public void Update_WhenUnexpectedException_ThrowsServiceException()
+        {
+            var updatedItem = new TrackedItem();
+            A.CallTo(() => fakeRepository.Update(updatedItem)).Throws(new Exception("Test exception"));
+
+            // Act & Assert
+            Assert.Throws<TrackedItemServiceException>(() => service.Update(updatedItem));
+        }
 
         [Fact]
         public void Delete_WhenRepositoryThrowsException_ThrowsServiceException()
@@ -119,6 +159,13 @@ namespace MacrosManagerTests.UnitTests.Services
             A.CallTo(() => fakeRepository.Delete(A<int>.Ignored)).Throws(new TrackedItemDeleteException("Test exception"));
 
             Assert.Throws<TrackedItemServiceDeleteException>(() => service.Delete(1));
+        }
+        [Fact]
+        public void Delete_WhenUnexpectedException_ThrowsServiceException()
+        {
+            A.CallTo(() => fakeRepository.Delete(A<int>.Ignored)).Throws(new Exception("Test exception"));
+
+            Assert.Throws<TrackedItemServiceException>(() => service.Delete(1));
         }
 
     }
