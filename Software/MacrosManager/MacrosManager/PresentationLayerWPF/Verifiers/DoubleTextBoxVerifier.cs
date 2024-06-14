@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace PresentationLayerWPF.Verifiers
 {
-    static class DoubleTextBoxVerifier
+    public static class DoubleTextBoxVerifier
     {
         /// <summary>
         /// Validates if the input is a double with up to 1 decimal place. (vdraganic21)
