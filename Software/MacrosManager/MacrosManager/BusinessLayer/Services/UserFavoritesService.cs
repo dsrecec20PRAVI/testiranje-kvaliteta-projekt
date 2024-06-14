@@ -20,6 +20,10 @@ namespace BusinessLayer.Services
         {
             repository = new UserFavoriteRepository();
         }
+        public UserFavoritesService(UserFavoriteRepository repository)
+        {
+            this.repository = repository;
+        }
         public UserFavorite GetUserFavorite(int userId, int foodId)
         {
             var userFavorite = repository.GetByIdUserAndIdFood(userId, foodId);
