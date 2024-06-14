@@ -97,6 +97,7 @@
     <Compile Include="Repositories\GoalExpectationRepository.cs" />
     <Compile Include="Repositories\IFoodRepository.cs" />
     <Compile Include="Repositories\IGoalExpectationRepository.cs" />
+    <Compile Include="Repositories\IIntakeTypeRepository.cs" />
     <Compile Include="Repositories\IntakeGoalRepository.cs" />
     <Compile Include="Repositories\IntakeLogRepository.cs" />
     <Compile Include="Repositories\IntakeTypeRepository.cs" />
