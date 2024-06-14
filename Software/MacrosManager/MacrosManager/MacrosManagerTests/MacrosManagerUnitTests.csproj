@@ -6,8 +6,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DatabaseManagers\**" />
     <Compile Remove="IntegrationTests\**" />
+    <EmbeddedResource Remove="DatabaseManagers\**" />
     <EmbeddedResource Remove="IntegrationTests\**" />
+    <None Remove="DatabaseManagers\**" />
     <None Remove="IntegrationTests\**" />
   </ItemGroup>
 
