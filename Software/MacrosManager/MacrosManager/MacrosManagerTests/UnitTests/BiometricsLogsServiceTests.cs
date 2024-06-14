@@ -7,6 +7,8 @@ using Xunit;
 using Moq;
 using BusinessLayer.Services;
 using DataLayer.Repositories;
+using BusinessLayer.Exceptions;
+using DataLayer;
 
 namespace MacrosManagerTests.UnitTests {
     public class BiometricsLogsServiceTests {
@@ -17,6 +19,45 @@ namespace MacrosManagerTests.UnitTests {
         public BiometricsLogsServiceTests() {
             _mockRepository = new Mock<IBiometricsLogsRepository>();
             _service = new BiometricsLogsService(_mockRepository.Object);
+        }
+
+        [Fact]
+        public void GetAll_ReturnsAllBiometricsLogs_WhenRepositoryReturnsData() {
+            // Arrange
+            var biometricsLogs = new List<BiometricsLog>
+            {
+                new BiometricsLog { id = 1, date = DateTime.Now, value = 70.5m, idUser = 1, idBiometrics = 1 },
+                new BiometricsLog { id = 2, date = DateTime.Now, value = 65.2m, idUser = 1, idBiometrics = 2 },
+                new BiometricsLog { id = 3, date = DateTime.Now, value = 80.3m, idUser = 2, idBiometrics = 1 }
+            };
+            _mockRepository.Setup(repo => repo.GetAll()).Returns(biometricsLogs);
+
+            // Act
+            var result = _service.GetAll();
+
+            // Assert
+            Assert.Equal(biometricsLogs.Count, result.Count);
+            // Additional assertions can be made to check if the returned list matches the expected data.
+        }
+
+        [Fact]
+        public void GetAll_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAll()).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceRetrieveException>(() => _service.GetAll());
+            Assert.Equal("Error retrieving biometrics logs.", exception.Message);
+        }
+
+        [Fact]
+        public void GetAll_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAll()).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.GetAll());
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
         }
     }
 }
