@@ -93,5 +93,41 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
             // Assert
             Assert.NotNull(selectedNewBiometric);
         }
+
+        [Fact]
+        public void Update_GivenExistingBiometricIdAndNewValues_UpdatesBiometricInDatabase()
+        {
+            // Arrange
+            Biometric newBiometric = new Biometric
+            {
+                id = 7,
+                name = "New Biometric",
+                color = "FF0000",
+                description = "This is a new biometric",
+                idMeasuringUnit = 1
+            };
+
+            Biometric biometricToUpdate = new Biometric
+            {
+                id = 7,
+                name = "New Biometric Updated",
+                color = "0000FF",
+                description = "This is a updated biometric",
+                idMeasuringUnit = 2
+            };
+
+            biometricService.Add(newBiometric);
+
+            // Act
+            biometricService.Update(biometricToUpdate);
+            List<Biometric> result = biometricService.GetAll();
+            Biometric updatedBiometric = result[6];
+
+            // Assert
+            Assert.Equal(updatedBiometric.name, biometricToUpdate.name);
+            Assert.Equal(updatedBiometric.color, biometricToUpdate.color);
+            Assert.Equal(updatedBiometric.description, biometricToUpdate.description);
+            Assert.Equal(updatedBiometric.idMeasuringUnit, biometricToUpdate.idMeasuringUnit);
+        }
     }
 }
