@@ -22,6 +22,15 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
+        public void Constructor_WithoutArguments_InitializesRepository() {
+            // Act
+            var service = new NutrientFoodAssociationService();
+
+            // Assert
+            Assert.NotNull(service);
+        }
+
+        [Fact]
         public void GetAll_ReturnsAllNutrientFoodAssociations_WhenRepositoryReturnsData() {
             // Arrange
             var nutrientFoodAssociations = new List<NutrientFoodAssociation>

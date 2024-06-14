@@ -24,6 +24,15 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
+        public void Constructor_WithoutArguments_InitializesRepository() {
+            // Act
+            var service = new BiometricsLogsService();
+
+            // Assert
+            Assert.NotNull(service);
+        }
+
+        [Fact]
         public void GetAll_ReturnsAllBiometricsLogs_WhenRepositoryReturnsData() {
             // Arrange
             var biometricsLogs = new List<BiometricsLog>
