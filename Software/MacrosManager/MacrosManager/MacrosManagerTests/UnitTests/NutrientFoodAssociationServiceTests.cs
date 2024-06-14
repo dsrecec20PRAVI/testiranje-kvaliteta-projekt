@@ -127,5 +127,39 @@ namespace MacrosManagerTests.UnitTests {
             var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.Update(associationToUpdate));
             Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
         }
+
+        [Fact]
+        public void Delete_CallsRepositoryDeleteOnce() {
+            // Arrange
+            int associationId = 1;
+
+            // Act
+            _service.Delete(associationId);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Delete(associationId), Times.Once);
+        }
+
+        [Fact]
+        public void Delete_ThrowsNutrientFoodAssociationServiceDeleteException_WhenRepositoryThrowsNutrientFoodAssociationDeleteException() {
+            // Arrange
+            int associationId = 1;
+            _mockRepository.Setup(repo => repo.Delete(associationId)).Throws(new NutrientFoodAssociationDeleteException(""));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceDeleteException>(() => _service.Delete(associationId));
+            Assert.Equal("Error deleting nutrient-food association.", exception.Message);
+        }
+
+        [Fact]
+        public void Delete_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            int associationId = 1;
+            _mockRepository.Setup(repo => repo.Delete(associationId)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.Delete(associationId));
+            Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
+        }
     }
 }
