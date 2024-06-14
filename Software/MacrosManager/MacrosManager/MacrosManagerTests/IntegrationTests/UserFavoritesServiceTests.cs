@@ -3,6 +3,7 @@ using DataLayer;
 using DataLayer.Exceptions;
 using DataLayer.Repositories;
 using FakeItEasy;
+using MacrosManagerTests.DatabaseManagers;
 using MacrosManagerUnitTests.DatabaseHelpers;
 using System;
 using Xunit;
@@ -13,7 +14,8 @@ namespace MacrosManagerUnitTests.IntegrationTests
     {
         public UserFavoritesServiceTests()
         {
-            UserFavoritesDatabaseHelper.ResetDatabase();
+            FoodDatabaseManager.Clear();
+            FoodDatabaseManager.AddMockData();
         }
 
         [Fact]
@@ -120,7 +122,7 @@ namespace MacrosManagerUnitTests.IntegrationTests
             var userFavoritesService = new UserFavoritesService();
             var userFavorite = new UserFavorite
             {
-                idUser = 13,
+                idUser = 18,
                 idFood = 5,
                 dateAdded = DateTime.Now
             };
