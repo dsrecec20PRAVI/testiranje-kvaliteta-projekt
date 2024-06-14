@@ -16,8 +16,14 @@ namespace BusinessLayer.Services {
         /// Initializes a new instance of the IntakeGoalService class.
         /// </summary>
         /// <author>dsrecec20</author>
-        public IntakeGoalService(IIntakeGoalRepository repository) {
+        public IntakeGoalService(IIntakeGoalRepository repository)
+        {
             this.repository = repository;
+        }
+
+        public IntakeGoalService()
+        {
+            this.repository = new IntakeGoalRepository();
         }
         /// <summary>
         /// Retrieves all IntakeGoal entities.

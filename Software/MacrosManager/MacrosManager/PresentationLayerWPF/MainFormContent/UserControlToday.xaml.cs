@@ -158,7 +158,7 @@ namespace PresentationLayerWPF.Main_Form_Content
             List<BiometricsGoal> biometricsGoalsList = biometricsGoalService.GetAllActiveByUserId(LoggedUserSingleton.Instance.User.id);
             _activeBiometricGoals = new ObservableCollection<BiometricsGoal>(biometricsGoalsList);
 
-            IntakeGoalService intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
+            IntakeGoalService intakeGoalService = new IntakeGoalService();
             List<IntakeGoal> intakeGoalsList = intakeGoalService.GetAllActiveByUserId(LoggedUserSingleton.Instance.User.id);
             _activeIntakeGoals = new ObservableCollection<IntakeGoal>(intakeGoalsList);
 

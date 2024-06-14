@@ -1,6 +1,5 @@
 ﻿using BusinessLayer.Services;
 using DataLayer;
-using DataLayer.Repositories;
 using EntityLayer.Singletons;
 using System;
 using System.Collections.Generic;
@@ -167,14 +166,14 @@ namespace PresentationLayerWPF.MainFormContent
 
         private bool IsGoalActive(int userId, int trackedItemId)
         {
-            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
+            var intakeGoalService = new IntakeGoalService();
             var usersIntakeGoals = intakeGoalService.GetAllByUserId(userId);
             return usersIntakeGoals.Exists(ig => ig.idTrackedItem == trackedItemId && ig.endDate > DateTime.Today);
         }
 
         private void TryAddIntakeGoal(IntakeGoal newIntakeGoal)
         {
-            var intakeGoalService = new IntakeGoalService(new IntakeGoalRepository());
+            var intakeGoalService = new IntakeGoalService();
             try
             {
                 intakeGoalService.Add(newIntakeGoal);
