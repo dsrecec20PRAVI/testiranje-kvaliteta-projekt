@@ -210,5 +210,39 @@ namespace MacrosManagerTests.UnitTests {
             var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Update(biometricsLog));
             Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
         }
+
+        [Fact]
+        public void Delete_CallsRepositoryDelete_WhenNoExceptionThrown() {
+            // Arrange
+            var idToDelete = 1;
+
+            // Act
+            _service.Delete(idToDelete);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Delete(idToDelete), Times.Once);
+        }
+
+        [Fact]
+        public void Delete_ThrowsBiometricsLogsServiceDeleteException_WhenRepositoryThrowsBiometricsLogDeleteException() {
+            // Arrange
+            var idToDelete = 1;
+            _mockRepository.Setup(repo => repo.Delete(idToDelete)).Throws(new BiometricsLogDeleteException(""));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceDeleteException>(() => _service.Delete(idToDelete));
+            Assert.Equal("Error deleting biometrics log.", exception.Message);
+        }
+
+        [Fact]
+        public void Delete_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var idToDelete = 1;
+            _mockRepository.Setup(repo => repo.Delete(idToDelete)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Delete(idToDelete));
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+        }
     }
 }

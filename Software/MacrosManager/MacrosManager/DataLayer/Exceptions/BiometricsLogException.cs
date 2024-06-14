@@ -30,6 +30,9 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricsLogDeleteException : BiometricsLogException {
+        public BiometricsLogDeleteException(string message) : base(message) {
+        }
+
         /// <summary>
         /// Initializes a new instance of the BiometricsLogDeleteException class with a specified error message
         /// and a reference to the inner exception that is the cause of this exception.
