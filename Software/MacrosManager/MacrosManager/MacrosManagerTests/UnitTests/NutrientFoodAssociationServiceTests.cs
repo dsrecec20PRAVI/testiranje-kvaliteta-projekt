@@ -93,5 +93,39 @@ namespace MacrosManagerTests.UnitTests {
             var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.Add(newAssociation));
             Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
         }
+
+        [Fact]
+        public void Update_CallsRepositoryUpdateOnce() {
+            // Arrange
+            var associationToUpdate = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
+
+            // Act
+            _service.Update(associationToUpdate);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Update(associationToUpdate), Times.Once);
+        }
+
+        [Fact]
+        public void Update_ThrowsNutrientFoodAssociationServiceUpdateException_WhenRepositoryThrowsNutrientFoodAssociationUpdateException() {
+            // Arrange
+            var associationToUpdate = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
+            _mockRepository.Setup(repo => repo.Update(associationToUpdate)).Throws(new NutrientFoodAssociationUpdateException(""));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceUpdateException>(() => _service.Update(associationToUpdate));
+            Assert.Equal("Error updating nutrient-food association.", exception.Message);
+        }
+
+        [Fact]
+        public void Update_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var associationToUpdate = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
+            _mockRepository.Setup(repo => repo.Update(associationToUpdate)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.Update(associationToUpdate));
+            Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
+        }
     }
 }
