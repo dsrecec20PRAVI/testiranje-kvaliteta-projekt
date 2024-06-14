@@ -72,14 +72,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Calculators\BmrCalculator.cs" />
-    <Compile Include="Calculators\CarbsCalculator.cs" />
-    <Compile Include="Calculators\DailyGoalsCalculator.cs" />
-    <Compile Include="Calculators\FatCalculator.cs" />
-    <Compile Include="Calculators\FiberCalculator.cs" />
-    <Compile Include="Calculators\ProteinCalculator.cs" />
-    <Compile Include="Calculators\TdeeCalculator.cs" />
-    <Compile Include="Calculators\WaterCalculator.cs" />
     <Compile Include="CsvHelpers\CsvConverter.cs" />
     <Compile Include="CsvHelpers\CsvFileManager.cs" />
     <Compile Include="Exceptions\BiometricServiceException.cs" />
