@@ -9,6 +9,8 @@ using BusinessLayer.Services;
 using DataLayer.Repositories;
 using BusinessLayer.Exceptions;
 using DataLayer;
+using DataLayer.Exceptions;
+using DataLayer.Indexes;
 
 namespace MacrosManagerTests.UnitTests {
     public class BiometricsLogsServiceTests {
@@ -138,6 +140,40 @@ namespace MacrosManagerTests.UnitTests {
 
             // Act & Assert
             var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.GetAllBiometricsLogs());
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+        }
+
+        [Fact]
+        public void Add_SetsIdAndCallsRepository_Add_WhenNoExceptionThrown() {
+            // Arrange
+            var newBiometricsLog = new BiometricsLog { };
+
+            // Act
+            _service.Add(newBiometricsLog);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Add(newBiometricsLog), Times.Once);
+        }
+
+        [Fact]
+        public void Add_ThrowsBiometricsLogsServiceInsertException_WhenRepositoryThrowsBiometricsLogInsertException() {
+            // Arrange
+            var newBiometricsLog = new BiometricsLog { idUser = 1, idBiometrics = 1 };
+            _mockRepository.Setup(repo => repo.Add(newBiometricsLog)).Throws(new BiometricsLogInsertException(""));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Add(newBiometricsLog));
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+        }
+
+        [Fact]
+        public void Add_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var newBiometricsLog = new BiometricsLog { idUser = 1, idBiometrics = 1 };
+            _mockRepository.Setup(repo => repo.Add(newBiometricsLog)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Add(newBiometricsLog));
             Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
         }
     }

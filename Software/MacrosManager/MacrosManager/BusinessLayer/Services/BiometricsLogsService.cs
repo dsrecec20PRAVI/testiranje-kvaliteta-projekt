@@ -84,7 +84,6 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public void Add(BiometricsLog newBiometricsLog) {
             try {
-                newBiometricsLog.id = IndexManager.GetNextId<BiometricsLog>();
                 repository.Add(newBiometricsLog);
             } catch (BiometricsLogInsertException ex) {
                 throw new BiometricsLogsServiceInsertException("Error adding biometrics log.", ex);

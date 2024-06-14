@@ -70,6 +70,9 @@ namespace DataLayer.Exceptions {
     /// Represents an exception specifically for errors during the insertion of biometrics logs.
     /// </summary>
     public class BiometricsLogInsertException : BiometricsLogException {
+        public BiometricsLogInsertException(string message) : base(message) {
+        }
+
         /// <summary>
         /// Initializes a new instance of the BiometricsLogInsertException class with a specified error message
         /// and a reference to the inner exception that is the cause of this exception.

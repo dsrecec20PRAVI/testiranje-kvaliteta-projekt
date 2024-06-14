@@ -6,6 +6,7 @@ using System.Net.Mime;
 using System.Text;
 using System.Threading.Tasks;
 using DataLayer.Exceptions;
+using DataLayer.Indexes;
 
 namespace DataLayer.Repositories {
     /// <summary>
@@ -20,6 +21,7 @@ namespace DataLayer.Repositories {
         /// <author>dsrecec20</author>
         public void Add(BiometricsLog entity) {
             try {
+                entity.id = IndexManager.GetNextId<BiometricsLog>();
                 using (var context = new MyAppModel()) {
                     context.BiometricsLogs.Add(entity);
                     context.SaveChanges();
