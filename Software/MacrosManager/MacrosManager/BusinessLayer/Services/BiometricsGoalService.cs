@@ -12,7 +12,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricsGoalService : IService<BiometricsGoal> {
-        private BiometricsGoalRepository repository;
+        private readonly BiometricsGoalRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the BiometricsGoalService class.
@@ -28,21 +28,6 @@ namespace BusinessLayer.Services {
         /// <returns>A list of BiometricsGoal entities.</returns>
         /// <author>dsrecec20</author>
         public List<BiometricsGoal> GetAll() {
-            try {
-                return (List<BiometricsGoal>)repository.GetAll();
-            } catch (BiometricsGoalException ex) {
-                throw new BiometricsGoalServiceRetrieveException("Error retrieving biometrics goals.", ex);
-            } catch (Exception ex) {
-                throw new BiometricsGoalServiceException("An unexpected error occurred in BiometricsGoalService.", ex);
-            }
-        }
-
-        /// <summary>
-        /// Retrieves all BiometricsGoal entities, including additional details.
-        /// </summary>
-        /// <returns>A list of BiometricsGoal entities with extended information.</returns>
-        /// <author>dsrecec20</author>
-        public List<BiometricsGoal> GetAllBiometricsGoals() {
             try {
                 return (List<BiometricsGoal>)repository.GetAll();
             } catch (BiometricsGoalException ex) {
