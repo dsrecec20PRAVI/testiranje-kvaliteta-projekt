@@ -38,7 +38,11 @@ namespace BusinessLayer.Exceptions {
         /// <param name="message">The error message that explains the reason for the exception.</param>
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
-        public BiometricsGoalServiceUpdateException(string message, DataLayer.Exceptions.BiometricsGoalUpdateException ex) : base(message, ex) {
+        public BiometricsGoalServiceUpdateException(string message, DataLayer.Exceptions.BiometricsGoalUpdateException ex) : base(message, ex)
+        {
+        }
+        public BiometricsGoalServiceUpdateException(string message) : base(message)
+        {
         }
     }
 
@@ -54,7 +58,11 @@ namespace BusinessLayer.Exceptions {
         /// <param name="message">The error message that explains the reason for the exception.</param>
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
-        public BiometricsGoalServiceInsertException(string message, DataLayer.Exceptions.BiometricsGoalInsertException ex) : base(message, ex) {
+        public BiometricsGoalServiceInsertException(string message, DataLayer.Exceptions.BiometricsGoalInsertException ex) : base(message, ex)
+        {
+        }
+        public BiometricsGoalServiceInsertException(string message) : base(message)
+        {
         }
     }
 
