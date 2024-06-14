@@ -244,5 +244,47 @@ namespace MacrosManagerTests.UnitTests {
             var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Delete(idToDelete));
             Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
         }
+
+        [Fact]
+        public void GetLogsByBiometric_ReturnsLogs_WhenRepositoryReturnsData() {
+            // Arrange
+            var biometric = new Biometric { id = 1 }; // Example biometric
+            var expectedLogs = new List<BiometricsLog>
+            {
+                new BiometricsLog { id = 1, date = DateTime.Now, value = 70.5m, idUser = 1, idBiometrics = 1 },
+                new BiometricsLog { id = 2, date = DateTime.Now, value = 65.2m, idUser = 1, idBiometrics = 1 },
+                new BiometricsLog { id = 3, date = DateTime.Now, value = 80.3m, idUser = 2, idBiometrics = 1 }
+            };
+            _mockRepository.Setup(repo => repo.GetByBiometric(biometric, It.IsAny<User>())).Returns(expectedLogs);
+
+            // Act
+            var result = _service.GetLogsByBiometric(biometric);
+
+            // Assert
+            Assert.Equal(expectedLogs.Count, result.Count);
+            // Additional assertions can be made to compare each returned log with expected data.
+        }
+
+        [Fact]
+        public void GetLogsByBiometric_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+            // Arrange
+            var biometric = new Biometric { id = 1 }; // Example biometric
+            _mockRepository.Setup(repo => repo.GetByBiometric(biometric, It.IsAny<User>())).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceRetrieveException>(() => _service.GetLogsByBiometric(biometric));
+            Assert.Equal("Error retrieving biometrics logs.", exception.Message);
+        }
+
+        [Fact]
+        public void GetLogsByBiometric_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var biometric = new Biometric { id = 1 }; // Example biometric
+            _mockRepository.Setup(repo => repo.GetByBiometric(biometric, It.IsAny<User>())).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.GetLogsByBiometric(biometric));
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+        }
     }
 }
