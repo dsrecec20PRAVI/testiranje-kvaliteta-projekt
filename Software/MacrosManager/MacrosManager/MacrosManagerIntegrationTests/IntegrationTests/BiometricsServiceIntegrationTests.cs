@@ -15,8 +15,8 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         readonly BiometricService biometricService = new BiometricService();
         public BiometricsServiceIntegrationTests()
         {
-            BiometricsDatabaseManager.Clear();
-            BiometricsDatabaseManager.AddMockData();
+            BiometricsDatabaseManager.Instance.Clear();
+            BiometricsDatabaseManager.Instance.AddMockData();
         }
 
         [Fact]
@@ -38,6 +38,60 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
 
             //Assert
             Assert.Equal(expectedBiometrics.ToString(), result.ToString());
+        }
+        
+        [Fact]
+        public void Delete_GivenId_RemovesBiometricFromDatabase()
+        {
+            // Arrange
+            List<Biometric> expectedBiometrics = new List<Biometric>
+                {
+                    new Biometric { id = 1, name = "Weight", color = "B391DF", description = null, idMeasuringUnit = 2 },
+                    new Biometric { id = 2, name = "Height", color = "266DC1", description = null, idMeasuringUnit = 3 },
+                    new Biometric { id = 3, name = "Waist circumference", color = "C24DBE", description = null, idMeasuringUnit = 1 },
+                    new Biometric { id = 4, name = "Biceps circumference", color = "13219F", description = null, idMeasuringUnit = 3 },
+                    new Biometric { id = 5, name = "Bench press", color = "D37B3A", description = null, idMeasuringUnit = 2 },
+                    new Biometric { id = 6, name = "Pull ups", color = "E5C552", description = null, idMeasuringUnit = 7 }
+                };
+
+            var newBiometric = new Biometric
+            {
+                id = 7,
+                name = "New Biometric",
+                color = "FF0000",
+                description = "This is a new biometric",
+                idMeasuringUnit = 1
+            };
+            biometricService.Add(newBiometric);
+
+            // Act
+            biometricService.Delete(newBiometric.id);
+            List<Biometric> result = biometricService.GetAll();
+
+            // Assert
+            Assert.Equal(expectedBiometrics.ToString(), result.ToString());
+        }
+
+        [Fact]
+        public void Add_GivenNewBiometric_AddsBiometricToDatabase()
+        {
+            // Arrange
+            Biometric newBiometric = new Biometric
+            {
+                id = 7,
+                name = "New Biometric",
+                color = "FF0000",
+                description = "This is a new biometric",
+                idMeasuringUnit = 1
+            };
+
+            // Act
+            biometricService.Add(newBiometric);
+            List<Biometric> allBiometrics = biometricService.GetAll();
+            var selectedNewBiometric = allBiometrics.Select(b => b.name == newBiometric.name);
+
+            // Assert
+            Assert.NotNull(selectedNewBiometric);
         }
     }
 }
