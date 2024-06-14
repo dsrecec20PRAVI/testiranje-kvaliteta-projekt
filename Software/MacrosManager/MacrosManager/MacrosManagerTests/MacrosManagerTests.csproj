@@ -28,8 +28,4 @@
     <ProjectReference Include="..\PresentationLayerWPF\PresentationLayerWPF.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="IntegrationTests\" />
-  </ItemGroup>
-
 </Project>
