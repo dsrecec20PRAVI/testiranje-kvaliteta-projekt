@@ -51,6 +51,10 @@ namespace MacrosManagerIntegrationTests.DatabaseManagers
             INSERT INTO [dbo].[Food] ([name], [isLiquid], [isverified], [description]) VALUES ('hWbngOvgAm', 0, 1, NULL);
             INSERT INTO [dbo].[Food] ([name], [isLiquid], [isverified], [description]) VALUES ('Luk', 0, 0, 'Strong');
             ";
+
+        protected override string ClearCommand => throw new NotImplementedException();
+
+        protected override string AddMockDataCommand => throw new NotImplementedException();
 #pragma warning restore CS0108 // Member hides inherited member; missing new keyword
     }
 }
