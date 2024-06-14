@@ -1,4 +1,7 @@
-﻿using BusinessLayer.Services;
+﻿using BusinessLayer.Exceptions;
+using BusinessLayer.Services;
+using DataLayer.Exceptions;
+using DataLayer;
 using DataLayer.Repositories;
 using Moq;
 using System;
@@ -6,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Xunit;
 
 namespace MacrosManagerTests.UnitTests {
     public class NutrientFoodAssociationServiceTests {
@@ -15,6 +19,45 @@ namespace MacrosManagerTests.UnitTests {
         public NutrientFoodAssociationServiceTests() {
             _mockRepository = new Mock<INutrientFoodAssociationRepository>();
             _service = new NutrientFoodAssociationService(_mockRepository.Object);
+        }
+
+        [Fact]
+        public void GetAll_ReturnsAllNutrientFoodAssociations_WhenRepositoryReturnsData() {
+            // Arrange
+            var nutrientFoodAssociations = new List<NutrientFoodAssociation>
+            {
+                new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m },
+                new NutrientFoodAssociation { idFood = 2, idTrackedItem = 2, amount = 5.2m },
+                new NutrientFoodAssociation { idFood = 3, idTrackedItem = 3, amount = 7.8m }
+            };
+            _mockRepository.Setup(repo => repo.GetAll()).Returns(nutrientFoodAssociations);
+
+            // Act
+            var result = _service.GetAll();
+
+            // Assert
+            Assert.Equal(nutrientFoodAssociations.Count, result.Count);
+            // Additional assertions can be made to check if the returned list matches the expected data.
+        }
+
+        [Fact]
+        public void GetAll_ThrowsNutrientFoodAssociationServiceRetrieveException_WhenRepositoryThrowsNutrientFoodAssociationException() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAll()).Throws(new NutrientFoodAssociationException("Error fetching nutrient-food associations."));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceRetrieveException>(() => _service.GetAll());
+            Assert.Equal("Error retrieving nutrient-food associations.", exception.Message);
+        }
+
+        [Fact]
+        public void GetAll_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            _mockRepository.Setup(repo => repo.GetAll()).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.GetAll());
+            Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
         }
     }
 }
