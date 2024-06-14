@@ -1,4 +1,5 @@
 ﻿using DataLayer;
+using DataLayer.Exceptions;
 using DataLayer.Indexes;
 using DataLayer.Repositories;
 using System;
@@ -24,7 +25,7 @@ namespace BusinessLayer.Services
             var userFavorite = repository.GetByIdUserAndIdFood(userId, foodId);
             if (userFavorite == null)
             {
-                throw new Exception("User favorite does not exist");
+                throw new UserFavoriteException("User favorite does not exist");
             }
             return repository.GetByIdUserAndIdFood(userId, foodId);
         }
