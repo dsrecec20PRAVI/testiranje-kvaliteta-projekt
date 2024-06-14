@@ -13,7 +13,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to biometrics logs in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class BiometricsLogsRepository : IBiometricsLogsRepository {
+    public class BiometricsLogsRepository : IRepository<BiometricsLog>, IBiometricsLogsRepository {
         /// <summary>
         /// Adds a new biometrics log entity to the database.
         /// </summary>
