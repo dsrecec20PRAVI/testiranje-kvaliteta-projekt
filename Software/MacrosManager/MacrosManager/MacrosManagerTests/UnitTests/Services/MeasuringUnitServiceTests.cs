@@ -8,7 +8,7 @@ using DataLayer;
 using DataLayer.Exceptions;
 using BusinessLayer.Exceptions;
 
-namespace MacrosManagerTests.UnitTests
+namespace MacrosManagerTests.UnitTests.Services
 {
     public class MeasuringUnitServiceTests
     {

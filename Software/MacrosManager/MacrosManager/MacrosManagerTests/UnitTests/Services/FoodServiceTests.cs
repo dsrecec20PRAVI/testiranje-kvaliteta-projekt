@@ -12,7 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace MacrosManagerTests.UnitTests
+namespace MacrosManagerTests.UnitTests.Services
 {
     public class FoodServiceTests
     {
@@ -58,7 +58,7 @@ namespace MacrosManagerTests.UnitTests
 
             // Act
             var ex = Assert.Throws<FoodServiceRetrieveException>(() => foodService.GetAllFoodsByFilter(""));
-            
+
             // Assert
             Assert.Equal("Error retrieving foods.", ex.Message);
         }
@@ -175,7 +175,7 @@ namespace MacrosManagerTests.UnitTests
         public void Add_GivenFoodAlreadyExists_ThrowsFoodServiceInsertException()
         {
 
-           // Arrange
+            // Arrange
             var repo = A.Fake<IFoodRepository>();
             var cache = A.Fake<ICacheable<Food>>();
             var foodService = new FoodService(repo, cache);

@@ -11,18 +11,22 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace MacrosManagerTests.UnitTests {
-    public class NutrientFoodAssociationServiceTests {
+namespace MacrosManagerTests.UnitTests.Services
+{
+    public class NutrientFoodAssociationServiceTests
+    {
         private readonly Mock<INutrientFoodAssociationRepository> _mockRepository;
         private readonly NutrientFoodAssociationService _service;
 
-        public NutrientFoodAssociationServiceTests() {
+        public NutrientFoodAssociationServiceTests()
+        {
             _mockRepository = new Mock<INutrientFoodAssociationRepository>();
             _service = new NutrientFoodAssociationService(_mockRepository.Object);
         }
 
         [Fact]
-        public void Constructor_WithoutArguments_InitializesRepository() {
+        public void Constructor_WithoutArguments_InitializesRepository()
+        {
             // Act
             var service = new NutrientFoodAssociationService();
 
@@ -31,7 +35,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ReturnsAllNutrientFoodAssociations_WhenRepositoryReturnsData() {
+        public void GetAll_ReturnsAllNutrientFoodAssociations_WhenRepositoryReturnsData()
+        {
             // Arrange
             var nutrientFoodAssociations = new List<NutrientFoodAssociation>
             {
@@ -50,7 +55,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ThrowsNutrientFoodAssociationServiceRetrieveException_WhenRepositoryThrowsNutrientFoodAssociationException() {
+        public void GetAll_ThrowsNutrientFoodAssociationServiceRetrieveException_WhenRepositoryThrowsNutrientFoodAssociationException()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAll()).Throws(new NutrientFoodAssociationException("Error fetching nutrient-food associations."));
 
@@ -60,7 +66,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetAll_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAll()).Throws(new Exception("General error."));
 
@@ -70,7 +77,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_CallsRepositoryAddOnce() {
+        public void Add_CallsRepositoryAddOnce()
+        {
             // Arrange
             var newAssociation = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
 
@@ -82,7 +90,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_ThrowsNutrientFoodAssociationServiceInsertException_WhenRepositoryThrowsNutrientFoodAssociationInsertException() {
+        public void Add_ThrowsNutrientFoodAssociationServiceInsertException_WhenRepositoryThrowsNutrientFoodAssociationInsertException()
+        {
             // Arrange
             var newAssociation = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
             _mockRepository.Setup(repo => repo.Add(newAssociation)).Throws(new NutrientFoodAssociationInsertException(""));
@@ -93,7 +102,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Add_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var newAssociation = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
             _mockRepository.Setup(repo => repo.Add(newAssociation)).Throws(new Exception("General error."));
@@ -104,7 +114,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_CallsRepositoryUpdateOnce() {
+        public void Update_CallsRepositoryUpdateOnce()
+        {
             // Arrange
             var associationToUpdate = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
 
@@ -116,7 +127,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_ThrowsNutrientFoodAssociationServiceUpdateException_WhenRepositoryThrowsNutrientFoodAssociationUpdateException() {
+        public void Update_ThrowsNutrientFoodAssociationServiceUpdateException_WhenRepositoryThrowsNutrientFoodAssociationUpdateException()
+        {
             // Arrange
             var associationToUpdate = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
             _mockRepository.Setup(repo => repo.Update(associationToUpdate)).Throws(new NutrientFoodAssociationUpdateException(""));
@@ -127,7 +139,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Update_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var associationToUpdate = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
             _mockRepository.Setup(repo => repo.Update(associationToUpdate)).Throws(new Exception("General error."));
@@ -138,7 +151,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_CallsRepositoryDeleteOnce() {
+        public void Delete_CallsRepositoryDeleteOnce()
+        {
             // Arrange
             int associationId = 1;
 
@@ -150,7 +164,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_ThrowsNutrientFoodAssociationServiceDeleteException_WhenRepositoryThrowsNutrientFoodAssociationDeleteException() {
+        public void Delete_ThrowsNutrientFoodAssociationServiceDeleteException_WhenRepositoryThrowsNutrientFoodAssociationDeleteException()
+        {
             // Arrange
             int associationId = 1;
             _mockRepository.Setup(repo => repo.Delete(associationId)).Throws(new NutrientFoodAssociationDeleteException(""));
@@ -161,7 +176,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Delete_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             int associationId = 1;
             _mockRepository.Setup(repo => repo.Delete(associationId)).Throws(new Exception("General error."));
@@ -172,7 +188,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void AddRange_CallsRepositoryAddRangeOnce() {
+        public void AddRange_CallsRepositoryAddRangeOnce()
+        {
             // Arrange
             var newAssociations = new List<NutrientFoodAssociation>
             {
@@ -189,7 +206,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void AddRange_ThrowsNutrientFoodAssociationServiceInsertException_WhenRepositoryThrowsNutrientFoodAssociationInsertException() {
+        public void AddRange_ThrowsNutrientFoodAssociationServiceInsertException_WhenRepositoryThrowsNutrientFoodAssociationInsertException()
+        {
             // Arrange
             var newAssociations = new List<NutrientFoodAssociation>
             {
@@ -205,7 +223,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void AddRange_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+        public void AddRange_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var newAssociations = new List<NutrientFoodAssociation>
             {

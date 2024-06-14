@@ -1,7 +1,7 @@
 using Xunit;
 using BusinessLayer.Services;
 
-namespace MacrosManagerTests.UnitTests
+namespace MacrosManagerTests.UnitTests.Services
 {
     public class SecurityServiceTests
     {
@@ -9,7 +9,7 @@ namespace MacrosManagerTests.UnitTests
         public void HashPassword_GivenKnownInput_ReturnsCorrectHash()
         {
             var password = "testPassword";
-            var expectedHash = "fd5cb51bafd60f6fdbedde6e62c473da6f247db271633e15919bab78a02ee9eb"; 
+            var expectedHash = "fd5cb51bafd60f6fdbedde6e62c473da6f247db271633e15919bab78a02ee9eb";
 
             var result = SecurityService.HashPassword(password);
 

@@ -10,19 +10,23 @@ using DataLayer.Exceptions;
 using System.Threading.Tasks;
 using EntityLayer.Singletons;
 
-namespace MacrosManagerTests.UnitTests {
-    public class IntakeLogServiceTests {
+namespace MacrosManagerTests.UnitTests.Services
+{
+    public class IntakeLogServiceTests
+    {
 
         private readonly Mock<IIntakeLogRepository> _mockRepository;
         private readonly IntakeLogService _service;
 
-        public IntakeLogServiceTests() {
+        public IntakeLogServiceTests()
+        {
             _mockRepository = new Mock<IIntakeLogRepository>();
             _service = new IntakeLogService(_mockRepository.Object);
         }
 
         [Fact]
-        public void Constructor_WithoutArguments_InitializesRepository() {
+        public void Constructor_WithoutArguments_InitializesRepository()
+        {
             // Act
             var service = new IntakeLogService();
 
@@ -31,7 +35,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public async Task AddMultipleAsync_AddsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+        public async Task AddMultipleAsync_AddsIntakeLogs_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -48,7 +53,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public async Task AddMultipleAsync_ThrowsIntakeLogInsertException_WhenRepositoryThrowsIntakeLogException() {
+        public async Task AddMultipleAsync_ThrowsIntakeLogInsertException_WhenRepositoryThrowsIntakeLogException()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -62,7 +68,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public async Task AddMultipleAsync_ThrowsIntakeLogInsertException_WhenRepositoryThrowsGeneralException() {
+        public async Task AddMultipleAsync_ThrowsIntakeLogInsertException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -75,7 +82,8 @@ namespace MacrosManagerTests.UnitTests {
             Assert.Equal("An unexpected error occurred in IntakeLogService.", exception.Message);
         }
         [Fact]
-        public void GetAll_ReturnsAllIntakeLogs() {
+        public void GetAll_ReturnsAllIntakeLogs()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -94,7 +102,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ThrowsIntakeLogServiceException_WhenRepositoryThrows() {
+        public void GetAll_ThrowsIntakeLogServiceException_WhenRepositoryThrows()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAll()).Throws(new IntakeLogException("error fetching the data!"));
 
@@ -103,7 +112,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ThrowsGeneralException_WhenRepositoryThrows() {
+        public void GetAll_ThrowsGeneralException_WhenRepositoryThrows()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAll()).Throws(new Exception("error fetching the data!"));
 
@@ -112,7 +122,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllIntakeLogs_ReturnsAllIntakeLogs() {
+        public void GetAllIntakeLogs_ReturnsAllIntakeLogs()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -131,7 +142,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllIntakeLogs_ThrowsIntakeLogServiceException_WhenRepositoryThrows() {
+        public void GetAllIntakeLogs_ThrowsIntakeLogServiceException_WhenRepositoryThrows()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAllIntakeLogs()).Throws(new IntakeLogException("error fetching the data!"));
 
@@ -140,7 +152,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllIntakeLogs_ThrowsGeneralException_WhenRepositoryThrows() {
+        public void GetAllIntakeLogs_ThrowsGeneralException_WhenRepositoryThrows()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAllIntakeLogs()).Throws(new Exception("error fetching the data!"));
 
@@ -149,7 +162,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsException() {
+        public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsException()
+        {
             // Arrange
             var intakeLog = new IntakeLog { /* Initialize properties */ };
             _mockRepository.Setup(repo => repo.Add(intakeLog)).Throws(new Exception());
@@ -159,7 +173,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsIntakeLogInsertException() {
+        public void Add_ThrowsIntakeLogServiceInsertException_WhenRepositoryThrowsIntakeLogInsertException()
+        {
             // Arrange
             var intakeLog = new IntakeLog { /* Initialize properties */ };
             _mockRepository.Setup(repo => repo.Add(intakeLog)).Throws(new IntakeLogInsertException("Error inserting the data!"));
@@ -169,7 +184,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_AddsIntakeLog_WhenRepositoryDoesNotThrowException() {
+        public void Add_AddsIntakeLog_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             var intakeLog = new IntakeLog { /* Initialize properties */ };
 
@@ -181,7 +197,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_UpdatesIntakeLog_WhenRepositoryDoesNotThrowException() {
+        public void Update_UpdatesIntakeLog_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             var intakeLog = new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 };
 
@@ -193,7 +210,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_ThrowsIntakeLogServiceUpdateException_WhenRepositoryThrowsIntakeLogUpdateException() {
+        public void Update_ThrowsIntakeLogServiceUpdateException_WhenRepositoryThrowsIntakeLogUpdateException()
+        {
             // Arrange
             var intakeLog = new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 };
             _mockRepository.Setup(repo => repo.Update(intakeLog)).Throws(new IntakeLogUpdateException("Error updating intake log!"));
@@ -203,7 +221,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Update_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var intakeLog = new IntakeLog { id = 1, intakeTime = DateTime.Now, amount = 10.5m, idTrackedItem = 1, idFood = null, idUser = 1, idIntakeType = 1 };
             _mockRepository.Setup(repo => repo.Update(intakeLog)).Throws(new Exception("Error updating intake log!"));
@@ -213,7 +232,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_DeletesIntakeLog_WhenRepositoryDoesNotThrowException() {
+        public void Delete_DeletesIntakeLog_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             int intakeLogId = 1;
 
@@ -225,7 +245,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_ThrowsIntakeLogServiceDeleteException_WhenRepositoryThrowsIntakeLogDeleteException() {
+        public void Delete_ThrowsIntakeLogServiceDeleteException_WhenRepositoryThrowsIntakeLogDeleteException()
+        {
             // Arrange
             int intakeLogId = 1;
             _mockRepository.Setup(repo => repo.Delete(intakeLogId)).Throws(new IntakeLogDeleteException("Error deleting intake log!"));
@@ -235,7 +256,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Delete_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             int intakeLogId = 1;
             _mockRepository.Setup(repo => repo.Delete(intakeLogId)).Throws(new Exception("Error deleting intake log!"));
@@ -245,7 +267,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllByTrackedItem_ReturnsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+        public void GetAllByTrackedItem_ReturnsIntakeLogs_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             var trackedItem = new TrackedItem { /* Initialize tracked item properties */ };
             var expectedIntakeLogs = new List<IntakeLog>
@@ -267,7 +290,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllByTrackedItem_ThrowsIntakeLogServiceException_WhenRepositoryThrowsIntakeLogException() {
+        public void GetAllByTrackedItem_ThrowsIntakeLogServiceException_WhenRepositoryThrowsIntakeLogException()
+        {
             // Arrange
             var trackedItem = new TrackedItem { /* Initialize tracked item properties */ };
             _mockRepository.Setup(repo => repo.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User))
@@ -278,7 +302,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllByTrackedItem_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetAllByTrackedItem_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var trackedItem = new TrackedItem { /* Initialize tracked item properties */ };
             _mockRepository.Setup(repo => repo.GetAllByTrackedItem(trackedItem, LoggedUserSingleton.Instance.User))
@@ -289,7 +314,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ReturnsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ReturnsIntakeLogs_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             var date = DateTime.Now.Date;
             var userId = 1;
@@ -313,7 +339,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ThrowsIntakeLogServiceException_WhenRepositoryThrowsIntakeLogException() {
+        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ThrowsIntakeLogServiceException_WhenRepositoryThrowsIntakeLogException()
+        {
             // Arrange
             var date = DateTime.Now.Date;
             var userId = 1;
@@ -326,7 +353,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetAllByCurrentDateAndUserIdAndTrackedItemId_ThrowsIntakeLogServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var date = DateTime.Now.Date;
             var userId = 1;
@@ -339,7 +367,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void AddRange_AddsIntakeLogs_WhenRepositoryDoesNotThrowException() {
+        public void AddRange_AddsIntakeLogs_WhenRepositoryDoesNotThrowException()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -356,7 +385,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void AddRange_ThrowsIntakeLogInsertException_WhenRepositoryThrowsIntakeLogException() {
+        public void AddRange_ThrowsIntakeLogInsertException_WhenRepositoryThrowsIntakeLogException()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {
@@ -370,7 +400,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void AddRange_ThrowsIntakeLogInsertException_WhenRepositoryThrowsGeneralException() {
+        public void AddRange_ThrowsIntakeLogInsertException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var intakeLogs = new List<IntakeLog>
             {

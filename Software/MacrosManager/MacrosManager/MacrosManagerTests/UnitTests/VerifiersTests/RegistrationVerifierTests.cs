@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace MacrosManagerTests.UnitTests
+namespace MacrosManagerTests.UnitTests.VerifiersTests
 {
     public class RegistrationVerifierTests
     {
@@ -15,7 +15,7 @@ namespace MacrosManagerTests.UnitTests
         [InlineData("Crnolatec", true)]
         [InlineData("", false)]
         [InlineData(" ", false)]
-        [InlineData("Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", false)] 
+        [InlineData("Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", false)]
         [InlineData("John3", false)]
         public void IsValidName_ReturnsExpectedResult(string input, bool expected)
         {
@@ -39,11 +39,11 @@ namespace MacrosManagerTests.UnitTests
 
         [Theory]
         [InlineData("Password1", true)]
-        [InlineData("pass1", false)] 
-        [InlineData("password", false)] 
-        [InlineData("12345678", false)] 
-        [InlineData(" ", false)] 
-        [InlineData("", false)] 
+        [InlineData("pass1", false)]
+        [InlineData("password", false)]
+        [InlineData("12345678", false)]
+        [InlineData(" ", false)]
+        [InlineData("", false)]
         public void IsValidPassword_ReturnsExpectedResult(string password, bool expected)
         {
             bool result = RegistrationVerifier.IsValidPassword(password);

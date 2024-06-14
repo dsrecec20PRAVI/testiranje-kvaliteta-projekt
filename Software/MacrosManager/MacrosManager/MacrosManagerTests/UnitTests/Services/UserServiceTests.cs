@@ -12,7 +12,7 @@ using FakeItEasy;
 using DataLayer.Indexes;
 using DataLayer.Exceptions;
 
-namespace MacrosManagerTests.UnitTests
+namespace MacrosManagerTests.UnitTests.Services
 {
     public class UserServiceTests
     {
@@ -36,8 +36,8 @@ namespace MacrosManagerTests.UnitTests
         [Fact]
         public void GetUser_GivenEmailAndPassword_ReturnsUser()
         {
-            var repo = A.Fake<IUserRepository>();            
-            var user = new User { email = "user@example.com"};
+            var repo = A.Fake<IUserRepository>();
+            var user = new User { email = "user@example.com" };
             user.password = SecurityService.HashPassword("password");
             A.CallTo(() => repo.GetUserByEmailAndPassword(user.email, user.password)).Returns(user);
             var userService = new UserService(repo);

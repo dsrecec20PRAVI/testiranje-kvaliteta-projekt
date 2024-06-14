@@ -12,19 +12,23 @@ using DataLayer;
 using DataLayer.Exceptions;
 using DataLayer.Indexes;
 
-namespace MacrosManagerTests.UnitTests {
-    public class BiometricsLogsServiceTests {
+namespace MacrosManagerTests.UnitTests.Services
+{
+    public class BiometricsLogsServiceTests
+    {
 
         private readonly Mock<IBiometricsLogsRepository> _mockRepository;
         private readonly BiometricsLogsService _service;
 
-        public BiometricsLogsServiceTests() {
+        public BiometricsLogsServiceTests()
+        {
             _mockRepository = new Mock<IBiometricsLogsRepository>();
             _service = new BiometricsLogsService(_mockRepository.Object);
         }
 
         [Fact]
-        public void Constructor_WithoutArguments_InitializesRepository() {
+        public void Constructor_WithoutArguments_InitializesRepository()
+        {
             // Act
             var service = new BiometricsLogsService();
 
@@ -33,7 +37,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ReturnsAllBiometricsLogs_WhenRepositoryReturnsData() {
+        public void GetAll_ReturnsAllBiometricsLogs_WhenRepositoryReturnsData()
+        {
             // Arrange
             var biometricsLogs = new List<BiometricsLog>
             {
@@ -52,7 +57,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+        public void GetAll_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAll()).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
 
@@ -62,7 +68,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAll_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetAll_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAll()).Throws(new Exception("General error."));
 
@@ -72,7 +79,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllFromUser_ReturnsBiometricsLogs_WhenRepositoryReturnsData() {
+        public void GetAllFromUser_ReturnsBiometricsLogs_WhenRepositoryReturnsData()
+        {
             // Arrange
             int userId = 1;
             var biometricsLogs = new List<BiometricsLog>
@@ -92,7 +100,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllFromUser_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+        public void GetAllFromUser_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException()
+        {
             // Arrange
             int userId = 1;
             _mockRepository.Setup(repo => repo.GetBiometricsLogByUserId(userId)).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
@@ -103,7 +112,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllFromUser_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetAllFromUser_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             int userId = 1;
             _mockRepository.Setup(repo => repo.GetBiometricsLogByUserId(userId)).Throws(new Exception("General error."));
@@ -114,7 +124,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllBiometricsLogs_ReturnsBiometricsLogs_WhenRepositoryReturnsData() {
+        public void GetAllBiometricsLogs_ReturnsBiometricsLogs_WhenRepositoryReturnsData()
+        {
             // Arrange
             var biometricsLogs = new List<BiometricsLog>
             {
@@ -133,7 +144,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllBiometricsLogs_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+        public void GetAllBiometricsLogs_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAllBiometricsLogs()).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
 
@@ -143,7 +155,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetAllBiometricsLogs_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetAllBiometricsLogs_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             _mockRepository.Setup(repo => repo.GetAllBiometricsLogs()).Throws(new Exception("General error."));
 
@@ -153,7 +166,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_SetsIdAndCallsRepository_Add_WhenNoExceptionThrown() {
+        public void Add_SetsIdAndCallsRepository_Add_WhenNoExceptionThrown()
+        {
             // Arrange
             var newBiometricsLog = new BiometricsLog { };
 
@@ -165,7 +179,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_ThrowsBiometricsLogsServiceInsertException_WhenRepositoryThrowsBiometricsLogInsertException() {
+        public void Add_ThrowsBiometricsLogsServiceInsertException_WhenRepositoryThrowsBiometricsLogInsertException()
+        {
             // Arrange
             var newBiometricsLog = new BiometricsLog { idUser = 1, idBiometrics = 1 };
             _mockRepository.Setup(repo => repo.Add(newBiometricsLog)).Throws(new BiometricsLogInsertException(""));
@@ -176,7 +191,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Add_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Add_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var newBiometricsLog = new BiometricsLog { idUser = 1, idBiometrics = 1 };
             _mockRepository.Setup(repo => repo.Add(newBiometricsLog)).Throws(new Exception("General error."));
@@ -187,7 +203,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_CallsRepositoryUpdate_WhenNoExceptionThrown() {
+        public void Update_CallsRepositoryUpdate_WhenNoExceptionThrown()
+        {
             // Arrange
             var biometricsLog = new BiometricsLog { id = 1 };
 
@@ -199,7 +216,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_ThrowsBiometricsLogsServiceUpdateException_WhenRepositoryThrowsBiometricsLogUpdateException() {
+        public void Update_ThrowsBiometricsLogsServiceUpdateException_WhenRepositoryThrowsBiometricsLogUpdateException()
+        {
             // Arrange
             var biometricsLog = new BiometricsLog { id = 1 };
             _mockRepository.Setup(repo => repo.Update(biometricsLog)).Throws(new BiometricsLogUpdateException(""));
@@ -210,7 +228,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Update_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Update_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var biometricsLog = new BiometricsLog { id = 1 };
             _mockRepository.Setup(repo => repo.Update(biometricsLog)).Throws(new Exception("General error."));
@@ -221,7 +240,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_CallsRepositoryDelete_WhenNoExceptionThrown() {
+        public void Delete_CallsRepositoryDelete_WhenNoExceptionThrown()
+        {
             // Arrange
             var idToDelete = 1;
 
@@ -233,7 +253,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_ThrowsBiometricsLogsServiceDeleteException_WhenRepositoryThrowsBiometricsLogDeleteException() {
+        public void Delete_ThrowsBiometricsLogsServiceDeleteException_WhenRepositoryThrowsBiometricsLogDeleteException()
+        {
             // Arrange
             var idToDelete = 1;
             _mockRepository.Setup(repo => repo.Delete(idToDelete)).Throws(new BiometricsLogDeleteException(""));
@@ -244,7 +265,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void Delete_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void Delete_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var idToDelete = 1;
             _mockRepository.Setup(repo => repo.Delete(idToDelete)).Throws(new Exception("General error."));
@@ -255,7 +277,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetLogsByBiometric_ReturnsLogs_WhenRepositoryReturnsData() {
+        public void GetLogsByBiometric_ReturnsLogs_WhenRepositoryReturnsData()
+        {
             // Arrange
             var biometric = new Biometric { id = 1 }; // Example biometric
             var expectedLogs = new List<BiometricsLog>
@@ -275,7 +298,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetLogsByBiometric_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException() {
+        public void GetLogsByBiometric_ThrowsBiometricsLogsServiceRetrieveException_WhenRepositoryThrowsBiometricsLogsServiceRetrieveException()
+        {
             // Arrange
             var biometric = new Biometric { id = 1 }; // Example biometric
             _mockRepository.Setup(repo => repo.GetByBiometric(biometric, It.IsAny<User>())).Throws(new BiometricsLogsServiceRetrieveException("Error fetching biometrics logs."));
@@ -286,7 +310,8 @@ namespace MacrosManagerTests.UnitTests {
         }
 
         [Fact]
-        public void GetLogsByBiometric_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+        public void GetLogsByBiometric_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException()
+        {
             // Arrange
             var biometric = new Biometric { id = 1 }; // Example biometric
             _mockRepository.Setup(repo => repo.GetByBiometric(biometric, It.IsAny<User>())).Throws(new Exception("General error."));
