@@ -15,11 +15,13 @@ namespace MacrosManagerTests.UnitTests.Services
 {
     public class BiometricServiceTests
     {
+        readonly IRepository<Biometric> fakeRepository = A.Fake<IRepository<Biometric>>();
+        readonly Biometric biometric = new Biometric { name = "Height", description = "Height of the person." };
+
         [Fact]
         public void GetAll_GivenMethodIsCalled_ListOfBiometricsIsReturned()
         {
             //Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
             var biometricsList = new List<Biometric>
             {
                 new Biometric { name = "Weight", description = "Weight of the person." },
@@ -40,7 +42,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void GetAll_GivenMethodIsCalledAndBiometricExceptionIsCaught_ThrowsBiometricServiceRetrieveException()
         {
             //Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
             A.CallTo(() => fakeRepository.GetAll()).Throws(new BiometricException("Biometric error"));
             var service = new BiometricService(fakeRepository);
             
@@ -55,7 +56,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void GetAll_GivenMethodIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricServiceException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
             A.CallTo(() => fakeRepository.GetAll()).Throws(new Exception("Unexpected error"));
             var service = new BiometricService(fakeRepository);
 
@@ -70,9 +70,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Add_GivenAddIsCalledWithValidBiometric_NoErrorsAreThrown()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
-            var biometric = new Biometric { name = "Height", description = "Height of the person." };
-
             A.CallTo(() => fakeRepository.Add(biometric)).DoesNothing();
             var service = new BiometricService(fakeRepository);
 
@@ -85,8 +82,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Add_GivenAddIsCalledAndBiometricInsertExceptionIsCaught_ThrowsBiometricServiceInsertException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
-            var biometric = new Biometric { name = "Height", description = "Height of the person." };
             A.CallTo(() => fakeRepository.Add(biometric)).Throws(new BiometricInsertException("Insert error"));
             var service = new BiometricService(fakeRepository);
 
@@ -101,8 +96,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Add_GivenAddIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricServiceException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
-            var biometric = new Biometric { name = "Height", description = "Height of the person." };
             A.CallTo(() => fakeRepository.Add(biometric)).Throws(new Exception("Unexpected error"));
             var service = new BiometricService(fakeRepository);
 
@@ -117,9 +110,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Update_GivenUpdateIsCalledWithValidBiometric_NoErrorsAreThrown()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
-            var biometric = new Biometric { name = "Height", description = "Height of the person." };
-
             A.CallTo(() => fakeRepository.Update(biometric)).DoesNothing();
             var service = new BiometricService(fakeRepository);
 
@@ -132,8 +122,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Update_GivenUpdateIsCalledAndBiometricUpdateExceptionIsCaught_ThrowsBiometricServiceUpdateException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
-            var biometric = new Biometric { name = "Height", description = "Height of the person." };
             A.CallTo(() => fakeRepository.Update(biometric)).Throws(new BiometricUpdateException("Update error"));
             var service = new BiometricService(fakeRepository);
 
@@ -148,8 +136,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Update_GivenUpdateIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricServiceException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
-            var biometric = new Biometric { name = "Height", description = "Height of the person." };
             A.CallTo(() => fakeRepository.Update(biometric)).Throws(new Exception("Unexpected error"));
             var service = new BiometricService(fakeRepository);
 
@@ -164,7 +150,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Delete_GivenDeleteIsCalledWithValidBiometric_NoErrorsAreThrown()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
             var id = 1;
             A.CallTo(() => fakeRepository.Delete(id)).DoesNothing();
             var service = new BiometricService(fakeRepository);
@@ -178,7 +163,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Delete_GivenDeleteIsCalledAndBiometricDeleteExceptionIsCaught_ThrowsBiometricServiceDeleteException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
             var id = 1;
             A.CallTo(() => fakeRepository.Delete(id)).Throws(new BiometricDeleteException("Delete error"));
             var service = new BiometricService(fakeRepository);
@@ -194,7 +178,6 @@ namespace MacrosManagerTests.UnitTests.Services
         public void Delete_GivenDeleteIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricServiceException()
         {
             // Arrange
-            var fakeRepository = A.Fake<IRepository<Biometric>>();
             var id = 1;
             A.CallTo(() => fakeRepository.Delete(id)).Throws(new Exception("Unexpected error"));
             var service = new BiometricService(fakeRepository);
