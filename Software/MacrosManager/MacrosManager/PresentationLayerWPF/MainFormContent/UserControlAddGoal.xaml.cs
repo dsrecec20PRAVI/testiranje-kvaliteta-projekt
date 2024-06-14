@@ -1,26 +1,13 @@
-﻿using BusinessLayer.Exceptions;
-using BusinessLayer.Services;
+﻿using BusinessLayer.Services;
 using DataLayer;
-using DataLayer.Exceptions;
 using DataLayer.Repositories;
 using EntityLayer.Singletons;
-using EntityLayer.Singletons.LoggedUser;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Patagames.Pdf.Net.Controls.Wpf;
-using Patagames.Pdf.Net;
 using PresentationLayerWPF.Verifiers;
 using PresentationLayerWPF.PDFHelper;
 
@@ -304,7 +291,7 @@ namespace PresentationLayerWPF.MainFormContent
         /// </summary>
         private void LoadBiometrics()
         {
-            BiometricService biometricService = new BiometricService(new BiometricRepository());
+            BiometricService biometricService = new BiometricService();
             biometrics = biometricService.GetAll();
         }
 

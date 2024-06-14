@@ -21,6 +21,11 @@ namespace BusinessLayer.Services {
             this.repository = repository;
         }
 
+        public BiometricService()
+        {
+            this.repository = new BiometricRepository();
+        }
+
         /// <summary>
         /// Retrieves all Biometric entities.
         /// </summary>
