@@ -27,4 +27,8 @@
 		<ProjectReference Include="..\PresentationLayerWPF\PresentationLayerWPF.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Reference Include="System.Configuration" />
+	</ItemGroup>
+
 </Project>
