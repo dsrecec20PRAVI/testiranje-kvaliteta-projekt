@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MacrosManagerTests.DatabaseManagers
+namespace MacrosManagerIntegrationTests.DatabaseManagers
 {
     internal class FoodDatabaseManager : DatabaseManager
     {

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MacrosManagerTests.DatabaseManagers
+namespace MacrosManagerIntegrationTests.DatabaseManagers
 {
     /// <summary>
     /// Abstract class that manages database connections and operations for testing purposes. (vdraganic21)
