@@ -185,5 +185,158 @@ namespace MacrosManagerTests.UnitTests.Services
             // Assert
             Assert.Throws<BiometricsGoalServiceException>(action);
         }
+
+        [Fact]
+        public void GetAllByUserId_GivenMethodIsCalledWithValidUserId_ListOfBiometricsGoalsIsReturned()
+        {
+            // Arrange
+            var userId = 1;
+            var biometricsGoalsList = new List<BiometricsGoal>
+            {
+                new BiometricsGoal { idUser = 1, idBiometrics = 1, endAmount = 20 },
+                new BiometricsGoal { idUser = 1, idBiometrics = 2, endAmount = 30 }
+            };
+
+            A.CallTo(() => fakeRepository.GetAllByUserId(userId)).Returns(biometricsGoalsList);
+            var service = new BiometricsGoalService(fakeRepository);
+
+            // Act
+            var result = service.GetAllByUserId(userId);
+
+            // Assert
+            Assert.Equal(biometricsGoalsList.ToString(), result.ToString());
+        }
+
+        [Fact]
+        public void GetAllByUserId_GivenMethodIsCalledAndBiometricsGoalExceptionIsCaught_ThrowsBiometricsGoalServiceRetrieveException()
+        {
+            // Arrange
+            var userId = 1;
+            A.CallTo(() => fakeRepository.GetAllByUserId(userId)).Throws(new BiometricsGoalException("Biometric error"));
+            var service = new BiometricsGoalService(fakeRepository);
+    
+            Action action = () => service.GetAllByUserId(userId);
+
+            // Act
+            // Assert
+            Assert.Throws<BiometricsGoalServiceRetrieveException>(action);
+        }
+
+        [Fact]
+        public void GetAllByUserId_GivenMethodIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricsGoalServiceException()
+        {
+            // Arrange
+            var userId = 1;
+            A.CallTo(() => fakeRepository.GetAllByUserId(userId)).Throws(new Exception("Unexpected error"));
+            var service = new BiometricsGoalService(fakeRepository);
+
+            Action action = () => service.GetAllByUserId(userId);
+
+            // Act
+            // Assert
+            Assert.Throws<BiometricsGoalServiceException>(action);
+        }
+
+        [Fact]
+        public void GetAllActiveByUserId_GivenMethodIsCalledWithValidUserId_ListOfActiveBiometricsGoalsIsReturned()
+        {
+            // Arrange
+            var userId = 1;
+            var biometricsGoalsList = new List<BiometricsGoal>
+            {
+                new BiometricsGoal { idUser = 1, idBiometrics = 1, endAmount = 20 },
+                new BiometricsGoal { idUser = 1, idBiometrics = 2, endAmount = 30 }
+            };
+
+            A.CallTo(() => fakeRepository.getAllActiveByUserId(userId)).Returns(biometricsGoalsList);
+            var service = new BiometricsGoalService(fakeRepository);
+
+            // Act
+            var result = service.GetAllActiveByUserId(userId);
+
+            // Assert
+            Assert.Equal(biometricsGoalsList.ToString(), result.ToString());
+        }
+
+        [Fact]
+        public void GetAllActiveByUserId_GivenMethodIsCalledAndBiometricsGoalExceptionIsCaught_ThrowsBiometricsGoalServiceRetrieveException()
+        {
+            // Arrange
+            var userId = 1;
+            A.CallTo(() => fakeRepository.getAllActiveByUserId(userId)).Throws(new BiometricsGoalException("Biometric error"));
+            var service = new BiometricsGoalService(fakeRepository);
+    
+            Action action = () => service.GetAllActiveByUserId(userId);
+
+            // Act
+            // Assert
+            Assert.Throws<BiometricsGoalServiceRetrieveException>(action);
+        }
+
+        [Fact]
+        public void GetAllActiveByUserId_GivenMethodIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricsGoalServiceException()
+        {
+            // Arrange
+            var userId = 1;
+            A.CallTo(() => fakeRepository.getAllActiveByUserId(userId)).Throws(new Exception("Unexpected error"));
+            var service = new BiometricsGoalService(fakeRepository);
+
+            Action action = () => service.GetAllActiveByUserId(userId);
+
+            // Act
+            // Assert
+            Assert.Throws<BiometricsGoalServiceException>(action);
+        }
+
+        [Fact]
+        public void GetAllEndedByUserId_GivenMethodIsCalled_ListOfEndedBiometricsGoalsIsReturned()
+        {
+            // Arrange
+            var userId = 1;
+            var biometricsGoalsList = new List<BiometricsGoal>
+            {
+                new BiometricsGoal { idUser = 1, idBiometrics = 1, endAmount = 20 },
+                new BiometricsGoal { idUser = 1, idBiometrics = 2, endAmount = 30 }
+            };
+
+            A.CallTo(() => fakeRepository.getAllEndedByUserId(userId)).Returns(biometricsGoalsList);
+            var service = new BiometricsGoalService(fakeRepository);
+
+            // Act
+            var result = service.GetAllEndedByUserId(userId);
+
+            // Assert
+            Assert.Equal(biometricsGoalsList.ToString(), result.ToString());
+        }
+
+        [Fact]
+        public void GetAllEndedByUserId_GivenMethodIsCalledAndBiometricsGoalExceptionIsCaught_ThrowsBiometricsGoalServiceRetrieveException()
+        {
+            // Arrange
+            var userId = 1;
+            A.CallTo(() => fakeRepository.getAllEndedByUserId(userId)).Throws(new BiometricsGoalException("Biometric error"));
+            var service = new BiometricsGoalService(fakeRepository);
+    
+            Action action = () => service.GetAllEndedByUserId(userId);
+
+            // Act
+            // Assert
+            Assert.Throws<BiometricsGoalServiceRetrieveException>(action);
+        }
+
+        [Fact]
+        public void GetAllEndedByUserId_GivenMethodIsCalledAndUnexpectedExceptionIsCaught_ThrowsBiometricsGoalServiceException()
+        {
+            // Arrange
+            var userId = 1;
+            A.CallTo(() => fakeRepository.getAllEndedByUserId(userId)).Throws(new Exception("Unexpected error"));
+            var service = new BiometricsGoalService(fakeRepository);
+
+            Action action = () => service.GetAllEndedByUserId(userId);
+
+            // Act
+            // Assert
+            Assert.Throws<BiometricsGoalServiceException>(action);
+        }
     }
 }

@@ -38,22 +38,6 @@ namespace BusinessLayer.Services {
         }
 
         /// <summary>
-        /// Retrieves a specific BiometricsGoal entity by its ID.
-        /// </summary>
-        /// <param name="id">The ID of the BiometricsGoal entity to retrieve.</param>
-        /// <returns>The BiometricsGoal entity.</returns>
-        /// <author>dsrecec20</author>
-        public BiometricsGoal Get(int id) {
-            try {
-                return repository.GetById(id);
-            } catch (BiometricsGoalException ex) {
-                throw new BiometricsGoalServiceRetrieveException("Error retrieving biometrics goals.", ex);
-            } catch (Exception ex) {
-                throw new BiometricsGoalServiceException("An unexpected error occurred in BiometricsGoalService.", ex);
-            }
-        }
-
-        /// <summary>
         /// Adds a new BiometricsGoal entity.
         /// </summary>
         /// <param name="newBiometricsGoal">The BiometricsGoal entity to be added.</param>
