@@ -80,6 +80,9 @@ namespace DataLayer.Exceptions {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogInsertException : IntakeLogException {
+        public IntakeLogInsertException(string message) : base(message) {
+        }
+
         /// <summary>
         /// Initializes a new instance of the IntakeLogInsertException class with a specified error message
         /// and a reference to the inner exception that is the cause of this exception.

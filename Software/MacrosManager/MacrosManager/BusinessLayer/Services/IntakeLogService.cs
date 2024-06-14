@@ -15,7 +15,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeLogService : IService<IntakeLog> {
-        private readonly IntakeLogRepository repository;
+        private readonly IIntakeLogRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the IntakeLogService class.
@@ -23,6 +23,9 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public IntakeLogService() {
             repository = new IntakeLogRepository();
+        }
+        public IntakeLogService(IIntakeLogRepository repository) {
+            this.repository = repository;
         }
 
         /// <summary>
@@ -32,7 +35,23 @@ namespace BusinessLayer.Services {
         /// <returns>A task representing the asynchronous operation.</returns>
         /// <author>dsrecec20</author>
         public async Task AddMultipleAsync(List<IntakeLog> intakeLogs) {
-            await repository.AddRangeAsync(intakeLogs);
+            try {
+                await repository.AddRangeAsync(intakeLogs);
+            } catch (IntakeLogException ex) {
+                throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogInsertException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        public void AddRange(List<IntakeLog> intakeLogs) {
+            try {
+                repository.AddRange(intakeLogs);
+            } catch (IntakeLogException ex) {
+                throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
+            } catch (Exception ex) {
+                throw new IntakeLogInsertException("An unexpected error occurred in IntakeLogService.", ex);
+            }
         }
 
         /// <summary>
@@ -42,7 +61,7 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public List<IntakeLog> GetAll() {
             try {
-                return (List<IntakeLog>)repository.GetAll();
+                return repository.GetAll().ToList();
             } catch (IntakeLogException ex) {
                 throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
             } catch (Exception ex) {

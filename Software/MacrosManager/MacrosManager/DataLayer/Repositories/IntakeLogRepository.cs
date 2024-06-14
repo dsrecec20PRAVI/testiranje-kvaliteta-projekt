@@ -13,7 +13,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to intake log entities in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class IntakeLogRepository : IRepository<IntakeLog> {
+    public class IntakeLogRepository : IIntakeLogRepository {
         /// <summary>
         /// Adds a new intake log entity to the database.
         /// </summary>
@@ -32,10 +32,17 @@ namespace DataLayer.Repositories {
         }
 
         public async Task AddRangeAsync(List<IntakeLog> intakeLogs) {
-            using (var context = new MyAppModel())
-            {
-                context.IntakeLogs.AddRange(intakeLogs);
-                await context.SaveChangesAsync();
+            try {
+                using (var context = new MyAppModel()) {
+                    var nextId = IndexManager.GetNextId<IntakeLog>();
+                    foreach (var intakeLog in intakeLogs) {
+                        intakeLog.id = nextId++;
+                    }
+                    context.IntakeLogs.AddRange(intakeLogs);
+                    await context.SaveChangesAsync();
+                }
+            } catch (Exception ex) {
+                throw new IntakeLogInsertException("Failed to add range of intake logs.", ex);
             }
         }
 
@@ -170,6 +177,22 @@ namespace DataLayer.Repositories {
             } catch (Exception ex)
             {
                 throw new IntakeLogException("Failed to all user's intake logs by tracked item.", ex);
+            }
+        }
+
+        public void AddRange(List<IntakeLog> intakeLogs) {
+            try {
+                var nextId = IndexManager.GetNextId<IntakeLog>();
+                foreach (var intakeLog in intakeLogs) {
+                    intakeLog.id = nextId++;
+                }
+
+                using (var context = new MyAppModel()) {
+                    context.IntakeLogs.AddRange(intakeLogs);
+                    context.SaveChanges();
+                }
+            } catch (Exception ex) {
+                throw new IntakeLogInsertException("Failed to add range of intake logs.", ex);
             }
         }
     }

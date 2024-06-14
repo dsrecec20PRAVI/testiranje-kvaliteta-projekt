@@ -10,7 +10,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to nutrient-food associations in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class NutrientFoodAssociationRepository : IRepository<NutrientFoodAssociation> {
+    public class NutrientFoodAssociationRepository : INutrientFoodAssociationRepository {
         /// <summary>
         /// Adds a new nutrient-food association to the database.
         /// </summary>

@@ -6,13 +6,14 @@ using System.Net.Mime;
 using System.Text;
 using System.Threading.Tasks;
 using DataLayer.Exceptions;
+using DataLayer.Indexes;
 
 namespace DataLayer.Repositories {
     /// <summary>
     /// Repository class for managing operations related to biometrics logs in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class BiometricsLogsRepository : IRepository<BiometricsLog> {
+    public class BiometricsLogsRepository : IBiometricsLogsRepository {
         /// <summary>
         /// Adds a new biometrics log entity to the database.
         /// </summary>
@@ -20,6 +21,7 @@ namespace DataLayer.Repositories {
         /// <author>dsrecec20</author>
         public void Add(BiometricsLog entity) {
             try {
+                entity.id = IndexManager.GetNextId<BiometricsLog>();
                 using (var context = new MyAppModel()) {
                     context.BiometricsLogs.Add(entity);
                     context.SaveChanges();
