@@ -11,7 +11,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntityLayer", "EntityLayer\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PresentationLayerWPF", "PresentationLayerWPF\PresentationLayerWPF.csproj", "{4BEC8B69-9295-42C8-9F85-F7AF52E40855}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MacrosManagerTests", "MacrosManagerTests\MacrosManagerTests.csproj", "{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MacrosManagerUnitTests", "MacrosManagerTests\MacrosManagerUnitTests.csproj", "{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MacrosManagerIntegrationTests", "MacrosManagerIntegrationTests\MacrosManagerIntegrationTests.csproj", "{795145BE-73C2-4E03-AD3D-B426574EAAE0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -61,6 +63,14 @@ Global
 		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|x86.ActiveCfg = Release|Any CPU
 		{4F26061E-1974-4BA7-BB4E-87CBC23BBCFF}.Release|x86.Build.0 = Release|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Debug|x86.Build.0 = Debug|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Release|x86.ActiveCfg = Release|Any CPU
+		{795145BE-73C2-4E03-AD3D-B426574EAAE0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
