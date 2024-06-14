@@ -11,15 +11,15 @@ namespace BusinessLayer.Services {
     /// Service class for managing operations related to BiometricsGoal entities.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class BiometricsGoalService : IService<BiometricsGoal> {
-        private readonly BiometricsGoalRepository repository;
+    public class BiometricsGoalService {
+        private readonly IBiometricsGoalRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the BiometricsGoalService class.
         /// </summary>
         /// <author>dsrecec20</author>
-        public BiometricsGoalService() {
-            repository = new BiometricsGoalRepository();
+        public BiometricsGoalService(IBiometricsGoalRepository repository) {
+            this.repository = repository;
         }
 
         /// <summary>

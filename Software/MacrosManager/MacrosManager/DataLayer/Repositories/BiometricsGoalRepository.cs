@@ -12,7 +12,8 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to biometrics goals in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class BiometricsGoalRepository : IRepository<BiometricsGoal> {
+    public class BiometricsGoalRepository : IBiometricsGoalRepository
+    {
         /// <summary>
         /// Adds a new biometrics goal entity to the database.
         /// </summary>

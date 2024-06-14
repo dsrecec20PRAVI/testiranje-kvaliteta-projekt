@@ -16,6 +16,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using BusinessLayer.Services;
 using DataLayer;
+using DataLayer.Repositories;
 using EntityLayer.Singletons;
 using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
@@ -153,7 +154,7 @@ namespace PresentationLayerWPF.Main_Form_Content
 
         private void LoadActiveGoals()
         {
-            BiometricsGoalService biometricsGoalService = new BiometricsGoalService();
+            BiometricsGoalService biometricsGoalService = new BiometricsGoalService(new BiometricsGoalRepository());
             List<BiometricsGoal> biometricsGoalsList = biometricsGoalService.GetAllActiveByUserId(LoggedUserSingleton.Instance.User.id);
             _activeBiometricGoals = new ObservableCollection<BiometricsGoal>(biometricsGoalsList);
 
