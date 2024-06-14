@@ -11,14 +11,14 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class BiometricService : IService<Biometric> {
-        private readonly BiometricRepository repository;
+        private readonly IRepository<Biometric> repository;
 
         /// <summary>
         /// Initializes a new instance of the BiometricService class.
         /// </summary>
         /// <author>dsrecec20</author>
-        public BiometricService() {
-            repository = new BiometricRepository();
+        public BiometricService(IRepository<Biometric> repository) {
+            this.repository = repository;
         }
 
         /// <summary>

@@ -14,7 +14,8 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to intake goal entities in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class IntakeGoalRepository : IRepository<IntakeGoal> {
+    public class IntakeGoalRepository : IIntakeGoalRepository
+    {
         /// <summary>
         /// Adds a new intake goal entity to the database.
         /// </summary>
@@ -22,7 +23,6 @@ namespace DataLayer.Repositories {
         /// <author>dsrecec20</author>
         public void Add(IntakeGoal entity) {
             try {
-                bool isLoggedIn = LoggedUserSingleton.Instance.IsLoggedIn;
                 entity.id = IndexManager.GetNextId<IntakeGoal>();
 
                 using (var context = new MyAppModel()) {

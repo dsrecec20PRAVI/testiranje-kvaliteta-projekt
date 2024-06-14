@@ -11,15 +11,15 @@ namespace BusinessLayer.Services {
     /// Service class for managing operations related to BiometricsGoal entities.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class BiometricsGoalService : IService<BiometricsGoal> {
-        private BiometricsGoalRepository repository;
+    public class BiometricsGoalService {
+        private readonly IBiometricsGoalRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the BiometricsGoalService class.
         /// </summary>
         /// <author>dsrecec20</author>
-        public BiometricsGoalService() {
-            repository = new BiometricsGoalRepository();
+        public BiometricsGoalService(IBiometricsGoalRepository repository) {
+            this.repository = repository;
         }
 
         /// <summary>
@@ -30,37 +30,6 @@ namespace BusinessLayer.Services {
         public List<BiometricsGoal> GetAll() {
             try {
                 return (List<BiometricsGoal>)repository.GetAll();
-            } catch (BiometricsGoalException ex) {
-                throw new BiometricsGoalServiceRetrieveException("Error retrieving biometrics goals.", ex);
-            } catch (Exception ex) {
-                throw new BiometricsGoalServiceException("An unexpected error occurred in BiometricsGoalService.", ex);
-            }
-        }
-
-        /// <summary>
-        /// Retrieves all BiometricsGoal entities, including additional details.
-        /// </summary>
-        /// <returns>A list of BiometricsGoal entities with extended information.</returns>
-        /// <author>dsrecec20</author>
-        public List<BiometricsGoal> GetAllBiometricsGoals() {
-            try {
-                return (List<BiometricsGoal>)repository.GetAll();
-            } catch (BiometricsGoalException ex) {
-                throw new BiometricsGoalServiceRetrieveException("Error retrieving biometrics goals.", ex);
-            } catch (Exception ex) {
-                throw new BiometricsGoalServiceException("An unexpected error occurred in BiometricsGoalService.", ex);
-            }
-        }
-
-        /// <summary>
-        /// Retrieves a specific BiometricsGoal entity by its ID.
-        /// </summary>
-        /// <param name="id">The ID of the BiometricsGoal entity to retrieve.</param>
-        /// <returns>The BiometricsGoal entity.</returns>
-        /// <author>dsrecec20</author>
-        public BiometricsGoal Get(int id) {
-            try {
-                return repository.GetById(id);
             } catch (BiometricsGoalException ex) {
                 throw new BiometricsGoalServiceRetrieveException("Error retrieving biometrics goals.", ex);
             } catch (Exception ex) {

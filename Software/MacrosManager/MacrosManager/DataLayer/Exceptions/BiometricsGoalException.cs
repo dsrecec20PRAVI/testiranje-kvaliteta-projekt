@@ -86,7 +86,11 @@ namespace DataLayer.Exceptions {
         /// <param name="message">The error message that explains the reason for the exception.</param>
         /// <param name="ex">The exception that is the cause of the current exception.</param>
         /// <author>dsrecec20</author>
-        public BiometricsGoalInsertException(string message, Exception ex) : base(message) {
+        public BiometricsGoalInsertException(string message, Exception ex) : base(message)
+        {
+        }
+        public BiometricsGoalInsertException(string message) : base(message)
+        {
         }
     }
 }
