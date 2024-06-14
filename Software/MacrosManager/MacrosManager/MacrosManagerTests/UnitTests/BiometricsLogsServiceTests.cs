@@ -162,8 +162,8 @@ namespace MacrosManagerTests.UnitTests {
             _mockRepository.Setup(repo => repo.Add(newBiometricsLog)).Throws(new BiometricsLogInsertException(""));
 
             // Act & Assert
-            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Add(newBiometricsLog));
-            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+            var exception = Assert.Throws<BiometricsLogsServiceInsertException>(() => _service.Add(newBiometricsLog));
+            Assert.Equal("Error adding biometrics log.", exception.Message);
         }
 
         [Fact]
@@ -174,6 +174,40 @@ namespace MacrosManagerTests.UnitTests {
 
             // Act & Assert
             var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Add(newBiometricsLog));
+            Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
+        }
+
+        [Fact]
+        public void Update_CallsRepositoryUpdate_WhenNoExceptionThrown() {
+            // Arrange
+            var biometricsLog = new BiometricsLog { id = 1 };
+
+            // Act
+            _service.Update(biometricsLog);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Update(biometricsLog), Times.Once);
+        }
+
+        [Fact]
+        public void Update_ThrowsBiometricsLogsServiceUpdateException_WhenRepositoryThrowsBiometricsLogUpdateException() {
+            // Arrange
+            var biometricsLog = new BiometricsLog { id = 1 };
+            _mockRepository.Setup(repo => repo.Update(biometricsLog)).Throws(new BiometricsLogUpdateException(""));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceUpdateException>(() => _service.Update(biometricsLog));
+            Assert.Equal("Error updating biometrics log.", exception.Message);
+        }
+
+        [Fact]
+        public void Update_ThrowsBiometricsLogsServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var biometricsLog = new BiometricsLog { id = 1 };
+            _mockRepository.Setup(repo => repo.Update(biometricsLog)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceException>(() => _service.Update(biometricsLog));
             Assert.Equal("An unexpected error occurred in BiometricsLogsService.", exception.Message);
         }
     }
