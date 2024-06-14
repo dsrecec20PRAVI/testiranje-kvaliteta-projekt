@@ -6,6 +6,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DatabaseManagers\**" />
+    <Compile Remove="IntegrationTests\**" />
+    <EmbeddedResource Remove="DatabaseManagers\**" />
+    <EmbeddedResource Remove="IntegrationTests\**" />
+    <None Remove="DatabaseManagers\**" />
+    <None Remove="IntegrationTests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="FakeItEasy" Version="8.2.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.7.1" />
     <PackageReference Include="Moq" Version="4.20.70" />
@@ -26,10 +35,6 @@
     <ProjectReference Include="..\DataLayer\DataLayer.csproj" />
     <ProjectReference Include="..\EntityLayer\EntityLayer.csproj" />
     <ProjectReference Include="..\PresentationLayerWPF\PresentationLayerWPF.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="IntegrationTests\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MacrosManagerTests.DatabaseHelpers
+namespace MacrosManagerIntegrationTests.DatabaseHelpers
 {
     public class FoodDatabaseHelper
     {
