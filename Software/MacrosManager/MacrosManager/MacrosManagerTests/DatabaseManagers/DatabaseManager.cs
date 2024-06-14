@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 
 namespace MacrosManagerTests.DatabaseManagers
 {
+    /// <summary>
+    /// Abstract class that manages database connections and operations for testing purposes. (vdraganic21)
+    /// </summary>
     abstract internal class DatabaseManager
     {
         private static SqlConnection connection;
@@ -43,11 +46,17 @@ namespace MacrosManagerTests.DatabaseManagers
             Disconnect();
         }
 
+        /// <summary>
+        /// Clears the database using the predefined clear command. (vdraganic21)
+        /// </summary>
         public static void Clear()
         {
             ExecuteSqlCommand(clearCommand);
         }
 
+        /// <summary>
+        /// Adds mock data to the database using the predefined add mock data command. (vdraganic21)
+        /// </summary>
         public static void AddMockData()
         {
             ExecuteSqlCommand(addMockDataCommand);
