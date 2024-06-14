@@ -11,14 +11,18 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class TrackedItemService : IService<TrackedItem> {
-        private TrackedItemRepository repository;
+        private ITrackedItemRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the TrackedItemService class.
         /// </summary>
         /// <author>dsrecec20</author>
         public TrackedItemService() {
-            repository = new TrackedItemRepository();
+            this.repository = new TrackedItemRepository();
+        }
+        public TrackedItemService(ITrackedItemRepository repository)
+        {
+            this.repository = repository;
         }
 
         /// <summary>

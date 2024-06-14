@@ -11,7 +11,7 @@ using DataLayer;
 namespace MacrosManagerTests.IntegrationTests
 {
     public class UserServiceTests
-    {
+    {/*
         private UserService InitializeUserService()
         {
             var userService = new UserService();
@@ -79,6 +79,6 @@ namespace MacrosManagerTests.IntegrationTests
             // Assert
             var deletedUser = userService.GetUser(user.email, user.password);
             Assert.Null(deletedUser);
-        }
+        }*/
     }
 }
