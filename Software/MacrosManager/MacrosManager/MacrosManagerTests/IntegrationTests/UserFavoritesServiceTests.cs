@@ -39,7 +39,7 @@ namespace MacrosManagerTests.IntegrationTests
             Action result = () => userFavoritesService.GetUserFavorite(13, 6);
 
             // Assert
-            Assert.Throws<Exception>(result);
+            Assert.Throws<UserFavoriteException>(result);
         }
 
         [Fact]

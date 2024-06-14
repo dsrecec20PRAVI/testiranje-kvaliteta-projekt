@@ -35,7 +35,19 @@ namespace BusinessLayer {
         /// <returns>A list of Food entities matching the specified filter.</returns>
         /// <author>dsrecec20</author>
         public List<Food> GetAllFoodsByFilter(string filter) {
-            return repository.GetFoodsByFilter(filter);
+            try
+            {
+                return repository.GetFoodsByFilter(filter);
+            }
+            catch (FoodException ex)
+            {
+                throw new FoodServiceRetrieveException("Error retrieving foods.", ex);
+            }
+            catch (Exception ex)
+            {
+                throw new FoodServiceException("An unexpected error occurred in FoodService.", ex);
+            }
+
         }
 
         /// <summary>
