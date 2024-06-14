@@ -304,7 +304,7 @@ namespace PresentationLayerWPF.MainFormContent
         /// </summary>
         private void LoadBiometrics()
         {
-            BiometricService biometricService = new BiometricService();
+            BiometricService biometricService = new BiometricService(new BiometricRepository());
             biometrics = biometricService.GetAll();
         }
 
