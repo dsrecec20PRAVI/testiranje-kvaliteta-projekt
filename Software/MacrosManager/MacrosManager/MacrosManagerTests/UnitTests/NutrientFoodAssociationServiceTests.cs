@@ -59,5 +59,39 @@ namespace MacrosManagerTests.UnitTests {
             var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.GetAll());
             Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
         }
+
+        [Fact]
+        public void Add_CallsRepositoryAddOnce() {
+            // Arrange
+            var newAssociation = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
+
+            // Act
+            _service.Add(newAssociation);
+
+            // Assert
+            _mockRepository.Verify(repo => repo.Add(newAssociation), Times.Once);
+        }
+
+        [Fact]
+        public void Add_ThrowsNutrientFoodAssociationServiceInsertException_WhenRepositoryThrowsNutrientFoodAssociationInsertException() {
+            // Arrange
+            var newAssociation = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
+            _mockRepository.Setup(repo => repo.Add(newAssociation)).Throws(new NutrientFoodAssociationInsertException(""));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceInsertException>(() => _service.Add(newAssociation));
+            Assert.Equal("Error adding nutrient-food association.", exception.Message);
+        }
+
+        [Fact]
+        public void Add_ThrowsNutrientFoodAssociationServiceException_WhenRepositoryThrowsGeneralException() {
+            // Arrange
+            var newAssociation = new NutrientFoodAssociation { idFood = 1, idTrackedItem = 1, amount = 10.5m };
+            _mockRepository.Setup(repo => repo.Add(newAssociation)).Throws(new Exception("General error."));
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceException>(() => _service.Add(newAssociation));
+            Assert.Equal("An unexpected error occurred in NutrientFoodAssociationService.", exception.Message);
+        }
     }
 }
