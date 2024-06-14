@@ -2,6 +2,7 @@
 using BusinessLayer.Services;
 using DataLayer;
 using DataLayer.Exceptions;
+using DataLayer.Repositories;
 using EntityLayer.Cash;
 using EntityLayer.Singletons.Cache;
 using System;
@@ -16,7 +17,7 @@ namespace BusinessLayer {
     /// </summary>
     /// <author>dsrecec20</author>
     public class FoodService : IService<Food> {
-        private readonly FoodRepository repository;
+        private readonly IFoodRepository repository;
         private readonly ICacheable<Food> foodCache;
 
         /// <summary>
@@ -28,6 +29,12 @@ namespace BusinessLayer {
             foodCache = CacheableService.Instance.GetCache<Food>();
         }
 
+        public FoodService(IFoodRepository repository, ICacheable<Food> foodCache) 
+        {
+            this.repository = repository;
+            this.foodCache = foodCache;
+        }
+
         /// <summary>
         /// Retrieves all foods based on a specified filter.
         /// </summary>
@@ -35,7 +42,18 @@ namespace BusinessLayer {
         /// <returns>A list of Food entities matching the specified filter.</returns>
         /// <author>dsrecec20</author>
         public List<Food> GetAllFoodsByFilter(string filter) {
-            return repository.GetFoodsByFilter(filter);
+            try
+            {
+                return repository.GetFoodsByFilter(filter);
+            }
+            catch (FoodException ex)
+            {
+                throw new FoodServiceRetrieveException("Error retrieving foods.", ex);
+            }
+            catch (Exception ex)
+            {
+                throw new FoodServiceException("An unexpected error occurred in FoodService.", ex);
+            }
         }
 
         /// <summary>
@@ -74,7 +92,8 @@ namespace BusinessLayer {
         /// </summary>
         /// <param name="newFood">The Food entity to be added.</param>
         /// <author>dsrecec20</author>
-        public void Add(Food newFood) {
+        public void Add(Food newFood) 
+        {
             try {
                 repository.Add(newFood);
             } catch (FoodInsertException ex) {

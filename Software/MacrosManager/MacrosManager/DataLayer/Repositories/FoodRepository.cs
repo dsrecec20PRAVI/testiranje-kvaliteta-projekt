@@ -12,7 +12,7 @@ namespace DataLayer {
     /// Repository class for managing operations related to food entities in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class FoodRepository : IRepository<Food> {
+    public class FoodRepository : IRepository<Food>, IFoodRepository {
         /// <summary>
         /// Adds a new food entity to the database.
         /// </summary>

@@ -11,7 +11,7 @@ namespace DataLayer.Repositories {
     /// Repository class for managing operations related to intake type entities in the data layer.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class IntakeTypeRepository : IRepository<IntakeType> {
+    public class IntakeTypeRepository : IRepository<IntakeType>, IIntakeTypeRepository {
         /// <summary>
         /// Adds a new intake type entity to the database.
         /// </summary>

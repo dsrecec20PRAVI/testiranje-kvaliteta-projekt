@@ -11,7 +11,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class IntakeTypeService : IService<IntakeType> {
-        private IntakeTypeRepository repository;
+        private IIntakeTypeRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the IntakeTypeService class.
@@ -19,6 +19,10 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public IntakeTypeService() {
             repository = new IntakeTypeRepository();
+        }
+
+        public IntakeTypeService(IIntakeTypeRepository repository) {
+            this.repository = repository;
         }
 
         /// <summary>

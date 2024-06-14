@@ -11,7 +11,7 @@ namespace BusinessLayer.Services {
     /// </summary>
     /// <author>dsrecec20</author>
     public class GoalExpectationService : IService<GoalExpectation> {
-        private GoalExpectationRepository repository;
+        private IGoalExpectationRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the GoalExpectationService class.
@@ -19,6 +19,10 @@ namespace BusinessLayer.Services {
         /// <author>dsrecec20</author>
         public GoalExpectationService() {
             repository = new GoalExpectationRepository();
+        }
+
+        public GoalExpectationService(IGoalExpectationRepository repository) {
+            this.repository = repository;
         }
 
         /// <summary>
