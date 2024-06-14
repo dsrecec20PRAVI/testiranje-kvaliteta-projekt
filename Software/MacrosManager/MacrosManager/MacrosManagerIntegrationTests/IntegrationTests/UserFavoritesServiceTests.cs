@@ -3,11 +3,11 @@ using DataLayer;
 using DataLayer.Exceptions;
 using DataLayer.Repositories;
 using FakeItEasy;
-using MacrosManagerUnitTests.DatabaseHelpers;
+using MacrosManagerIntegrationTests.DatabaseHelpers;
 using System;
 using Xunit;
 
-namespace MacrosManagerUnitTests.IntegrationTests
+namespace MacrosManagerIntegrationTests.IntegrationTests
 {
     public class UserFavoritesServiceTests
     {

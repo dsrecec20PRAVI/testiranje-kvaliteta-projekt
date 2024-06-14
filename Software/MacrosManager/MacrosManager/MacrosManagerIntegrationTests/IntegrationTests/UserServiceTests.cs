@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using Xunit;
 using DataLayer;
 
-namespace MacrosManagerTests.IntegrationTests
+namespace MacrosManagerIntegrationTests.IntegrationTests
 {
     public class UserServiceTests
     {/*
