@@ -31,7 +31,7 @@ jobs:
         run: pwd 
         
       - name: Restore NuGet Packages
-        run: nuget restore $GITHUB_WORKSPACE\Software\MacrosManager\MacrosManagerMacrosManager.sln
+        run: nuget restore $GITHUB_WORKSPACE\Software\MacrosManager\MacrosManager\MacrosManager.sln
         
       - name: Build Solution
         run: msbuild /p:platform="Any CPU" /p:configuration=Release
