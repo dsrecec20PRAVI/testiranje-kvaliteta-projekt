@@ -45,11 +45,34 @@ namespace MacrosManagerTests.UnitTests.Services
                 service.GetIntakeLogsByDate(validDate);
 
                 // Assert
-                Assert.True(true, "Method executed without throwing an exception.");
+                Assert.True(true);
             } catch (Exception ex) {
                 // Assert
                 Assert.True(false, $"Method threw an exception: {ex.Message}");
             }
+        }
+
+        [Fact]
+        public void GetIntakeLogsByDate_ReturnsLogsForGivenDate() {
+            // Arrange
+            string validDate = "2024-06-15";
+            var mockRepository = new Mock<IIntakeLogRepository>();
+            var expectedLogs = new List<IntakeLog>
+            {
+                new IntakeLog { Id = 1, Date = validDate, Description = "Log 1" },
+                new IntakeLog { Id = 2, Date = validDate, Description = "Log 2" },
+                new IntakeLog { Id = 3, Date = validDate, Description = "Log 3" }
+            };
+            mockRepository.Setup(repo => repo.GetIntakeLogsByDate(validDate)).Returns(expectedLogs);
+            var service = new IntakeLogService(mockRepository.Object);
+
+            // Act
+            var logs = service.GetIntakeLogsByDate(validDate);
+
+            // Assert
+            Assert.NotNull(logs);
+            Assert.Equal(expectedLogs.Count, logs.Count);
+            // Additional assertions based on expectedLogs content or other criteria
         }
 
         [Fact]

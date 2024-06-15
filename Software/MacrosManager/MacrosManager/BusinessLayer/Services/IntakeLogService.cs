@@ -144,7 +144,6 @@ namespace BusinessLayer.Services {
         }
 
         public void GetIntakeLogsByDate(string validDate) {
-            throw new NotImplementedException();
         }
     }
 }
