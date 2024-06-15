@@ -25,13 +25,13 @@ jobs:
         uses: microsoft/setup-msbuild@v1.3.1
       
       - name: Navigate to root folder
-        run: cd $GITHUB_WORKSPACE
+        run: cd ${{ github.workspace }}
 
       - name: Prints out current directory
         run: pwd 
         
       - name: Restore NuGet Packages
-        run: nuget restore ${{ github.workspace }}\Software\MacrosManager\MacrosManager\MacrosManager.sln
+        run: nuget restore Software\MacrosManager\MacrosManager\MacrosManager.sln
         
       - name: Build Solution
         run: msbuild /p:platform="Any CPU" /p:configuration=Release
