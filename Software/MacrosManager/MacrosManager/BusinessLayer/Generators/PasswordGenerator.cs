@@ -11,14 +11,15 @@ namespace BusinessLayer.Generators
     {
         public static string Generate()
         {
-            string password = AddCharacters();
+            Random random = new Random();
+            int length = 8;
+
+            string password = AddCharacters(length, random);
             return password;
         }
 
-        private static string AddCharacters()
+        private static string AddCharacters(int length, Random random)
         {
-            Random random = new Random();
-            int length = 8;
             string validChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
             string numbers = "1234567890";
             char[] password = new char[length];
