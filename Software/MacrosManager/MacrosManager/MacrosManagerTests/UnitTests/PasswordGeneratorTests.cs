@@ -22,5 +22,17 @@ namespace MacrosManagerUnitTests.UnitTests
             var password = PasswordGenerator.Generate();
             Assert.True(password.Any(char.IsDigit));
         }
+        [Fact]
+        public void Password_ShouldContainAtLeastOneLetter()
+        {
+            var password = PasswordGenerator.Generate();
+            Assert.True(password.Any(char.IsLetter));
+        }
+        [Fact]
+        public void Password_ShouldBeAtLeast8CharactersLong()
+        {
+            var password = PasswordGenerator.Generate();
+            Assert.True(password.Length >= 8);
+        }
     }
 }
