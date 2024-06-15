@@ -198,5 +198,10 @@ namespace PresentationLayerWPF.MainFormContent
                 }
             }
         }
+
+        private void btnOpenMacrosCalculator_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

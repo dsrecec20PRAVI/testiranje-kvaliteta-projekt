@@ -16,7 +16,7 @@
         <DockPanel x:Name="dpMainFormContent" Margin="0 15 0 0" HorizontalAlignment="Stretch">
             <DockPanel x:Name="dpControls" DockPanel.Dock="Right" HorizontalAlignment="Right">
                 <Button x:Name="btnAddGoal" Click="btnAddGoal_Click" Content="Add goal" Cursor="Hand" Margin="0 0 0 15" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Top"/>
-                <!--<Button x:Name="btnRecommendGoals" Content="Recommend goals" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Bottom" DockPanel.Dock="Bottom"/>-->
+                <Button x:Name="btnOpenMacrosCalculator" Click="btnOpenMacrosCalculator_Click" Content="Macros Calculator" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Bottom" DockPanel.Dock="Bottom"/>
             </DockPanel>
             <DockPanel x:Name="dpItemList" Margin="0 0 15 0">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -27,7 +27,7 @@
                             </Border>
                         </DockPanel>
                         
-                        <ItemsControl Name="icActiveIntakeGoals" DockPanel.Dock="Top" ItemsSource="{Binding ActiveIntakeGoals}"   >
+                        <ItemsControl Name="icActiveIntakeGoals" DockPanel.Dock="Top" ItemsSource="{Binding ActiveIntakeGoals}" >
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border BorderBrush="Black" BorderThickness="0 0 0 2">
@@ -70,20 +70,9 @@
                                             <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
                                             <DockPanel>
                                                 <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding Biometric.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top"/>
-                                                      <!--
-                                                <TextBlock Margin="20 10 0 0" Text="Started: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="3 10 0 0" Text="89" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                   -->
                                                 <TextBlock Margin="20 10 0 0" Text="Goal: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
                                                 <TextBlock Margin="3 10 0 0" Text="{Binding endAmount}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
                                                 <TextBlock Margin="1 10 0 0" Text="{Binding Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                   <!--
-                                                <TextBlock Margin="20 10 0 0" Text="Current: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="3 10 0 0" Text="79" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                
-                                                -->
                                                 <TextBlock Margin="0 10 0 0" Text="{Binding completionDate}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
                                                 <TextBlock Margin="50 10 0 0" Text="Goal date: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
 
@@ -149,20 +138,9 @@
                                             <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
                                             <DockPanel>
                                                 <TextBlock Margin="20 10 0 0" FontWeight="Bold" Text="{Binding Biometric.name}" FontFamily="Roboto" FontSize="16" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top"/>
-                                                <!--
-                                                <TextBlock Margin="20 10 0 0" Text="Started: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="3 10 0 0" Text="89" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                   -->
                                                 <TextBlock Margin="20 10 0 0" Text="Goal: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
                                                 <TextBlock Margin="3 10 0 0" Text="{Binding endAmount}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
                                                 <TextBlock Margin="1 10 0 0" Text="{Binding Biometric.MeasuringUnit.abbreviation}" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <!--
-                                                <TextBlock Margin="20 10 0 0" Text="Current: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="3 10 0 0" Text="79" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                <TextBlock Margin="1 10 0 0" Text="kg" FontFamily="Roboto" FontWeight="Bold" FontSize="12" Foreground="#101010" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Left"/>
-                                                
-                                                -->
                                                 <TextBlock Margin="0 10 0 0" Text="{Binding completionDate}" FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
                                                 <TextBlock Margin="50 10 0 0" Text="Goal date: " FontFamily="Roboto" FontSize="12" Foreground="#101010" HorizontalAlignment="Right" VerticalAlignment="Top" DockPanel.Dock="Right"/>
 
