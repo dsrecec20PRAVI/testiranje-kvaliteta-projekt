@@ -30,16 +30,6 @@ namespace PresentationLayerWPF.MainFormContent
     {
         private readonly FoodService foodService = new FoodService();
         private List<FoodModel> originalFoods = new List<FoodModel>();
-        public UserControlFood(FoodService foodService = null)
-        {
-            InitializeComponent();
-            this.foodService = foodService ?? new FoodService();
-            SetAdminVisibility();
-            SetFavoritesEnabled();
-            LoadData();
-            Loaded += UserControlFood_Loaded;
-        }
-
         public class FoodModel : INotifyPropertyChanged
         {
             private bool? _isVerified;
@@ -307,18 +297,40 @@ namespace PresentationLayerWPF.MainFormContent
             MessageBox.Show($"Food {(isFoodInfavorites ? "removed from" : "added to")} the favorites", message, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void SelectionChangedCommonLogic(object selectedItem)
         {
-            if (dgFood.SelectedItem != null)
+            if (selectedItem != null)
             {
                 btnAddFavorite.IsEnabled = true;
-                if (dgFood.SelectedItem is FoodModel selectedFood)
+                if (selectedItem is FoodModel selectedFood)
                 {
                     var idFood = selectedFood.id;
                     UpdateAddFavoriteButtonContent(idFood);
                 }
             }
         }
+        private void CommonSelectionChangedLogic(object sender, SelectionChangedEventArgs e)
+        {
+            DataGrid dataGrid = sender as DataGrid;
+            if (dataGrid != null && dataGrid.SelectedItem is FoodModel selectedFood)
+            {
+                UpdateAddFavoriteButtonContent(selectedFood.id);
+            }
+        }
+
+
+        private void dgFoodRecommended_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SelectionChangedCommonLogic(dgFoodRecommended.SelectedItem);
+            CommonSelectionChangedLogic(sender, e);
+        }
+
+        private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SelectionChangedCommonLogic(dgFood.SelectedItem);
+            CommonSelectionChangedLogic(sender, e);
+        }
+
 
         private void ToggleAddFavoriteButtonText()
         {
