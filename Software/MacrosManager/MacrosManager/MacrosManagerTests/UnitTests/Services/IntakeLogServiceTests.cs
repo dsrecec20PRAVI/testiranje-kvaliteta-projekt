@@ -56,12 +56,13 @@ namespace MacrosManagerTests.UnitTests.Services
         public void GetIntakeLogsByDate_ReturnsLogsForGivenDate() {
             // Arrange
             string validDate = "2024-06-15";
+            DateTime dateTime = DateTime.Now;
             var mockRepository = new Mock<IIntakeLogRepository>();
             var expectedLogs = new List<IntakeLog>
             {
-                new IntakeLog { Id = 1, Date = validDate, Description = "Log 1" },
-                new IntakeLog { Id = 2, Date = validDate, Description = "Log 2" },
-                new IntakeLog { Id = 3, Date = validDate, Description = "Log 3" }
+                new IntakeLog { id = 1, intakeTime = dateTime, amount = 12 },
+                new IntakeLog { id = 2, intakeTime = dateTime, amount = 13 },
+                new IntakeLog { id = 3, intakeTime = dateTime, amount = 14 }
             };
             mockRepository.Setup(repo => repo.GetIntakeLogsByDate(validDate)).Returns(expectedLogs);
             var service = new IntakeLogService(mockRepository.Object);
@@ -72,7 +73,6 @@ namespace MacrosManagerTests.UnitTests.Services
             // Assert
             Assert.NotNull(logs);
             Assert.Equal(expectedLogs.Count, logs.Count);
-            // Additional assertions based on expectedLogs content or other criteria
         }
 
         [Fact]

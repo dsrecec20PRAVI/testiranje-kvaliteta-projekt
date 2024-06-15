@@ -143,7 +143,8 @@ namespace BusinessLayer.Services {
             }
         }
 
-        public void GetIntakeLogsByDate(string validDate) {
+        public List<IntakeLog> GetIntakeLogsByDate(string validDate) {
+            return null;
         }
     }
 }
