@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -239,10 +240,21 @@ namespace PresentationLayerWPF.Main_Form_Content {
 
         private void Button_Click(object sender, RoutedEventArgs e) {
             string dateText = txtSearchCaloriesSum.Text;
+            if (VerifyDate(dateText)) {
+                MessageBox.Show("Entered date is valid: " + dateText);
 
-            
-            MessageBox.Show("Entered date: " + dateText);
+            } else {
+                MessageBox.Show("Entered date is not of format yyyy-mm-dd");
+            }
+        }
 
+        private bool VerifyDate(string dateText) {
+            DateTime parsedDate;
+            string format = "yyyy-MM-dd";
+            CultureInfo provider = CultureInfo.InvariantCulture;
+
+            bool isValid = DateTime.TryParseExact(dateText, format, provider, DateTimeStyles.None, out parsedDate);
+            return isValid;
         }
     }
 }
