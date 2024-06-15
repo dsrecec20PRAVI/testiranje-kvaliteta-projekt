@@ -349,7 +349,7 @@ namespace MacrosManagerTests.UnitTests.Services
 
             // Act & Assert
             var exception = Assert.Throws<IntakeLogInsertException>(() => _service.AddRange(intakeLogs));
-            Assert.Equal("Error retrieving intake logs.", exception.Message);
+            Assert.Equal("Error inserting intake logs.", exception.Message);
         }
 
         [Fact]

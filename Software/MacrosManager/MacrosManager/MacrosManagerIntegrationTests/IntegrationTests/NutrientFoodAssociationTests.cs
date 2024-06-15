@@ -35,7 +35,6 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
         [Fact]
         public void Add_WhenCalledWithValidData_AddsNutrientFoodAssociation() {
             // Arrange
-            NutrientFoodAssociationDatabaseManager.Instance.Clear();
             var nutrientFoodAssociationService = new NutrientFoodAssociationService();
             var newAssociation = new NutrientFoodAssociation {
                 idTrackedItem = 7,
