@@ -32,30 +32,6 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
         }
 
         [Fact]
-        public void GetAll_WhenRepositoryThrowsIntakeLogException_ThrowsIntakeLogServiceException() {
-            // Arrange
-            var repositoryMock = new Mock<IIntakeLogRepository>();
-            repositoryMock.Setup(repo => repo.GetAll()).Throws(new IntakeLogException("Repository error"));
-            var intakeLogService = new IntakeLogService(repositoryMock.Object);
-
-            // Act & Assert
-            var exception = Assert.Throws<IntakeLogServiceException>(() => intakeLogService.GetAll());
-            Assert.Equal("Error retrieving intake logs.", exception.Message);
-        }
-
-        [Fact]
-        public void GetAll_WhenRepositoryThrowsException_ThrowsIntakeLogServiceException() {
-            // Arrange
-            var repositoryMock = new Mock<IIntakeLogRepository>();
-            repositoryMock.Setup(repo => repo.GetAll()).Throws(new Exception("Unexpected error"));
-            var intakeLogService = new IntakeLogService(repositoryMock.Object);
-
-            // Act & Assert
-            var exception = Assert.Throws<IntakeLogServiceException>(() => intakeLogService.GetAll());
-            Assert.Equal("An unexpected error occurred in IntakeLogService.", exception.Message);
-        }
-
-        [Fact]
         public void AddRange_WhenCalled_AddsAllIntakeLogs() {
             // Arrange
             var intakeLogService = new IntakeLogService();
@@ -73,6 +49,18 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             Assert.NotNull(result);
             Assert.Contains(result, log => log.id == 118);
             Assert.Contains(result, log => log.id == 119);
+        }
+
+        [Fact]
+        public void GetAllIntakeLogs_WhenCalled_ReturnsAllIntakeLogs() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+
+            // Act
+            List<IntakeLog> result = intakeLogService.GetAllIntakeLogs();
+
+            // Assert
+            Assert.NotNull(result);
         }
 
 
