@@ -1,4 +1,5 @@
-﻿using BusinessLayer.Services;
+﻿using BusinessLayer.Exceptions;
+using BusinessLayer.Services;
 using DataLayer;
 using MacrosManagerIntegrationTests.DatabaseManagers;
 using System;
@@ -31,6 +32,86 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
                                            
             Assert.Contains(result, log => log.id == 480);
             Assert.Contains(result, log => log.id == 481);
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void GetAllFromUser_WhenCalledWithValidUserId_ReturnsBiometricsLogsForUser() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear();
+            BiometricsLogsDatabaseManager.Instance.AddMockData();
+
+            int userId = 13;
+
+            // Act
+            var result = biometricsLogsService.GetAllFromUser(userId).Where<BiometricsLog>(biometricLog => biometricLog.id > 479).ToList<BiometricsLog>();
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+            Assert.Equal(5, result.Count);
+
+            // Check if all returned logs belong to the specified user
+            Assert.True(result.All(log => log.idUser == userId));
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void GetAllFromUser_WhenCalledWithInvalidUserId_ReturnsEmptyList() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+            BiometricsLogsDatabaseManager.Instance.AddMockData(); // Add mock data
+
+            int userId = 999; // Invalid user ID that does not exist in the mock data
+
+            // Act
+            var result = biometricsLogsService.GetAllFromUser(userId);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.Empty(result);
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void GetAllBiometricsLogs_WhenCalled_ReturnsAllBiometricsLogs() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+            BiometricsLogsDatabaseManager.Instance.AddMockData(); // Add mock data
+
+            // Act
+            var result = biometricsLogsService.GetAllBiometricsLogs().Where<BiometricsLog>(biometricLog => biometricLog.id > 479).ToList<BiometricsLog>(); ;
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+            Assert.Equal(5, result.Count); // Assuming there are 5 biometrics logs in the mock data
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void GetAllBiometricsLogs_WhenNoData_ReturnsEmptyList() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+
+            // Act
+            var result = biometricsLogsService.GetAllBiometricsLogs().Where<BiometricsLog>(biometricLog => biometricLog.id > 479).ToList<BiometricsLog>(); ;
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.Empty(result);
 
             // Clean up
             BiometricsLogsDatabaseManager.Instance.Clear();
