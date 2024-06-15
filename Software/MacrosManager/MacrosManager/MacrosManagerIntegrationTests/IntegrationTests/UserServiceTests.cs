@@ -16,8 +16,8 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
     {
         public UserServiceTests()
         {
-            UserServiceManager.Instance.Clear();
-            UserServiceManager.Instance.AddMockData();
+            UserServiceDatabaseManager.Instance.Clear();
+            UserServiceDatabaseManager.Instance.AddMockData();
         }
         private UserService InitializeUserService()
         {

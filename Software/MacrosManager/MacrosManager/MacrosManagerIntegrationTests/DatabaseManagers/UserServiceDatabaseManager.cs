@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace MacrosManagerIntegrationTests.DatabaseManagers
 {
-    internal class UserServiceManager: DatabaseManager
+    internal class UserServiceDatabaseManager: DatabaseManager
     {
-        private static readonly UserServiceManager instance = new UserServiceManager();
-        private UserServiceManager() { }
-        public static UserServiceManager Instance => instance;
+        private static readonly UserServiceDatabaseManager instance = new UserServiceDatabaseManager();
+        private UserServiceDatabaseManager() { }
+        public static UserServiceDatabaseManager Instance => instance;
 
         protected override string ClearCommand => @"
             USE [RPP2324_T03_DB];

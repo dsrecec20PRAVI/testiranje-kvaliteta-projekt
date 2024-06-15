@@ -74,12 +74,16 @@ namespace DataLayer.Repositories {
                 using (var context = new MyAppModel()) {
                     var existingEntity = context.TrackedItems.Find(entity.id);
 
-                    if (existingEntity != null) {
+                    if (existingEntity != null)
+                    {
                         existingEntity.name = entity.name;
                         existingEntity.color = entity.color;
                         existingEntity.idMeasuringUnit = entity.idMeasuringUnit;
 
                         context.SaveChanges();
+                    } else
+                    {
+                        throw new TrackedItemUpdateException("TrackedItem not found.");
                     }
                 }
             } catch (Exception ex) {
@@ -100,6 +104,9 @@ namespace DataLayer.Repositories {
                     if (entityToDelete != null) {
                         context.TrackedItems.Remove(entityToDelete);
                         context.SaveChanges();
+                    } else
+                    {
+                        throw new TrackedItemDeleteException("TrackedItem not found.");
                     }
                 }
             } catch (Exception ex) {
