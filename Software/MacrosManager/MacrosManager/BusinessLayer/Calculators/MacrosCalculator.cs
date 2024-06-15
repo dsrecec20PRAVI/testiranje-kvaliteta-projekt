@@ -26,6 +26,11 @@ namespace BusinessLayer.Calculators
             return 0;
         }
 
+        public double GetFiber()
+        {
+            return 0;
+        }
+
         public double GetTdee()
         {
             return 0;
