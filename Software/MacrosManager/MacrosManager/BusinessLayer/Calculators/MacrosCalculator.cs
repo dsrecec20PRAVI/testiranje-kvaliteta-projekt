@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BusinessLayer.Calculators
 {
-    internal class MacrosCalculator
+    public class MacrosCalculator
     {
     }
 }
