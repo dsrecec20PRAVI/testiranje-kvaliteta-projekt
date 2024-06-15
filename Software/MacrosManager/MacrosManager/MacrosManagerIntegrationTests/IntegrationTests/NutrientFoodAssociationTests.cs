@@ -170,5 +170,59 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             NutrientFoodAssociationDatabaseManager.Instance.Clear();
         }
 
+        [Fact]
+        public void AddRange_WhenCalledWithValidData_AddsNutrientFoodAssociations() {
+            // Arrange
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            var newAssociations = new List<NutrientFoodAssociation> {
+                new NutrientFoodAssociation { idTrackedItem = 4, idFood = 11, amount = 100011 },
+                new NutrientFoodAssociation { idTrackedItem = 4, idFood = 12, amount = 100012 },
+                new NutrientFoodAssociation { idTrackedItem = 4, idFood = 13, amount = 100013 }
+            };
+
+            // Act
+            nutrientFoodAssociationService.AddRange(newAssociations);
+
+            // Assert
+            var result = nutrientFoodAssociationService.GetAll()
+                .Where(a => newAssociations.Any(na => na.idTrackedItem == a.idTrackedItem && na.idFood == a.idFood))
+                .ToList();
+            Assert.Equal(newAssociations.Count, result.Count);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void AddRange_WhenCalledWithSomeExistingData_ThrowsNutrientFoodAssociationServiceInsertException() {
+            // Arrange
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            var newAssociations = new List<NutrientFoodAssociation> {
+                new NutrientFoodAssociation { idTrackedItem = 2, idFood = 1, amount = 100001 }, // Existing data
+                new NutrientFoodAssociation { idTrackedItem = 8, idFood = 11, amount = 100011 },
+                new NutrientFoodAssociation { idTrackedItem = 9, idFood = 12, amount = 100012 }
+            };
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceInsertException>(() => nutrientFoodAssociationService.AddRange(newAssociations));
+            Assert.Equal("Error adding nutrient-food associations.", exception.Message);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void AddRange_WhenCalledWithInvalidData_ThrowsNutrientFoodAssociationServiceException() {
+            // Arrange
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            List<NutrientFoodAssociation> invalidAssociations = null; // Invalid data
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceInsertException>(() => nutrientFoodAssociationService.AddRange(invalidAssociations));
+            Assert.Equal("Error adding nutrient-food associations.", exception.Message);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
     }
 }
