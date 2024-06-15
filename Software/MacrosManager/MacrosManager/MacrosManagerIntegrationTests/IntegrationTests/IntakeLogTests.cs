@@ -56,7 +56,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
         }
 
         [Fact]
-        public async Task AddRange_WhenCalled_AddsAllIntakeLogs() {
+        public void AddRange_WhenCalled_AddsAllIntakeLogs() {
             // Arrange
             var intakeLogService = new IntakeLogService();
             var intakeLogs = new List<IntakeLog>
@@ -74,5 +74,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             Assert.Contains(result, log => log.id == 118);
             Assert.Contains(result, log => log.id == 119);
         }
+
+
     }
 }
