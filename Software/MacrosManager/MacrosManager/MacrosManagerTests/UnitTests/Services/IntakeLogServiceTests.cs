@@ -56,7 +56,7 @@ namespace MacrosManagerTests.UnitTests.Services
         public void GetIntakeLogsByDate_ReturnsLogsForGivenDate() {
             // Arrange
             string validDate = "2024-06-15";
-            DateTime dateTime = DateTime.Now;
+            DateTime dateTime = DateTime.Today;
             var mockRepository = new Mock<IIntakeLogRepository>();
             var expectedLogs = new List<IntakeLog>
             {
