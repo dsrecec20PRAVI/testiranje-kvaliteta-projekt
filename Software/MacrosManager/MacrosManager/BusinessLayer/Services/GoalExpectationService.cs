@@ -25,6 +25,16 @@ namespace BusinessLayer.Services {
             this.repository = repository;
         }
 
+        public GoalExpectation GetGoalExpectation(int id) {
+            try {
+                return repository.GetById(id);
+            } catch (GoalExpectationException ex) {
+                throw new GoalExpectationServiceRetrieveException("Error retrieving goal expectation.", ex);
+            } catch (Exception ex) {
+                throw new GoalExpectationServiceException("An unexpected error occurred in GoalExpectationService.", ex);
+            }
+        }
+
         /// <summary>
         /// Retrieves all GoalExpectation entities.
         /// </summary>
@@ -83,6 +93,11 @@ namespace BusinessLayer.Services {
             } catch (Exception ex) {
                 throw new GoalExpectationServiceException("An unexpected error occurred in GoalExpectationService.", ex);
             }
+        }
+
+        public object GetGoalExpectation(object idGoal, object idUser)
+        {
+            throw new NotImplementedException();
         }
     }
 }
