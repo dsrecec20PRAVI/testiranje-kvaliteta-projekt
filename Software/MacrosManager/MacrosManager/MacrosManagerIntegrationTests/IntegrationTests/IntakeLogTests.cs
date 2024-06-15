@@ -52,6 +52,24 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
         }
 
         [Fact]
+        public void AddRange_ThrowsIntakeLogInsertException_WhenIdAlreadyExists() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var existingIntakeLog = intakeLogService.GetAll();
+
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = existingIntakeLog[0].id, intakeTime = new DateTime(2024, 1, 3, 9, 0, 0), amount = 100, idTrackedItem = 3, idFood = 2, idUser = 14, idIntakeType = 1 },
+                new IntakeLog { id = existingIntakeLog[1].id, intakeTime = new DateTime(2024, 1, 3, 10, 0, 0), amount = 200, idTrackedItem = 4, idFood = 3, idUser = 15, idIntakeType = 2 }
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<IntakeLogInsertException>(() => intakeLogService.AddRange(intakeLogs));
+            Assert.Equal("Error inserting intake logs.", ex.Message);
+        }
+
+
+        [Fact]
         public void GetAllIntakeLogs_WhenCalled_ReturnsAllIntakeLogs() {
             // Arrange
             var intakeLogService = new IntakeLogService();

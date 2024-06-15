@@ -32,7 +32,7 @@ namespace BusinessLayer.Services {
             try {
                 repository.AddRange(intakeLogs);
             } catch (IntakeLogException ex) {
-                throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
+                throw new IntakeLogInsertException("Error inserting intake logs.", ex);
             } catch (Exception ex) {
                 throw new IntakeLogInsertException("An unexpected error occurred in IntakeLogService.", ex);
             }
