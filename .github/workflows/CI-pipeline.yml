@@ -25,7 +25,7 @@ jobs:
         uses: microsoft/setup-msbuild@v1.3.1
       
       - name: Navigate to root folder
-        run: cd $GITHUB_WORKSPACE/Software/MacrosManager/MacrosManager
+        run: cd $GITHUB_WORKSPACE/tkipp24-projects-vdraganic-dblazevic-mcrnolate-dsrecec/Software/MacrosManager/MacrosManager
         
       - name: Restore NuGet Packages
         run: nuget restore MacrosManager.sln
