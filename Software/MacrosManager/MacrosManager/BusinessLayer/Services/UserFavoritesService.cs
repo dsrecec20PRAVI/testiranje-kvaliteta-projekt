@@ -76,7 +76,7 @@ namespace BusinessLayer.Services
 
         public void RemoveAllUserFavorites(UserFavorite userFavorite)
         {
-            var existingFavorite = GetUserFavorites(userFavorite.idUser);   
+            var existingFavorite = repository.GetByIdUserAndIdFood(userFavorite.idUser, userFavorite.idFood);
             if (existingFavorite == null)
             {
                 throw new UserFavoriteDeleteException("User favorite does not exist");
