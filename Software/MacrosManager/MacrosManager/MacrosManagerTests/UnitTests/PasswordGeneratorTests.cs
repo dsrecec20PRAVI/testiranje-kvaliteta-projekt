@@ -16,5 +16,11 @@ namespace MacrosManagerUnitTests.UnitTests
             var password = PasswordGenerator.Generate();
             Assert.False(string.IsNullOrWhiteSpace(password));
         }
+        [Fact]
+        public void Password_ShouldContainAtLeastOneDigit()
+        {
+            var password = PasswordGenerator.Generate();
+            Assert.True(password.Any(char.IsDigit));
+        }
     }
 }
