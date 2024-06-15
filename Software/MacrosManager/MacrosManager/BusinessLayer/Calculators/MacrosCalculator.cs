@@ -16,6 +16,11 @@ namespace BusinessLayer.Calculators
         {
         }
 
+        public double GetCarbs()
+        {
+            return 0;
+        }
+
         public double GetTdee()
         {
             return 0;
