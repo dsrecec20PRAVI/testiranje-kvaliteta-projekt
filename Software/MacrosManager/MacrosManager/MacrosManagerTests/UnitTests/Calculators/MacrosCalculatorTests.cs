@@ -72,5 +72,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GetTdee_GivenCalculatorHasNoDataAndGetFatIsCalled_ReturnsZero()
+        {
+            //Arrange
+            var macrosCalculator = new MacrosCalculator();
+            var expectedResult = 0;
+
+            //Act
+            var result = macrosCalculator.GetFat();
+
+            //Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }
