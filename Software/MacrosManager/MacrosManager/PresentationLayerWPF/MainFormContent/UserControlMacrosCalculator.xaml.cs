@@ -24,5 +24,10 @@ namespace PresentationLayerWPF.MainFormContent
         {
             InitializeComponent();
         }
+
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

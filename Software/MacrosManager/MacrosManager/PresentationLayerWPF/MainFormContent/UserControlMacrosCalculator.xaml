@@ -77,11 +77,8 @@
                         </StackPanel>
                     </DockPanel>
                 </DockPanel>
-                
-                
-                
-                
             </DockPanel>
+            <Button x:Name="btnBack" Click="btnBack_Click" Content="Back" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Right" VerticalAlignment="Bottom" DockPanel.Dock="Bottom"/>
         </DockPanel>
     </DockPanel>
 </UserControl>
