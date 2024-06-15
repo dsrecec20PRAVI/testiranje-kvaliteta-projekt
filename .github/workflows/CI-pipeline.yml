@@ -25,7 +25,7 @@ jobs:
         uses: microsoft/setup-msbuild@v1.3.1
       
       - name: Navigate to root folder
-        run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager
+        run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager\
 
       - name: Prints out current directory
         run: pwd 
