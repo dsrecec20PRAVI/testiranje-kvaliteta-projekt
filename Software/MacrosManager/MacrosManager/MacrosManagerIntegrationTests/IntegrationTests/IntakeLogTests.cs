@@ -178,5 +178,38 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             var ex = Assert.Throws<IntakeLogServiceUpdateException>(() => intakeLogService.Update(nonExistentIntakeLog));
             Assert.Equal("Error updating intake log.", ex.Message);
         }
+
+        [Fact]
+        public void Delete_WhenCalled_DeletesIntakeLog() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var intakeLog = new IntakeLog {
+                intakeTime = new DateTime(2024, 1, 3, 8, 0, 0),
+                amount = 150,
+                idTrackedItem = 2,
+                idFood = 1,
+                idUser = 13,
+                idIntakeType = 1
+            };
+            intakeLogService.Add(intakeLog);
+
+            // Act
+            intakeLogService.Delete(intakeLog.id);
+
+            // Assert
+            var result = intakeLogService.GetAllIntakeLogs();
+            Assert.DoesNotContain(result, log => log.id == intakeLog.id);
+        }
+
+        [Fact]
+        public void Delete_ThrowsIntakeLogServiceDeleteException_WhenLogDoesNotExist() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var nonExistentId = 999; // Assuming this ID does not exist
+
+            // Act & Assert
+            var ex = Assert.Throws<IntakeLogServiceDeleteException>(() => intakeLogService.Delete(nonExistentId));
+            Assert.Equal("Error deleting intake log.", ex.Message);
+        }
     }
 }
