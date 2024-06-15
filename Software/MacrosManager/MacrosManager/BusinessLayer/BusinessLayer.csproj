@@ -88,6 +88,7 @@
     <Compile Include="Exceptions\TrackedItemServiceException.cs" />
     <Compile Include="FileManagers\FileManager.cs" />
     <Compile Include="FileManagers\IFileManager.cs" />
+    <Compile Include="Generators\PasswordGenerator.cs" />
     <Compile Include="GoalAnalysisHelpers\BiometricGoalAnalyser.cs" />
     <Compile Include="GoalAnalysisHelpers\BiometricLogGraphItemConverter.cs" />
     <Compile Include="GoalAnalysisHelpers\IntakeGoalAnalyser.cs" />

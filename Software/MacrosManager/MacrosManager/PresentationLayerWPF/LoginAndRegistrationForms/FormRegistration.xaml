@@ -48,6 +48,7 @@
                 <StackPanel>
                     <Label Content="Password" Margin="20 0 0 0"/>
                     <PasswordBox x:Name="txtPassword" Margin="20 0 20 0" Padding="2.5" LostFocus="txtPassword_LostFocus" />
+                    <Button x:Name="btnGeneratePassword" Click="btnGeneratePassword_Click" Background="Transparent" BorderBrush="Transparent" Foreground="#20bec8" FontSize="8" FontWeight="DemiBold">Generate Password</Button>
                 </StackPanel>
             </DockPanel>
             <DockPanel>
