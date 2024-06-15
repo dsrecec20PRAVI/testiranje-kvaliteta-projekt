@@ -18,17 +18,24 @@
         </StackPanel>
         <Grid>
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <ContentControl Width="365" Grid.Row="0">
+            <TextBlock Text="All Foods" Grid.Row="0" FontSize="16" FontWeight="Bold" Margin="5"/>
+            <ContentControl Width="365" Grid.Row="1">
                 <DataGrid x:Name="dgFood" SelectionChanged="dgFood_SelectionChanged" AutoGeneratingColumn="dgFood_AutoGeneratingColumn"/>
             </ContentControl>
-            <ContentControl Width="365" Grid.Row="1">
-                <DataGrid x:Name="dgFoodRecommended" AutoGeneratingColumn="dgFoodDetails_AutoGeneratingColumn"/>
+            <TextBlock Text="Recommended Food" Grid.Row="2" FontSize="16" FontWeight="Bold" Margin="0,5,0,0"/>
+            <!-- Adjusted Margin -->
+            <ContentControl Width="365" Height="44" Grid.Row="3">
+                <DataGrid x:Name="dgFoodRecommended" SelectionChanged="dgFoodRecommended_SelectionChanged" AutoGeneratingColumn="dgFood_AutoGeneratingColumn"
+RowHeight="22"/>
             </ContentControl>
         </Grid>
-        
+
+
         <Grid Width="250" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>

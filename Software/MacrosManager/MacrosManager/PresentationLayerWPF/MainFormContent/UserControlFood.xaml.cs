@@ -30,6 +30,15 @@ namespace PresentationLayerWPF.MainFormContent
     {
         private readonly FoodService foodService = new FoodService();
         private List<FoodModel> originalFoods = new List<FoodModel>();
+        public UserControlFood(FoodService foodService = null)
+        {
+            InitializeComponent();
+            this.foodService = foodService ?? new FoodService();
+            SetAdminVisibility();
+            SetFavoritesEnabled();
+            LoadData();
+            Loaded += UserControlFood_Loaded;
+        }
 
         public class FoodModel : INotifyPropertyChanged
         {
@@ -90,6 +99,7 @@ namespace PresentationLayerWPF.MainFormContent
         private void LoadData()
         {
             dgFood.ItemsSource = GetFoodModels();
+            LoadFirstVerifiedFood();
         }
 
         private List<FoodModel> GetFoodModels() {
@@ -297,6 +307,19 @@ namespace PresentationLayerWPF.MainFormContent
             MessageBox.Show($"Food {(isFoodInfavorites ? "removed from" : "added to")} the favorites", message, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
+        private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dgFood.SelectedItem != null)
+            {
+                btnAddFavorite.IsEnabled = true;
+                if (dgFood.SelectedItem is FoodModel selectedFood)
+                {
+                    var idFood = selectedFood.id;
+                    UpdateAddFavoriteButtonContent(idFood);
+                }
+            }
+        }
+
         private void ToggleAddFavoriteButtonText()
         {
             if (btnAddFavorite.Content.ToString() == "Add selected to Favorites")
@@ -365,25 +388,23 @@ namespace PresentationLayerWPF.MainFormContent
             }
             return foodModels;
         }
-
-
-        private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void LoadFirstVerifiedFood()
         {
-            UpdateFavoriteButtonBasedOnSelection(dgFood.SelectedItem as FoodModel);
-        }
-
-
-        private void UpdateFavoriteButtonBasedOnSelection(FoodModel selectedFood)
-        {
-            if (selectedFood != null)
+            var firstVerifiedFood = GetFirstVerifiedFood();
+            if (firstVerifiedFood != null)
             {
-                btnAddFavorite.IsEnabled = true;
-                UpdateAddFavoriteButtonContent(selectedFood.id);
+                dgFoodRecommended.ItemsSource = new List<FoodModel> { firstVerifiedFood };
             }
             else
             {
-                btnAddFavorite.IsEnabled = false;
+                dgFoodRecommended.ItemsSource = null;
             }
+        }
+
+        private FoodModel GetFirstVerifiedFood()
+        {
+            var food = GetFoodModels();
+            return food.FirstOrDefault(f => f.IsVerified == true);
         }
     }
 }
