@@ -96,6 +96,23 @@ namespace MacrosManagerTests.UnitTests.Services
         }
 
         [Fact]
+        public void GetIntakeLogsByDate_CatchesIntakeLogServiceException_WhenRepositoryThrows() 
+        {
+            // Arrange
+            string validDate = "2024-06-15";
+            var mockRepository = new Mock<IIntakeLogRepository>();
+            mockRepository.Setup(repo => repo.GetIntakeLogsByDate(validDate))
+                            .Throws(new IntakeLogException("Repository exception"));
+
+            var service = new IntakeLogService(mockRepository.Object);
+
+            // Act & Assert
+            var ex = Assert.Throws<IntakeLogException>(() => service.GetIntakeLogsByDate(validDate));
+
+            Assert.Equal("Repository exception", ex.Message);
+        }
+
+        [Fact]
         public void GetAll_ThrowsIntakeLogServiceException_WhenRepositoryThrows()
         {
             // Arrange
