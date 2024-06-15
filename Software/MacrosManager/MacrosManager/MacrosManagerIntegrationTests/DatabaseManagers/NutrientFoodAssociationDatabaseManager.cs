@@ -21,11 +21,11 @@ namespace MacrosManagerIntegrationTests.DatabaseManagers {
         protected override string AddMockDataCommand => @"
         USE [RPP2324_T03_DB];
         INSERT INTO [dbo].[NutrientFoodAssociations] ([idTrackedItem], [idFood], [amount]) VALUES
-        (2, 1, 100001),
-        (2, 2, 100002),
-        (3, 3, 100003),
-        (3, 4, 100004),
-        (3, 5, 100005);
+        (4, 7, 100001),
+        (4, 8, 100002),
+        (5, 9, 100003),
+        (5, 10, 100004),
+        (5, 11, 100005);
         ";
     }
 }
