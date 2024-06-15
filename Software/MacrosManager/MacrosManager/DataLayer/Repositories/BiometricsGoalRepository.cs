@@ -15,9 +15,9 @@ namespace DataLayer.Repositories {
     public class BiometricsGoalRepository : IBiometricsGoalRepository
     {
         /// <summary>
-        /// Adds a new biometrics goal entity to the database.
+        /// Adds a new biometrics goal biometricsGoal to the database.
         /// </summary>
-        /// <param name="entity">The biometrics goal entity to be added.</param>
+        /// <param name="entity">The biometrics goal biometricsGoal to be added.</param>
         /// <author>dsrecec20</author>
         public void Add(BiometricsGoal entity) {
             try {
@@ -32,10 +32,10 @@ namespace DataLayer.Repositories {
         }
 
         /// <summary>
-        /// Retrieves a biometrics goal entity by its ID from the database.
+        /// Retrieves a biometrics goal biometricsGoal by its ID from the database.
         /// </summary>
-        /// <param name="id">The ID of the biometrics goal entity to retrieve.</param>
-        /// <returns>The biometrics goal entity with the specified ID.</returns>
+        /// <param name="id">The ID of the biometrics goal biometricsGoal to retrieve.</param>
+        /// <returns>The biometrics goal biometricsGoal with the specified ID.</returns>
         /// <author>dsrecec20</author>
         public BiometricsGoal GetById(int id) {
             try {
@@ -63,24 +63,24 @@ namespace DataLayer.Repositories {
         }
 
         /// <summary>
-        /// Updates an existing biometrics goal entity in the database.
+        /// Updates an existing biometrics goal biometricsGoal in the database.
         /// </summary>
-        /// <param name="entity">The biometrics goal entity to be updated.</param>
+        /// <param name="biometricsGoal">The biometrics goal biometricsGoal to be updated.</param>
         /// 
-        public void Update(BiometricsGoal entity) {
+        public void Update(BiometricsGoal biometricsGoal) {
             try {
                 using (var context = new MyAppModel()) {
-                    var existingEntity = context.BiometricsGoals.Find(entity.id);
+                    var existingEntity = context.BiometricsGoals.Find(biometricsGoal.id);
 
                     if (existingEntity != null) {
-                        existingEntity.idGoal = entity.idGoal;
-                        existingEntity.idUser = entity.idUser;
-                        existingEntity.idBiometrics = entity.idBiometrics;
+                        existingEntity.idGoal = biometricsGoal.idGoal;
+                        existingEntity.idUser = biometricsGoal.idUser;
+                        existingEntity.idBiometrics = biometricsGoal.idBiometrics;
 
-                        existingEntity.isActive = entity.isActive;
-                        existingEntity.endAmount = entity.endAmount;
-                        existingEntity.completionDate = entity.completionDate;
-                        existingEntity.startingnDate = entity.startingnDate;
+                        existingEntity.isActive = biometricsGoal.isActive;
+                        existingEntity.endAmount = biometricsGoal.endAmount;
+                        existingEntity.completionDate = biometricsGoal.completionDate;
+                        existingEntity.startingnDate = biometricsGoal.startingnDate;
 
                         context.SaveChanges();
                     }
@@ -91,9 +91,9 @@ namespace DataLayer.Repositories {
         }
 
         /// <summary>
-        /// Deletes a biometrics goal entity by its ID from the database.
+        /// Deletes a biometrics goal biometricsGoal by its ID from the database.
         /// </summary>
-        /// <param name="id">The ID of the biometrics goal entity to delete.</param>
+        /// <param name="id">The ID of the biometrics goal biometricsGoal to delete.</param>
         public void Delete(int id) {
             try {
                 using (var context = new MyAppModel()) {
