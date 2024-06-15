@@ -27,7 +27,7 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
-
+            MainFormGuiManager.SetMainFormContent(new UserControlGoals());
         }
     }
 }
