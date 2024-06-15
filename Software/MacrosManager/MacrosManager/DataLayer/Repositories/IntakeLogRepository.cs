@@ -113,6 +113,8 @@ namespace DataLayer.Repositories {
                         existingEntity.idIntakeType = entity.idIntakeType;
 
                         context.SaveChanges();
+                    }else {
+                        throw new IntakeLogUpdateException("Failed to update intake log.");
                     }
                 }
             } catch (Exception ex) {

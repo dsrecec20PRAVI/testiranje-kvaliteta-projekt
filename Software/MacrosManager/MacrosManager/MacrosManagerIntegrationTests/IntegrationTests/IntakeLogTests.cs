@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -133,5 +134,50 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             Assert.Equal("Error adding intake log.", ex.Message);
         }
 
+        [Fact]
+        public void Update_WhenCalled_UpdatesIntakeLog() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var originalIntakeLog = new IntakeLog {
+                intakeTime = new DateTime(2024, 1, 3, 8, 0, 0),
+                amount = 150,
+                idTrackedItem = 2,
+                idFood = 1,
+                idUser = 13,
+                idIntakeType = 1
+            };
+            intakeLogService.Add(originalIntakeLog);
+
+            var updatedIntakeLog = originalIntakeLog;
+            updatedIntakeLog.idIntakeType = 2;
+
+            // Act
+            intakeLogService.Update(updatedIntakeLog);
+
+            // Assert
+            var result = intakeLogService.GetAllIntakeLogs().FirstOrDefault(log => log.id == originalIntakeLog.id);
+            Assert.NotNull(result);
+            Assert.NotEqual(1, result.idIntakeType);
+            
+        }
+
+        [Fact]
+        public void Update_ThrowsIntakeLogServiceUpdateException_WhenLogDoesNotExist() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var nonExistentIntakeLog = new IntakeLog {
+                id = 999, // Assuming this ID does not exist
+                intakeTime = new DateTime(2024, 1, 3, 9, 0, 0),
+                amount = 200,
+                idTrackedItem = 3,
+                idFood = 2,
+                idUser = 13,
+                idIntakeType = 1
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<IntakeLogServiceUpdateException>(() => intakeLogService.Update(nonExistentIntakeLog));
+            Assert.Equal("Error updating intake log.", ex.Message);
+        }
     }
 }
