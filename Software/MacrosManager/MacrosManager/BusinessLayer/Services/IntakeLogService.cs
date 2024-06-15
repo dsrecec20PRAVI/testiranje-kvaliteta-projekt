@@ -144,16 +144,7 @@ namespace BusinessLayer.Services {
         }
 
         public List<IntakeLog> GetIntakeLogsByDate(string validDate) {
-            DateTime dateTime = DateTime.Today;
-
-            var logs = new List<IntakeLog>
-            {
-                new IntakeLog { id = 1, intakeTime = dateTime, amount = 12 },
-                new IntakeLog { id = 2, intakeTime = dateTime, amount = 13 },
-                new IntakeLog { id = 3, intakeTime = dateTime, amount = 14 }
-            };
-
-            return logs;
+            return repository.GetIntakeLogsByDate(validDate);
         }
     }
 }
