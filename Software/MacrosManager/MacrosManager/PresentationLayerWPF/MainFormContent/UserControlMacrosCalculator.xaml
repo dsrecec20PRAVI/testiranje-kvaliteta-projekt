@@ -35,11 +35,41 @@
                 <Label x:Name="lblLifestyle" Content="Lifestyle" FontSize="10" FontFamily="Roboto" FontWeight="Bold" DockPanel.Dock="Top" Margin="0 10 0 0"/>
                 <ComboBox x:Name="cmbLifestyle" Background="White"></ComboBox>
             </DockPanel>
-            <DockPanel x:Name="dpResults">
+            <DockPanel x:Name="dpResults" VerticalAlignment="Top" Margin="20 0 0 0">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0">
                         <Label x:Name="lblResults" Content="Results" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
                     </Border>
+                </StackPanel>
+                <Label x:Name="lblTdee" Content="Total daily energy expenditure" FontSize="10" FontFamily="Roboto" FontWeight="Bold" Margin="0 10 0 0" DockPanel.Dock="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBox Name="txtTdee" Cursor="Hand" Height="26px" MaxLength="7" TextAlignment="Right" FontFamily="Roboto" FontSize="16" Width="120" IsReadOnly="True"/>
+                    <Label x:Name="lblTdeeMeasuringUnit" Content="cal" FontFamily="Roboto" FontWeight="Bold" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Label x:Name="lblProtein" Content="Protein" FontSize="10" FontFamily="Roboto" FontWeight="Bold" Margin="0 10 0 0" DockPanel.Dock="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBox Name="txtProtein" Cursor="Hand" Height="26px" MaxLength="7" TextAlignment="Right" FontFamily="Roboto" FontSize="16" Width="120" IsReadOnly="True"/>
+                    <Label x:Name="lblProteinMeasuringUnit" Content="g" FontFamily="Roboto" FontWeight="Bold" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Label x:Name="lblCarbs" Content="Carbs" FontSize="10" FontFamily="Roboto" FontWeight="Bold" Margin="0 10 0 0" DockPanel.Dock="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBox Name="txtCarbs" Cursor="Hand" Height="26px" MaxLength="7" TextAlignment="Right" FontFamily="Roboto" FontSize="16" Width="120" IsReadOnly="True"/>
+                    <Label x:Name="lblCarbsMeasuringUnit" Content="g" FontFamily="Roboto" FontWeight="Bold" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Label x:Name="lblFat" Content="Fat" FontSize="10" FontFamily="Roboto" FontWeight="Bold" Margin="0 10 0 0" DockPanel.Dock="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBox Name="txtFat" Cursor="Hand" Height="26px" MaxLength="7" TextAlignment="Right" FontFamily="Roboto" FontSize="16" Width="120" IsReadOnly="True"/>
+                    <Label x:Name="lblFatMeasuringUnit" Content="g" FontFamily="Roboto" FontWeight="Bold" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Label x:Name="lblFiber" Content="Fiber" FontSize="10" FontFamily="Roboto" FontWeight="Bold" Margin="0 10 0 0" DockPanel.Dock="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBox Name="txtFiber" Cursor="Hand" Height="26px" MaxLength="7" TextAlignment="Right" FontFamily="Roboto" FontSize="16" Width="120" IsReadOnly="True"/>
+                    <Label x:Name="lblFiberMeasuringUnit" Content="g" FontFamily="Roboto" FontWeight="Bold" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Label x:Name="lblWater" Content="Water" FontSize="10" FontFamily="Roboto" FontWeight="Bold" Margin="0 10 0 0" DockPanel.Dock="Top"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <TextBox Name="txtWater" Cursor="Hand" Height="26px" MaxLength="7" TextAlignment="Right" FontFamily="Roboto" FontSize="16" Width="120" IsReadOnly="True"/>
+                    <Label x:Name="lblWaterMeasuringUnit" Content="g" FontFamily="Roboto" FontWeight="Bold" FontSize="10" VerticalAlignment="Center"/>
                 </StackPanel>
             </DockPanel>
         </DockPanel>
