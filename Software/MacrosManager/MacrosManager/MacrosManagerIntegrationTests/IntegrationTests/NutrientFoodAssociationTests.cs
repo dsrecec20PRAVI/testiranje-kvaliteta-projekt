@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.Exceptions;
 using BusinessLayer.Services;
 using DataLayer;
+using DataLayer.Exceptions;
 using MacrosManagerIntegrationTests.DatabaseManagers;
 using System;
 using System.Collections.Generic;
@@ -66,6 +67,67 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             // Act & Assert
             var exception = Assert.Throws<NutrientFoodAssociationServiceInsertException>(() => nutrientFoodAssociationService.Add(existingAssociation));
             Assert.Equal("Error adding nutrient-food association.", exception.Message);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Update_WhenCalledWithValidData_UpdatesNutrientFoodAssociation() {
+            // Arrange
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            var associationToUpdate = new NutrientFoodAssociation {
+                idTrackedItem = 4,
+                idFood = 7,
+                amount = 100777 // Initial amount
+            };
+
+            nutrientFoodAssociationService.Add(associationToUpdate);
+
+            // Modify the amount
+            associationToUpdate.amount = 200000;
+
+            // Act
+            nutrientFoodAssociationService.Update(associationToUpdate);
+
+            // Assert
+            var updatedAssociation = nutrientFoodAssociationService.GetAll().FirstOrDefault(a => a.idTrackedItem == 4 && a.idFood == 7);
+            Assert.NotNull(updatedAssociation);
+            Assert.Equal(200000, updatedAssociation.amount);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Update_WhenCalledWithNonExistingData_ThrowsNutrientFoodAssociationServiceUpdateException() {
+            // Arrange
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            var nonExistingAssociation = new NutrientFoodAssociation {
+                idTrackedItem = 999,
+                idFood = 999,
+                amount = 100001
+            };
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceUpdateException>(() => nutrientFoodAssociationService.Update(nonExistingAssociation));
+            Assert.Equal("Error updating nutrient-food association.", exception.Message);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Update_WhenCalledWithInvalidData_ThrowsNutrientFoodAssociationServiceException() {
+            // Arrange
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            NutrientFoodAssociation invalidAssociation = null; // Invalid data
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceUpdateException>(() => nutrientFoodAssociationService.Update(invalidAssociation));
+            Assert.Equal("Error updating nutrient-food association.", exception.Message);
 
             // Clean up
             NutrientFoodAssociationDatabaseManager.Instance.Clear();

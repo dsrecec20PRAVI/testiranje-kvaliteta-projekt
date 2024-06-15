@@ -110,6 +110,9 @@ namespace DataLayer.Repositories {
                         existingEntity.amount = entity.amount;
                         context.SaveChanges();
                     }
+                    else{
+                        throw new NutrientFoodAssociationUpdateException("Failed to update nutrient-food association.");
+                    }
                 }
             } catch (Exception ex) {
                 throw new NutrientFoodAssociationUpdateException("Failed to update nutrient-food association.", ex);
