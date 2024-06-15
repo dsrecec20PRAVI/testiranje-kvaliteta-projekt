@@ -100,6 +100,18 @@ namespace PresentationLayerWPF.MainFormContent
             }
             return foodModels;
         }
+
+        private List<FoodModel> GetFoodModelRecommended()
+        {
+
+           List<FoodModel> foodModels = new List<FoodModel>();
+            try {
+
+            } catch (FoodServiceException ex) {
+                MessageBox.Show($"An error occurred while retrieving food models. {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            return foodModels;
+        }
         
         private void dgFood_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
