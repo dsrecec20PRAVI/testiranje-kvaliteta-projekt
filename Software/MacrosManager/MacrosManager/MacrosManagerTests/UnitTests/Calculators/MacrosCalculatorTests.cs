@@ -24,5 +24,25 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             // Assert
             Assert.Null(exception);
         }
+
+        [Fact]
+        public void MacrosCalculator_GivenDataIsGivenInTheConstructor_MacrosCalculatorClassIsInitialized()
+        {
+            // Arrange
+            var weight = 75;
+            var height = 175;
+            var age = 22;
+            var sex = true;
+            var lifestyle = Lifestyle.ModeratelyActive;
+
+            // Act
+            var exception = Record.Exception(() =>
+            {
+                var macrosCalculator = new MacrosCalculator(weight, height, age, sex, lifestyle);
+            });
+
+            // Assert
+            Assert.Null(exception);
+        }
     }
 }
