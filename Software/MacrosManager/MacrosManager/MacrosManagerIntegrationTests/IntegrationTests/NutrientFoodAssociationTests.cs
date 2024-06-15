@@ -133,5 +133,42 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             NutrientFoodAssociationDatabaseManager.Instance.Clear();
         }
 
+        [Fact]
+        public void Delete_WhenCalledWithValidId_DeletesNutrientFoodAssociation() {
+            // Arrange
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            var associationToDelete = new NutrientFoodAssociation {
+                idTrackedItem = 4,
+                idFood = 7,
+                amount = 100001
+            };
+
+            nutrientFoodAssociationService.Add(associationToDelete);
+
+            // Act
+            nutrientFoodAssociationService.Delete(associationToDelete.idFood);
+
+            // Assert
+            var deletedAssociation = nutrientFoodAssociationService.GetAll().FirstOrDefault(a => a.idTrackedItem == 4 && a.idFood == 7);
+            Assert.Null(deletedAssociation);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Delete_WhenCalledWithNonExistingId_ThrowsNutrientFoodAssociationServiceDeleteException() {
+            // Arrange
+            var nutrientFoodAssociationService = new NutrientFoodAssociationService();
+            int nonExistingId = 999;
+
+            // Act & Assert
+            var exception = Assert.Throws<NutrientFoodAssociationServiceDeleteException>(() => nutrientFoodAssociationService.Delete(nonExistingId));
+            Assert.Equal("Error deleting nutrient-food association.", exception.Message);
+
+            // Clean up
+            NutrientFoodAssociationDatabaseManager.Instance.Clear();
+        }
+
     }
 }

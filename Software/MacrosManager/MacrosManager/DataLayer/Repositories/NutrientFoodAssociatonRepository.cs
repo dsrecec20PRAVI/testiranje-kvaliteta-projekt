@@ -134,6 +134,8 @@ namespace DataLayer.Repositories {
                     if (associationsToDelete.Any()) {
                         context.NutrientFoodAssociations.RemoveRange(associationsToDelete);
                         context.SaveChanges();
+                    } else {
+                        throw new NutrientFoodAssociationDeleteException("Failed to delete nutrient-food associations.");
                     }
                 }
             } catch (Exception ex) {
