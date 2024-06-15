@@ -81,6 +81,57 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             Assert.NotNull(result);
         }
 
+        [Fact]
+        public void Add_WhenCalled_AddsIntakeLog() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var newIntakeLog = new IntakeLog {
+                intakeTime = new DateTime(2024, 1, 3, 8, 0, 0),
+                amount = 150,
+                idTrackedItem = 2,
+                idFood = 1,
+                idUser = 13,
+                idIntakeType = 1
+            };
+
+            // Act
+            intakeLogService.Add(newIntakeLog);
+
+            // Assert
+            var result = intakeLogService.GetAllIntakeLogs();
+            Assert.NotNull(result);
+            Assert.Contains(result, log => log.amount == 150 && log.idUser == 13 && log.idTrackedItem == 2 && log.idFood == 1);
+        }
+
+        [Fact]
+        public void Add_ThrowsIntakeLogServiceInsertException_WhenIdAlreadyExists() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var existingIntakeLog = new IntakeLog {
+                id = 118, // Assuming 118 already exists in the database
+                intakeTime = new DateTime(2024, 1, 3, 8, 0, 0),
+                amount = 150,
+                idTrackedItem = 2,
+                idFood = 1,
+                idUser = 13,
+                idIntakeType = 1
+            };
+            intakeLogService.Add(existingIntakeLog); // Pre-add the existing log to simulate the conflict
+
+            var newIntakeLog = new IntakeLog {
+                id = 118, // Conflict ID
+                intakeTime = new DateTime(2024, 1, 3, 9, 0, 0),
+                amount = 100,
+                idTrackedItem = 3,
+                idFood = 2,
+                idUser = 14,
+                idIntakeType = 1
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<IntakeLogServiceInsertException>(() => intakeLogService.Add(newIntakeLog));
+            Assert.Equal("Error adding intake log.", ex.Message);
+        }
 
     }
 }
