@@ -208,5 +208,51 @@ namespace MacrosManagerTests.UnitTests.Services
             Assert.Equal("An unexpected error occurred in GoalExpectationService.", ex.Message);
         }
 
+        [Fact]
+        public void GetGoalExpectation_GivenExistingGoalExpectation_ReturnsGoalExpectation()
+        {
+            // Arrange
+            var repo = A.Fake<IGoalExpectationRepository>();
+            var goalExpectationService = new GoalExpectationService(repo);
+            var id = 1;
+            var goalExpectation = new GoalExpectation { id = 1, name = "Goal 1" };
+            A.CallTo(() => repo.GetById(id)).Returns(goalExpectation);
+
+            // Act
+            var result = goalExpectationService.GetGoalExpectation(id);
+
+            // Assert
+            Assert.Equal(goalExpectation, result);
+        }
+        [Fact]
+        public void GetGoalExpectation_GivenErrorInRetrievingGoalExpectation_ThrowsGoalExpectationServiceRetrieveException()
+        {
+            // Arrange
+            var repo = A.Fake<IGoalExpectationRepository>();
+            var goalExpectationService = new GoalExpectationService(repo);
+            var id = 1;
+            A.CallTo(() => repo.GetById(id)).Throws(new GoalExpectationException("Error retrieving goal expectation."));
+
+            // Act
+            var ex = Assert.Throws<GoalExpectationServiceRetrieveException>(() => goalExpectationService.GetGoalExpectation(id));
+
+            // Assert
+            Assert.Equal("Error retrieving goal expectation.", ex.Message);
+        }
+        [Fact]
+        public void GetGoalExpectation_GivenUnexpectedErrorInRetrievingGoalExpectation_ThrowsGoalExpectationServiceException()
+        {
+            // Arrange
+            var repo = A.Fake<IGoalExpectationRepository>();
+            var goalExpectationService = new GoalExpectationService(repo);
+            var id = 1;
+            A.CallTo(() => repo.GetById(id)).Throws(new Exception("An unexpected error occurred."));
+
+            // Act
+            var ex = Assert.Throws<GoalExpectationServiceException>(() => goalExpectationService.GetGoalExpectation(id));
+
+            // Assert
+            Assert.Equal("An unexpected error occurred in GoalExpectationService.", ex.Message);
+        }
     }
 }

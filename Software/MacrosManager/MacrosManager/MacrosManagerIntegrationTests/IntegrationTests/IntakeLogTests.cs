@@ -3,7 +3,6 @@ using BusinessLayer.Services;
 using DataLayer;
 using DataLayer.Exceptions;
 using DataLayer.Repositories;
-using MacrosManagerIntegrationTests.DatabaseHelpers;
 using MacrosManagerIntegrationTests.DatabaseManagers;
 using Moq;
 using System;
