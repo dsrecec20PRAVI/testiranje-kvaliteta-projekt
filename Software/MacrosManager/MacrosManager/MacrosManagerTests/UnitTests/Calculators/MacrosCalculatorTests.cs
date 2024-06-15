@@ -86,5 +86,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GetTdee_GivenCalculatorHasNoDataAndGetFiberIsCalled_ReturnsZero()
+        {
+            //Arrange
+            var macrosCalculator = new MacrosCalculator();
+            var expectedResult = 0;
+
+            //Act
+            var result = macrosCalculator.GetFiber();
+
+            //Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }
