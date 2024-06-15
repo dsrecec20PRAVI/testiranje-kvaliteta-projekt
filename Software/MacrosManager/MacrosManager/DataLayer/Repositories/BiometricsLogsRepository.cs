@@ -173,6 +173,8 @@ namespace DataLayer.Repositories {
                     if (entityToDelete != null) {
                         context.BiometricsLogs.Remove(entityToDelete);
                         context.SaveChanges();
+                    } else {
+                        throw new BiometricsLogDeleteException("Failed to delete biometrics log.");
                     }
                 }
             } catch (Exception ex) {

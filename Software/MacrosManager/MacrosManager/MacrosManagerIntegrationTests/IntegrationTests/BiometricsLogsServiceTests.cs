@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.Exceptions;
 using BusinessLayer.Services;
 using DataLayer;
+using EntityLayer.Singletons;
 using MacrosManagerIntegrationTests.DatabaseManagers;
 using System;
 using System.Collections.Generic;
@@ -186,6 +187,66 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             // Act & Assert
             var exception = Assert.Throws<BiometricsLogsServiceUpdateException>(() => biometricsLogsService.Update(nonExistingIdBiometricsLog));
             Assert.Equal("Error updating biometrics log.", exception.Message);
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Delete_WhenCalledWithValidId_DeletesFromRepository() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+            BiometricsLogsDatabaseManager.Instance.AddMockData(); // Add mock data
+
+            int biometricsLogIdToDelete = 480; // Existing ID in mock data
+
+            // Act
+            biometricsLogsService.Delete(biometricsLogIdToDelete);
+
+            // Assert
+            var deletedLog = biometricsLogsService.GetAllBiometricsLogs().FirstOrDefault(log => log.id == biometricsLogIdToDelete);
+            Assert.Null(deletedLog); // Ensure the log with the given ID is deleted
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Delete_WhenCalledWithNonExistingId_ThrowsBiometricsLogsServiceDeleteException() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+
+            int nonExistingId = 999; // Non-existing ID
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceDeleteException>(() => biometricsLogsService.Delete(nonExistingId));
+            Assert.Equal("Error deleting biometrics log.", exception.Message);
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void LogAmount_WhenCalled_LogsBiometricsLog() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            var biometricService = new BiometricService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+            BiometricsLogsDatabaseManager.Instance.AddMockData(); // Add mock data
+
+            double amount = 10001; // Sample amount to log
+            List<Biometric> biometric = biometricService.GetAll();
+
+            // Act
+            biometricsLogsService.LogAmount(amount, biometric[0]);
+
+            // Assert
+            var loggedLogs = biometricsLogsService.GetAllBiometricsLogs();
+
+            var newlyLoggedLog = loggedLogs.Find(log => log.value == 10001m && log.idBiometrics == biometric[0].id);
+            Assert.NotNull(newlyLoggedLog); // Ensure the newly logged log exists
 
             // Clean up
             BiometricsLogsDatabaseManager.Instance.Clear();
