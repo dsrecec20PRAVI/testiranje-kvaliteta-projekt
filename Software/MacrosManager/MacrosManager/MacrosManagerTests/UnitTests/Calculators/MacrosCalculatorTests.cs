@@ -100,5 +100,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GetTdee_GivenCalculatorHasNoDataAndGetWaterIsCalled_ReturnsZero()
+        {
+            //Arrange
+            var macrosCalculator = new MacrosCalculator();
+            var expectedResult = 0;
+
+            //Act
+            var result = macrosCalculator.GetWater();
+
+            //Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }
