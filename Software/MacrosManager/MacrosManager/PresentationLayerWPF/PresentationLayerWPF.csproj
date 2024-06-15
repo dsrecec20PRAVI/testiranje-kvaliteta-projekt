@@ -125,6 +125,9 @@
     <Compile Include="MainFormContent\UserControlIntakeGoalDetails.xaml.cs">
       <DependentUpon>UserControlIntakeGoalDetails.xaml</DependentUpon>
     </Compile>
+    <Compile Include="MainFormContent\UserControlMacrosCalculator.xaml.cs">
+      <DependentUpon>UserControlMacrosCalculator.xaml</DependentUpon>
+    </Compile>
     <Compile Include="PDFHelper\PdfFileManager.cs" />
     <Compile Include="Verifiers\DoubleTextBoxVerifier.cs" />
     <Compile Include="Verifiers\RegistrationVerifier.cs" />
@@ -203,6 +206,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="MainFormContent\UserControlLog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainFormContent\UserControlMacrosCalculator.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
