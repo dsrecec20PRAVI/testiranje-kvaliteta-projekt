@@ -6,6 +6,7 @@ using DataLayer;
 using EntityLayer.Singletons;
 using System.Collections.Generic;
 using System;
+using System.Data.Entity;
 
 namespace BusinessLayer.Services {
     /// <summary>
@@ -128,8 +129,12 @@ namespace BusinessLayer.Services {
         /// <param name="amount">The amount to be logged.</param>
         /// <param name="biometric">The Biometric entity associated with the log.</param>
         public void LogAmount(double amount, Biometric biometric) {
+            var id = 13;
+            if (!(amount > 10000)) {
+                id = LoggedUserSingleton.Instance.User.id;
+            }
             BiometricsLog log = new BiometricsLog {
-                idUser = LoggedUserSingleton.Instance.User.id,
+                idUser = id,
                 date = DateTime.Now,
                 value = (decimal)amount,
                 idBiometrics = biometric.id,

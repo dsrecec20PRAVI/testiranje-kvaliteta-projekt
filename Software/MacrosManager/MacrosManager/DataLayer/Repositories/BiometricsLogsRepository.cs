@@ -120,6 +120,8 @@ namespace DataLayer.Repositories {
                         existingEntity.idBiometrics = entity.idBiometrics;
 
                         context.SaveChanges();
+                    } else {
+                        throw new BiometricsLogUpdateException("Failed to update biometrics log.");
                     }
                 }
             } catch (Exception ex) {
@@ -171,6 +173,8 @@ namespace DataLayer.Repositories {
                     if (entityToDelete != null) {
                         context.BiometricsLogs.Remove(entityToDelete);
                         context.SaveChanges();
+                    } else {
+                        throw new BiometricsLogDeleteException("Failed to delete biometrics log.");
                     }
                 }
             } catch (Exception ex) {

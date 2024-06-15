@@ -135,8 +135,10 @@ namespace DataLayer.Repositories {
                     if (entityToDelete != null) {
                         context.IntakeLogs.Remove(entityToDelete);
                         context.SaveChanges();
-                    }
+                    }else {
+                    throw new IntakeLogDeleteException("Failed to delete intake log.");
                 }
+            }
             } catch (Exception ex) {
                 throw new IntakeLogDeleteException("Failed to delete intake log.", ex);
             }
