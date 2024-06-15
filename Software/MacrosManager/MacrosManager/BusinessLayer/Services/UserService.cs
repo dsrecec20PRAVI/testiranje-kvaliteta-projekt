@@ -74,6 +74,7 @@ namespace BusinessLayer.Services {
         public void AddUser(User user) {
             try
             {
+                user.password = SecurityService.HashPassword(user.password);
                 repository.Add(user);
             } catch (UserException ex)
             {
