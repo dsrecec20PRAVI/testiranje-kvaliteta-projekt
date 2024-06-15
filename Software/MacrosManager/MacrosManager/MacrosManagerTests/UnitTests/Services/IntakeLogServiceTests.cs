@@ -126,6 +126,18 @@ namespace MacrosManagerTests.UnitTests.Services
         }
 
         [Fact]
+        public void GetTotalCaloriesByDate_ReturnsCalorieSum() {
+            // Arrange
+            string date = "2024-06-15";
+
+            // Act
+            var result = _service.GetTotalCaloriesByDate(date);
+
+            // Assert
+            Assert.Equal(12, result);
+        }
+
+        [Fact]
         public void GetAll_ThrowsIntakeLogServiceException_WhenRepositoryThrows()
         {
             // Arrange

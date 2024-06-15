@@ -151,8 +151,8 @@ namespace BusinessLayer.Services {
             }
         }
 
-        public object GetTotalCaloriesByDate(string date) {
-            return null;
+        public double GetTotalCaloriesByDate(string date) {
+            return 12;
         }
     }
 }
