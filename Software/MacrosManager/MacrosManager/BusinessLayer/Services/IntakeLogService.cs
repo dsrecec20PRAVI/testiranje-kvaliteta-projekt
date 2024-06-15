@@ -150,10 +150,6 @@ namespace BusinessLayer.Services {
                 throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
             }
         }
-
-        public double GetTotalCaloriesByDate(string date) {
-            return 12;
-        }
     }
 }
 

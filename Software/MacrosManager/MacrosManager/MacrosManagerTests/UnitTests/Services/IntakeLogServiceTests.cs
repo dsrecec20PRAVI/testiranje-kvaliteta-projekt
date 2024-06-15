@@ -113,31 +113,6 @@ namespace MacrosManagerTests.UnitTests.Services
         }
 
         [Fact]
-        public void GetTotalCaloriesByDate_MethodCanBeCalled() {
-            // Arrange
-            string date = "2024-06-15";
-            var service = new IntakeLogService();
-
-            // Act
-            var calories = service.GetTotalCaloriesByDate(date);
-
-            // Assert
-            Assert.True(true, "Method executed without throwing an exception.");
-        }
-
-        [Fact]
-        public void GetTotalCaloriesByDate_ReturnsCalorieSum() {
-            // Arrange
-            string date = "2024-06-15";
-
-            // Act
-            var result = _service.GetTotalCaloriesByDate(date);
-
-            // Assert
-            Assert.Equal(12, result);
-        }
-
-        [Fact]
         public void GetAll_ThrowsIntakeLogServiceException_WhenRepositoryThrows()
         {
             // Arrange
