@@ -21,8 +21,8 @@
                 <!-- Centered label, text box, and button -->
 
                 <Label DockPanel.Dock="Top" Content="Calories entered in a day" FontFamily="Roboto" FontSize="14" Margin="0 0 0 10" HorizontalAlignment="Left"/>
-                <TextBox DockPanel.Dock="Top" Text="yyyy-mm-dd" Width="200" Height="26px" FontFamily="Roboto" Background="#FFF" Foreground="#333" BorderThickness="1" HorizontalAlignment="Center" Margin="0 0 0 10"/>
-                <Button DockPanel.Dock="Top" Content="Enter" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center"/>
+                <TextBox x:Name="txtSearchCaloriesSum" DockPanel.Dock="Top" Text="yyyy-mm-dd" Width="200" Height="26px" FontFamily="Roboto" Background="#FFF" Foreground="#333" BorderThickness="1" HorizontalAlignment="Center" Margin="0 0 0 10"/>
+                <Button x:Name="btnSearchCaloriesSum" DockPanel.Dock="Top" Content="Enter" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" Click="Button_Click"/>
 
 
                 <Button x:Name="btnRecommendGoals" Content="Export as pdf" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Bottom" DockPanel.Dock="Bottom"/>

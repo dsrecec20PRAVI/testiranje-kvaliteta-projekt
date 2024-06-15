@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Forms;
 using System.Windows.Input;
 using BusinessLayer.Services;
 using DataLayer;
@@ -13,12 +14,14 @@ using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
 using PresentationLayerWPF.MainFormContent;
 using PresentationLayerWPF.PDFHelper;
+using Button = System.Windows.Controls.Button;
+using MessageBox = System.Windows.Forms.MessageBox;
 
 namespace PresentationLayerWPF.Main_Form_Content {
     /// <summary>
     /// Interaction logic for UserControlLog.xaml
     /// </summary>
-    public partial class UserControlLog : UserControl, INotifyPropertyChanged {
+    public partial class UserControlLog : System.Windows.Controls.UserControl, INotifyPropertyChanged {
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName) {
@@ -85,7 +88,7 @@ namespace PresentationLayerWPF.Main_Form_Content {
         {
             this.Focus();
         }
-        private void UserControlLog_PreviewKeyDown(object sender, KeyEventArgs e) 
+        private void UserControlLog_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e) 
         {
             if (e.Key == Key.F1) 
             {
@@ -142,7 +145,7 @@ namespace PresentationLayerWPF.Main_Form_Content {
         }
 
         private void ShowErrorMessage(string message) {
-            MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(message, "Error", (MessageBoxButtons)MessageBoxButton.OK, (MessageBoxIcon)MessageBoxImage.Error);
         }
         /// <summary>
         /// Handles the click event for the delete button, deleting the selected log entry.
@@ -232,6 +235,14 @@ namespace PresentationLayerWPF.Main_Form_Content {
 
             var filteredBiometricsLogs = AllBiometricLogs.Where(log => log != selectedBiometricsLog);
             BiometricsLogs = new ObservableCollection<BiometricsLog>(filteredBiometricsLogs);
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e) {
+            string dateText = txtSearchCaloriesSum.Text;
+
+            
+            MessageBox.Show("Entered date: " + dateText);
+
         }
     }
 }
