@@ -22,7 +22,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <DockPanel>
                         <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
-                            <Border x:Name="titleActiveIntakeGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border x:Name="titleActiveIntakeGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Hand" HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <Label x:Name="lblIntakeGoals" Content="Intake goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
                             </Border>
                         </DockPanel>
@@ -57,7 +57,7 @@
                         </ItemsControl>
 
                         <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
-                            <Border x:Name="titleActiveBiometricGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border x:Name="titleActiveBiometricGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Hand" HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <Label x:Name="lblActiveBiometricGoals" Content="Biometric goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
                             </Border>
                         </DockPanel>
@@ -90,7 +90,7 @@
                         </ItemsControl>
 
                         <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
-                            <Border x:Name="titleEndedIntakeGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border x:Name="titleEndedIntakeGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Hand" HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <Label x:Name="lblEndedintakeGoals" Content="Ended intake goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
                             </Border>
                         </DockPanel>
@@ -125,7 +125,7 @@
                         </ItemsControl>
 
                         <DockPanel Margin="0 0 0 15" DockPanel.Dock="Top">
-                            <Border x:Name="titleEndedBiometricGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Arrow" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border x:Name="titleEndedBiometricGoals" BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0" DockPanel.Dock="Left" Cursor="Hand" HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <Label x:Name="lblEndedBiometricGoals" Content="Ended biometric goals" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
                             </Border>
                         </DockPanel>
