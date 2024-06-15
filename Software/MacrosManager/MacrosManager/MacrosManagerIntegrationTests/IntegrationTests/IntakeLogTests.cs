@@ -3,6 +3,7 @@ using BusinessLayer.Services;
 using DataLayer;
 using DataLayer.Exceptions;
 using DataLayer.Repositories;
+using EntityLayer.Singletons;
 using MacrosManagerIntegrationTests.DatabaseManagers;
 using Moq;
 using System;
@@ -211,5 +212,34 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             var ex = Assert.Throws<IntakeLogServiceDeleteException>(() => intakeLogService.Delete(nonExistentId));
             Assert.Equal("Error deleting intake log.", ex.Message);
         }
+
+        [Fact]
+        public void GetAllByTrackedItem_WhenCalled_ReturnsAllIntakeLogsForTrackedItem() {
+            // Arrange
+            var intakeLogService = new IntakeLogService();
+            var tracketItemService = new TrackedItemService();
+            var userService = new UserService();
+            var trackedItem = tracketItemService.GetAll().First<TrackedItem>();
+            var loggedUser = userService.GetAll().First<User>();
+            var intakeLogs = new List<IntakeLog>
+            {
+                new IntakeLog { intakeTime = new DateTime(2024, 1, 3, 8, 0, 0), amount = 150, idTrackedItem = trackedItem.id, idUser = loggedUser.id, idIntakeType = 1 },
+                new IntakeLog { intakeTime = new DateTime(2024, 1, 3, 12, 0, 0), amount = 200, idTrackedItem = trackedItem.id, idUser = loggedUser.id, idIntakeType = 2 }
+            };
+
+            foreach (var log in intakeLogs) {
+                intakeLogService.Add(log);
+            }
+
+            // Act
+            var result = intakeLogService.GetAllByTrackedItem(trackedItem);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.All(result, log => Assert.Equal(trackedItem.id, log.idTrackedItem));
+            Assert.All(result, log => Assert.Equal(loggedUser.id, log.idUser));
+        }
+
+        
     }
 }
