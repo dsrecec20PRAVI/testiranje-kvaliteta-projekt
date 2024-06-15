@@ -142,6 +142,10 @@ namespace BusinessLayer.Services {
                 throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
             }
         }
+
+        public void GetIntakeLogsByDate(string validDate) {
+            throw new NotImplementedException();
+        }
     }
 }
 

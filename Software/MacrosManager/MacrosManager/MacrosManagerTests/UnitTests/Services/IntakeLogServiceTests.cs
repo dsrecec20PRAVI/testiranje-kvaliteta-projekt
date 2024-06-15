@@ -35,6 +35,24 @@ namespace MacrosManagerTests.UnitTests.Services
         }
 
         [Fact]
+        public void GetIntakeLogsByDate_MethodCanBeCalled() {
+            // Arrange
+            string validDate = "2024-06-15";
+
+            try {
+                // Act
+                var service = new IntakeLogService();
+                service.GetIntakeLogsByDate(validDate);
+
+                // Assert
+                Assert.True(true, "Method executed without throwing an exception.");
+            } catch (Exception ex) {
+                // Assert
+                Assert.True(false, $"Method threw an exception: {ex.Message}");
+            }
+        }
+
+        [Fact]
         public void GetAll_ReturnsAllIntakeLogs()
         {
             // Arrange
