@@ -8,5 +8,9 @@ namespace BusinessLayer.Generators
 {
     public class PasswordGenerator
     {
+        public static string Generate()
+        {
+            return "password";
+        }
     }
 }
