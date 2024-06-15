@@ -47,6 +47,7 @@ jobs:
         run: cd PresentationLayerWPF
         
       - name: Publish applications
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: msbuild /t:publish /p:configuration=Release /p:PublishDir=publish/
         
       - name: Upload artifact
