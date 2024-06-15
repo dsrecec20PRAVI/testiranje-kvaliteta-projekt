@@ -9,7 +9,6 @@ namespace DataLayer.Repositories {
         List<IntakeLog> GetAllIntakeLogs();
         List<IntakeLog> GetAllByTrackedItem(TrackedItem trackedItem, User user);
         List<IntakeLog> GetAllByCurrentDateAndUserIdAndTrackedItemId(DateTime date, int userId, int trackedItemId);
-        Task AddRangeAsync(List<IntakeLog> intakeLogs);
         void AddRange(List<IntakeLog> intakeLogs);
     }
 }

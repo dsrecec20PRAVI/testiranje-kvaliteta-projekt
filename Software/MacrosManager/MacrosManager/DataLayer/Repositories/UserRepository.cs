@@ -91,6 +91,9 @@ namespace DataLayer.Repositories {
                     if (userToDelete != null) {
                         context.Users.Remove(userToDelete);
                         context.SaveChanges();
+                    } else
+                    {
+                        throw new UserException("User doesn't exist");
                     }
                 }
             } catch (Exception ex) {

@@ -31,18 +31,17 @@ namespace DataLayer.Repositories {
             }
         }
 
-        public async Task AddRangeAsync(List<IntakeLog> intakeLogs) {
+        public async Task<List<IntakeLog>> GetAllAsync() {
             try {
                 using (var context = new MyAppModel()) {
-                    var nextId = IndexManager.GetNextId<IntakeLog>();
-                    foreach (var intakeLog in intakeLogs) {
-                        intakeLog.id = nextId++;
-                    }
-                    context.IntakeLogs.AddRange(intakeLogs);
-                    await context.SaveChangesAsync();
+                    return await context.IntakeLogs
+                        .Include(i => i.TrackedItem)
+                        .Include(i => i.Food)
+                        .Include(i => i.IntakeType)
+                        .ToListAsync();
                 }
             } catch (Exception ex) {
-                throw new IntakeLogInsertException("Failed to add range of intake logs.", ex);
+                throw new IntakeLogException("Failed to retrieve all intake logs asynchronously.", ex);
             }
         }
 
@@ -114,6 +113,8 @@ namespace DataLayer.Repositories {
                         existingEntity.idIntakeType = entity.idIntakeType;
 
                         context.SaveChanges();
+                    }else {
+                        throw new IntakeLogUpdateException("Failed to update intake log.");
                     }
                 }
             } catch (Exception ex) {

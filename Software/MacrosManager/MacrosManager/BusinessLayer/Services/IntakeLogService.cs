@@ -28,27 +28,11 @@ namespace BusinessLayer.Services {
             this.repository = repository;
         }
 
-        /// <summary>
-        /// Adds multiple IntakeLog entities asynchronously.
-        /// </summary>
-        /// <param name="intakeLogs">The list of IntakeLog entities to be added.</param>
-        /// <returns>A task representing the asynchronous operation.</returns>
-        /// <author>dsrecec20</author>
-        public async Task AddMultipleAsync(List<IntakeLog> intakeLogs) {
-            try {
-                await repository.AddRangeAsync(intakeLogs);
-            } catch (IntakeLogException ex) {
-                throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
-            } catch (Exception ex) {
-                throw new IntakeLogInsertException("An unexpected error occurred in IntakeLogService.", ex);
-            }
-        }
-
         public void AddRange(List<IntakeLog> intakeLogs) {
             try {
                 repository.AddRange(intakeLogs);
             } catch (IntakeLogException ex) {
-                throw new IntakeLogInsertException("Error retrieving intake logs.", ex);
+                throw new IntakeLogInsertException("Error inserting intake logs.", ex);
             } catch (Exception ex) {
                 throw new IntakeLogInsertException("An unexpected error occurred in IntakeLogService.", ex);
             }

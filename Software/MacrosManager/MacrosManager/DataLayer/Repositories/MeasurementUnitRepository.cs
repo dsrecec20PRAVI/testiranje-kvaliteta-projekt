@@ -5,6 +5,7 @@ using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 using DataLayer.Exceptions;
+using DataLayer.Indexes;
 
 namespace DataLayer.Repositories {
     /// <summary>
@@ -20,6 +21,7 @@ namespace DataLayer.Repositories {
         public void Add(MeasuringUnit entity) {
             try {
                 using (var context = new MyAppModel()) {
+                    entity.id = IndexManager.GetNextId<MeasuringUnit>();
                     context.MeasuringUnits.Add(entity);
                     context.SaveChanges();
                 }
@@ -78,6 +80,9 @@ namespace DataLayer.Repositories {
                         existingEntity.abbreviation = entity.abbreviation;
 
                         context.SaveChanges();
+                    } else
+                    {
+                        throw new MeasuringUnitUpdateException("Measuring unit doesn't exist.");
                     }
                 }
             } catch (Exception ex) {
@@ -98,6 +103,9 @@ namespace DataLayer.Repositories {
                     if (entityToDelete != null) {
                         context.MeasuringUnits.Remove(entityToDelete);
                         context.SaveChanges();
+                    } else
+                    {
+                        throw new MeasuringUnitDeleteException("Failed to delete MeasuringUnit.");
                     }
                 }
             } catch (Exception ex) {
