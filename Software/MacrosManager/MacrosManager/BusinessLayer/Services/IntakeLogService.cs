@@ -144,7 +144,11 @@ namespace BusinessLayer.Services {
         }
 
         public List<IntakeLog> GetIntakeLogsByDate(string validDate) {
-            return repository.GetIntakeLogsByDate(validDate);
+            try {
+                return repository.GetIntakeLogsByDate(validDate);
+            }catch(IntakeLogException ex) {
+                throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
+            }
         }
     }
 }
