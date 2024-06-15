@@ -35,5 +35,10 @@ namespace BusinessLayer.Calculators
         {
             return 0;
         }
+
+        public double GetWater()
+        {
+            return 0;
+        }
     }
 }
