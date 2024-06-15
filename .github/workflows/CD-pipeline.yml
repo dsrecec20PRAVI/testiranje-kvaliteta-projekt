@@ -29,7 +29,7 @@ jobs:
         
       - name: Build a solution
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        run: msbuild CD_Test_G3.sln /p:platform="Any CPU" /p:configuration="Release"
+        run: msbuild MacrosManager.sln /p:platform="Any CPU" /p:configuration="Release"
         
       - name: Create a setup
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
@@ -40,7 +40,7 @@ jobs:
         with:
           type: 'zip'
           filename: 'setup.zip'
-          path: CD_Test_G3/publish/
+          path: MacrosManager/publish/
       
       - name: Create a release
         uses: marvinpinto/action-automatic-releases@v1.2.1
