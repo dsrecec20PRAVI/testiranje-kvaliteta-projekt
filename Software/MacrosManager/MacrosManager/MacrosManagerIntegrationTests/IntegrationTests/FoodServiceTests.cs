@@ -1,7 +1,6 @@
 ﻿using BusinessLayer;
 using DataLayer;
 using DataLayer.Exceptions;
-using MacrosManagerIntegrationTests.DatabaseHelpers;
 using MacrosManagerIntegrationTests.DatabaseManagers;
 using System;
 using System.Collections.Generic;
