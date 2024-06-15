@@ -116,5 +116,32 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             // Clean up
             BiometricsLogsDatabaseManager.Instance.Clear();
         }
+
+        [Fact]
+        public void Add_WhenCalledWithValidBiometricsLog_AddsToRepository() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+
+            var newBiometricsLog = new BiometricsLog {
+                date = new DateTime(2024, 1, 5),
+                value = 75.0M,
+                idUser = 13,
+                idBiometrics = 1
+            };
+
+            // Act
+            biometricsLogsService.Add(newBiometricsLog);
+
+            // Assert
+            var result = biometricsLogsService.GetAllBiometricsLogs();
+            Assert.NotNull(result);
+            Assert.Contains(result, log => log.id == 480);
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        
     }
 }
