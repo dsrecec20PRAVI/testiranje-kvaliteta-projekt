@@ -34,13 +34,17 @@ jobs:
       - name: Create a setup
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: msbuild /t:Publish /p:Configuration=Release /p:PublishDir=publish/
+
+      - name: List published files
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager/publish/
+        run: ls -la
         
       - name: Create zip archive
         uses: TheDoctor0/zip-release@0.7.1
         with:
           type: 'zip'
           filename: 'setup.zip'
-          path: MacrosManager/publish/
+          path: ${{ github.workspace }}/Software/MacrosManager/MacrosManager/publish/
       
       - name: Create a release
         uses: marvinpinto/action-automatic-releases@v1.2.1
