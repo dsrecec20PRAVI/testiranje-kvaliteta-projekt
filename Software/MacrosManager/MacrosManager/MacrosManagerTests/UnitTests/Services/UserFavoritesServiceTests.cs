@@ -199,7 +199,9 @@ namespace MacrosManagerTests.UnitTests.Services
             var repo = A.Fake<IUserFavoriteRepository>();
             var userFavoriteService = new UserFavoritesService(repo);
             var userFavorite = new UserFavorite { idUser = 1, idFood = 1 };
-            A.CallTo(() => repo.GetByIdUserAndIdFood(1, 1)).Returns(userFavorite);
+            var userListFavorite = new List<UserFavorite>();
+            userListFavorite.Add(userFavorite);
+            A.CallTo(() => repo.GetListById(1)).Returns(userListFavorite);
 
             // Act
             userFavoriteService.RemoveAllUserFavorites(userFavorite);
