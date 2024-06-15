@@ -37,12 +37,15 @@ jobs:
         run: pwd
         
       - name: Build Solution
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: msbuild /p:platform="Any CPU" /p:configuration=Release
         
       - name: Run Unit tests
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: dotnet test --configuration Release --filter MacrosManagerUnitTests
         
       - name: Run Integration tests
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
       
       - name: Navigate to startup project
