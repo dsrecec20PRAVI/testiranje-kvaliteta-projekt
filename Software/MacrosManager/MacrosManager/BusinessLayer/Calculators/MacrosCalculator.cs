@@ -8,5 +8,12 @@ namespace BusinessLayer.Calculators
 {
     public class MacrosCalculator
     {
+        public MacrosCalculator()
+        {
+        }
+
+        public MacrosCalculator(int weight, int height, int age, bool sex, Lifestyle lifestyle)
+        {
+        }
     }
 }
