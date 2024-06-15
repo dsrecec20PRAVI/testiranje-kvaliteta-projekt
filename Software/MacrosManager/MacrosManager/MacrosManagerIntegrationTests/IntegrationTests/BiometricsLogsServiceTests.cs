@@ -142,6 +142,53 @@ namespace MacrosManagerIntegrationTests.IntegrationTests {
             BiometricsLogsDatabaseManager.Instance.Clear();
         }
 
-        
+        [Fact]
+        public void Update_WhenCalledWithValidBiometricsLog_UpdatesInRepository() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+            BiometricsLogsDatabaseManager.Instance.AddMockData(); // Add mock data
+
+            var biometricsLogToUpdate = new BiometricsLog {
+                id = 480, // Existing ID in mock data
+                date = new DateTime(2024, 1, 5),
+                value = 75.0M,
+                idUser = 13,
+                idBiometrics = 1
+            };
+
+            // Act
+            biometricsLogsService.Update(biometricsLogToUpdate);
+
+            // Assert
+            var updatedLog = biometricsLogsService.GetAllBiometricsLogs().FirstOrDefault(log => log.id == 480);
+            Assert.NotNull(updatedLog);
+            Assert.Equal(new DateTime(2024, 1, 5), updatedLog.date); // Verify the log was updated with the new date
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
+
+        [Fact]
+        public void Update_WhenCalledWithNonExistingId_ThrowsBiometricsLogsServiceUpdateException() {
+            // Arrange
+            var biometricsLogsService = new BiometricsLogsService();
+            BiometricsLogsDatabaseManager.Instance.Clear(); // Clear existing data
+
+            var nonExistingIdBiometricsLog = new BiometricsLog {
+                id = 999, // Non-existing ID
+                date = new DateTime(2024, 1, 10),
+                value = 80.0M,
+                idUser = 13,
+                idBiometrics = 2
+            };
+
+            // Act & Assert
+            var exception = Assert.Throws<BiometricsLogsServiceUpdateException>(() => biometricsLogsService.Update(nonExistingIdBiometricsLog));
+            Assert.Equal("Error updating biometrics log.", exception.Message);
+
+            // Clean up
+            BiometricsLogsDatabaseManager.Instance.Clear();
+        }
     }
 }

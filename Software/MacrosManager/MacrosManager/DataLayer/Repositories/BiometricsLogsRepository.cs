@@ -120,6 +120,8 @@ namespace DataLayer.Repositories {
                         existingEntity.idBiometrics = entity.idBiometrics;
 
                         context.SaveChanges();
+                    } else {
+                        throw new BiometricsLogUpdateException("Failed to update biometrics log.");
                     }
                 }
             } catch (Exception ex) {
