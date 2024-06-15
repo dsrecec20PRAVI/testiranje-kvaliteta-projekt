@@ -14,53 +14,74 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
     {
         public UserFavoritesServiceTests()
         {
-            FoodDatabaseHelper.ResetDatabase();
+            UserFavoritesServiceDatabaseManager.Instance.Clear();
+            UserFavoritesServiceDatabaseManager.Instance.AddMockData();
+        }
+
+        private UserFavoritesService InitializeUserFavoritesService()
+        {
+            var userFavoritesService = new UserFavoritesService();
+            return userFavoritesService;
         }
 
         [Fact]
-        public void GetUserFavorite_GivenUserFavoriteIsNullWhenUserNotExists_ThrowsException()
+        public void GetUserFavorite_GivenUserFavoriteIsNotNullWhenUserNotExists_ReturnsUserFavorite()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
+            var userFavorite = new UserFavorite
+            {
+                idUser = 18,
+                idFood = 5,
+                dateAdded = DateTime.Now
+            };
 
             // Act
-            Action result = () => userFavoritesService.GetUserFavorite(1, 1);
+            var addedUserFavorite = userFavoritesService.GetUserFavorite(userFavorite.idUser, userFavorite.idFood);
+
+            // Assert
+            Assert.Multiple(() =>
+            {
+                Assert.NotNull(addedUserFavorite);
+                Assert.Equal(18, addedUserFavorite.idUser);
+            });
+        }
+
+        [Fact]
+        public void GetUserFavorite_GivenUserFavoriteIsNull_ThrowsUserFavoriteException()
+        {
+            // Arrange
+            var userFavoritesService = InitializeUserFavoritesService();
+
+            // Act
+            Action result = () => userFavoritesService.GetUserFavorite(1, 6);
 
             // Assert
             Assert.Throws<UserFavoriteException>(result);
         }
 
         [Fact]
-        public void GetUserFavorite_GivenUserFavoriteIsNullWhenFoodNotExists_ThrowsException()
+        public void GetUserFavorite_GivenUserFavoriteIsNotNull_ReturnsUserFavorite()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
-
-            // Act
-            Action result = () => userFavoritesService.GetUserFavorite(13, 6);
-
-            // Assert
-            Assert.Throws<UserFavoriteException>(result);
-        }
-
-        [Fact]
-        public void GetUserFavorite_GivenUserFavoriteIsNotNullWhenBothExist_ReturnsUserFavorite()
-        {
-            // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
 
             // Act
             var result = userFavoritesService.GetUserFavorite(13, 1);
 
             // Assert
-            Assert.NotNull(result);
+            Assert.Multiple(() =>
+            {
+                Assert.NotNull(result);
+                Assert.Equal(13, result.idUser);
+            });
         }
 
         [Fact]
         public void GetUserFavorites_GivenUserFavoritesAreNullWhenUserNotExists_ReturnsNull()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
 
             // Act
             var result = userFavoritesService.GetUserFavorites(1);
@@ -73,10 +94,10 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void GetUserFavorites_GivenUserFavoritesAreNullWhenUserExists_ReturnsNull()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
 
             // Act
-            var result = userFavoritesService.GetUserFavorites(18);
+            var result = userFavoritesService.GetUserFavorites(20);
 
             // Assert
             Assert.Null(result);
@@ -86,7 +107,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void GetUserFavorites_GivenUserFavoritesAreNotNullWhenUserExists_ReturnsUserFavorites()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
 
             // Act
             var result = userFavoritesService.GetUserFavorites(13);
@@ -99,7 +120,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void AddUserFavorite_GivenUserFavoriteExists_ThrowsInvalidOperationException()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite
             {
                 idUser = 13,
@@ -118,11 +139,11 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void AddUserFavorite_GivenUserFavoriteNotExists_AddUserFavorite()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite
             {
-                idUser = 18,
-                idFood = 5,
+                idUser = 27,
+                idFood = 3,
                 dateAdded = DateTime.Now
             };
 
@@ -130,14 +151,19 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
             userFavoritesService.AddUserFavorite(userFavorite);
 
             // Assert
-            Assert.NotNull(userFavoritesService.GetUserFavorite(userFavorite.idUser, userFavorite.idFood));
+            Assert.Multiple(() =>
+            {
+                Assert.NotNull(userFavoritesService.GetUserFavorite(userFavorite.idUser, userFavorite.idFood));
+                Assert.Equal(27, userFavorite.idUser);
+            });
+
         }
 
         [Fact]
         public void UpdateUserFavorite_GivenUserFavoriteExists_UpdateUserFavoriteDate()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite
             {
                 idUser = 13,
@@ -161,7 +187,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void UpdateUserFavorite_GivenUserFavoriteNotExists_ThrowsUserFavoriteUpdateException()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite()
             {
                 idUser = 26,
@@ -180,25 +206,26 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void RemoveUserFavorite_GivenUserFavoriteExists_RemoveUserFavorite()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite
             {
-                idUser = 13,
-                idFood = 1,
+                idUser = 18,
+                idFood = 5,
                 dateAdded = DateTime.Now
             };
 
             // Act
-            Action result = () => userFavoritesService.RemoveUserFavorite(userFavorite);
+            userFavoritesService.RemoveUserFavorite(userFavorite);
+            var result = userFavoritesService.GetUserFavorites(userFavorite.idUser);
 
             // Assert
-            Assert.NotNull(result);
+            Assert.Null(result);
         }
         [Fact]
-        public void RemoveUserFavorite_GivenUserFavoriteNotExists_ThrowsException()
+        public void RemoveUserFavorite_GivenUserFavoriteNotExists_ThrowsUserFavoriteDeleteException()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite();
             userFavorite.idUser = 26;
 
@@ -210,10 +237,10 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         }
 
         [Fact]
-        public void RemoveUserFavorite_GivenUserNotExists_ThrowsException()
+        public void RemoveUserFavorite_GivenUserNotExists_ThrowsUserFavoriteDeleteException()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite();
             userFavorite.idUser = 1;
 
@@ -228,15 +255,17 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
         public void RemoveAllUserFavorite_GivenUserExists_RemoveAllUserFavorites()
         {
             // Arrange
-            var userFavoritesService = new UserFavoritesService();
+            var userFavoritesService = InitializeUserFavoritesService();
             var userFavorite = new UserFavorite();
-            userFavorite.idUser = 13;
+            userFavorite.idUser = 18;
+            userFavorite.idFood = 5;
 
             // Act
-            Action result = () => userFavoritesService.RemoveAllUserFavorites(userFavorite);
+            userFavoritesService.RemoveAllUserFavorites(userFavorite);
+            var result = userFavoritesService.GetUserFavorites(userFavorite.idUser);
 
             // Assert
-            Assert.Null(userFavoritesService.GetUserFavorites(userFavorite.idUser));
+            Assert.Null(result);
         }
 
         [Fact]
