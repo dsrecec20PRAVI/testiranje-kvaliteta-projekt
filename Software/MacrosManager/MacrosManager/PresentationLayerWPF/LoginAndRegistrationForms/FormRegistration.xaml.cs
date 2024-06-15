@@ -16,6 +16,7 @@ using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
 using PresentationLayerWPF.Verifiers;
 using PresentationLayerWPF.PDFHelper;
+using BusinessLayer.Generators;
 
 namespace PresentationLayerWPF.Login_and_Registration_Forms
 {
@@ -109,6 +110,11 @@ namespace PresentationLayerWPF.Login_and_Registration_Forms
             {
                 MessageBox.Show("Password mora sadržavati slova, brojke i biti dug barem 8 znamenki!");
             }
+        }
+
+        private void btnGeneratePassword_Click(object sender, RoutedEventArgs e)
+        {
+            txtPassword.Password = PasswordGenerator.Generate();
         }
     }
 }
