@@ -95,9 +95,5 @@ namespace BusinessLayer.Services {
             }
         }
 
-        public object GetGoalExpectation(object idGoal, object idUser)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
