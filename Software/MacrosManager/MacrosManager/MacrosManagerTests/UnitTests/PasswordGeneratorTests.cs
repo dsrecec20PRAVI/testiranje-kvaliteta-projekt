@@ -34,5 +34,18 @@ namespace MacrosManagerUnitTests.UnitTests
             var password = PasswordGenerator.Generate();
             Assert.True(password.Length >= 8);
         }
+        [Fact]
+        public void Password_ShouldBeValid()
+        {
+            var password = PasswordGenerator.Generate();
+            Assert.True(IsValidPassword(password));
+        }
+        private static bool IsValidPassword(string password)
+        {
+            return !string.IsNullOrWhiteSpace(password)
+                && password.Length >= 8
+                && password.Any(char.IsLetter)
+                && password.Any(char.IsDigit);
+        }
     }
 }
