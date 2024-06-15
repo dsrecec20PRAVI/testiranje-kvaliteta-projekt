@@ -26,15 +26,9 @@ jobs:
       
       - name: Navigate to root folder
         run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager\
-
-      - name: Prints out current directory
-        run: pwd 
         
       - name: Restore NuGet Packages
         run: nuget restore ${{ github.workspace }}\Software\MacrosManager\MacrosManager\MacrosManager.sln
-
-      - name: Prints out current directory
-        run: pwd
         
       - name: Build Solution
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
@@ -49,6 +43,7 @@ jobs:
         run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
       
       - name: Navigate to startup project
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: cd PresentationLayerWPF
         
       - name: Publish applications
