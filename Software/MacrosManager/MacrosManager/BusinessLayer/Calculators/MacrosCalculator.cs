@@ -21,6 +21,11 @@ namespace BusinessLayer.Calculators
             return 0;
         }
 
+        public double GetFat()
+        {
+            return 0;
+        }
+
         public double GetTdee()
         {
             return 0;
