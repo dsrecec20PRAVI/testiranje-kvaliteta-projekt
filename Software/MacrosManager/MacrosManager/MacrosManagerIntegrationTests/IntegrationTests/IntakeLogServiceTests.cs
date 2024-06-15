@@ -15,8 +15,8 @@ using System.Threading.Tasks;
 using Xunit;
 
 namespace MacrosManagerIntegrationTests.IntegrationTests {
-    public class IntakeLogTests {
-        public IntakeLogTests() {
+    public class IntakeLogServiceTests {
+        public IntakeLogServiceTests() {
             IntakeLogDatabaseManager.Instance.Clear();
         }
 

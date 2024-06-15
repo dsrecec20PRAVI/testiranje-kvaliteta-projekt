@@ -15,7 +15,7 @@ namespace MacrosManagerIntegrationTests.DatabaseManagers {
 
         protected override string ClearCommand => @"
             USE [RPP2324_T03_DB];
-            DELETE FROM [dbo].[IntakeLogs] WHERE [id] > 479;
+            DELETE FROM [dbo].[BiometricsLogs] WHERE [id] > 479;
             ";
 
         protected override string AddMockDataCommand => @"
@@ -25,7 +25,7 @@ namespace MacrosManagerIntegrationTests.DatabaseManagers {
         (481, '2024-01-02', 71.0, 13, 1),
         (482, '2024-01-03', 70.8, 13, 1),
         (483, '2024-01-01', 180, 13, 2),
-        (484, '2024-01-02', 181, 13, 2),
+        (484, '2024-01-02', 181, 13, 2)
         ";
     }
 }
