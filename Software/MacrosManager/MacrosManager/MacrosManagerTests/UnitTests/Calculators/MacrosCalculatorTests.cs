@@ -58,5 +58,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GetTdee_GivenCalculatorHasNoDataAndGetCarbsIsCalled_ReturnsZero()
+        {
+            //Arrange
+            var macrosCalculator = new MacrosCalculator();
+            var expectedResult = 0;
+
+            //Act
+            var result = macrosCalculator.GetCarbs();
+
+            //Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }

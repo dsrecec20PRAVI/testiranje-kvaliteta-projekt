@@ -15,5 +15,10 @@ namespace BusinessLayer.Calculators
         public MacrosCalculator(int weight, int height, int age, bool sex, Lifestyle lifestyle)
         {
         }
+
+        public double GetTdee()
+        {
+            return 0;
+        }
     }
 }
