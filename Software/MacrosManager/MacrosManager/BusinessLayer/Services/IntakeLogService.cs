@@ -15,7 +15,7 @@ namespace BusinessLayer.Services {
     /// Service class for managing operations related to IntakeLog entities.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class IntakeLogService : IService<IntakeLog> {
+    public class IntakeLogService : IIntakeLogService {
         private readonly IIntakeLogRepository repository;
 
         /// <summary>

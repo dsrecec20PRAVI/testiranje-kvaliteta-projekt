@@ -10,18 +10,21 @@ using System.Threading.Tasks;
 namespace BusinessLayer.Calculators {
     public class CaloriesCalculator {
         private readonly INutrientFoodAssociationRepository nutrientFoodAssociationRepository;
-        private readonly IntakeLogService intakeLogService;
+        private readonly IIntakeLogService intakeLogService;
+        private readonly INutrientFoodAssociationRepository nutrientFoodRepository;
 
         public CaloriesCalculator() {
             nutrientFoodAssociationRepository = new NutrientFoodAssociationRepository();
             intakeLogService = new IntakeLogService();
         }
 
+        public CaloriesCalculator(IIntakeLogService intakeLogService, INutrientFoodAssociationRepository nutrientFoodRepository) {
+            this.intakeLogService = intakeLogService;
+            this.nutrientFoodRepository = nutrientFoodRepository;
+        }
+
         public double GetTotalCaloriesByDate(string date) {
             var intakeLogs = intakeLogService.GetIntakeLogsByDate(date);
-            foreach (var log in intakeLogs) {
-                Console.WriteLine(log);
-            }
             
             double totalCalories = 0;
 

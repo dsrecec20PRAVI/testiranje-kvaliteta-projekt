@@ -101,6 +101,7 @@
     <Compile Include="Services\FoodService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\GoalExpectationService.cs" />
+    <Compile Include="Services\IIntakeLogService.cs" />
     <Compile Include="Services\IntakeGoalService.cs" />
     <Compile Include="Services\IntakeLogService.cs" />
     <Compile Include="Services\IntakeTypeService.cs" />
