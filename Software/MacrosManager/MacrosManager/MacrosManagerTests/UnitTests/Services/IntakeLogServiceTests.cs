@@ -9,6 +9,7 @@ using Xunit;
 using DataLayer.Exceptions;
 using System.Threading.Tasks;
 using EntityLayer.Singletons;
+using System.Globalization;
 
 namespace MacrosManagerTests.UnitTests.Services
 {
@@ -56,13 +57,17 @@ namespace MacrosManagerTests.UnitTests.Services
         public void GetIntakeLogsByDate_ReturnsLogsForGivenDate() {
             // Arrange
             string validDate = "2024-06-15";
-            DateTime dateTime = DateTime.Today;
+            DateTime parsedDate;
+            if (!DateTime.TryParseExact(validDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate)) {
+                throw new ArgumentException("The date parameter is not in the correct format. Expected format: yyyy-MM-dd.", nameof(validDate));
+            }
+
             var mockRepository = new Mock<IIntakeLogRepository>();
             var expectedLogs = new List<IntakeLog>
             {
-                new IntakeLog { id = 1, intakeTime = dateTime, amount = 12 },
-                new IntakeLog { id = 2, intakeTime = dateTime, amount = 13 },
-                new IntakeLog { id = 3, intakeTime = dateTime, amount = 14 }
+                new IntakeLog { id = 1, intakeTime = parsedDate, amount = 12 },
+                new IntakeLog { id = 2, intakeTime = parsedDate, amount = 13 },
+                new IntakeLog { id = 3, intakeTime = parsedDate, amount = 14 }
             };
             mockRepository.Setup(repo => repo.GetAll()).Returns(expectedLogs);
             var service = new IntakeLogService(mockRepository.Object);
@@ -107,9 +112,9 @@ namespace MacrosManagerTests.UnitTests.Services
             var service = new IntakeLogService(mockRepository.Object);
 
             // Act & Assert
-            var ex = Assert.Throws<IntakeLogException>(() => service.GetIntakeLogsByDate(validDate));
+            var ex = Assert.Throws<IntakeLogServiceException>(() => service.GetIntakeLogsByDate(validDate));
 
-            Assert.Equal("Repository exception", ex.Message);
+            Assert.Equal("Error retrieving intake logs.", ex.Message);
         }
 
         [Fact]
