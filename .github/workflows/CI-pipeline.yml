@@ -34,8 +34,8 @@ jobs:
         run: msbuild /p:platform="Any CPU" /p:configuration=Release
 
       - name: Run Unit tests
-        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: |
+          cd ${{ github.workspace }}/Software/MacrosManager/MacrosManager
           dotnet test --configuration Release --logger "trx;LogFileName=unit-tests.trx" /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:CoverletOutput=./TestResults/Coverage/
           ls -R ./TestResults/
 
@@ -43,7 +43,7 @@ jobs:
         if: ${{ success() }}
         run: |
           echo "Test Results:"
-          cat ./TestResults/*.trx
+          cat ${{ github.workspace }}/Software/MacrosManager/MacrosManager/TestResults/*.trx
         
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
