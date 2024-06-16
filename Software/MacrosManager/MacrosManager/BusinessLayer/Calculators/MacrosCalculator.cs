@@ -93,7 +93,9 @@ namespace BusinessLayer.Calculators
         public double GetTdee()
         {
             if (weight == 0 || height == 0 || age == 0) return 0;
-            return GetBmr() * ((int)Lifestyle / 1000);
+            var bmr = GetBmr();
+            var factor = ((double)((int)Lifestyle) / 1000);
+            return bmr * factor;
         }
 
         /// <summary>
