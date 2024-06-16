@@ -201,7 +201,7 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         {
             //Arrange
             macrosCalculator = new MacrosCalculator(80, 175, 21, true, Lifestyle.LightlyActive);
-            var expected = ((13.7516 * 80) + (5.0033 * 175) - (6.755 * 21) + 66.473) * ((int)Lifestyle.LightlyActive / 1000);
+            var expected = ((13.7516 * 80) + (5.0033 * 175) - (6.755 * 21) + 66.473) * ((double)((int)Lifestyle.LightlyActive) / 1000);
 
             //Act
             var result = macrosCalculator.GetTdee();
@@ -215,7 +215,7 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         {
             //Arrange
             macrosCalculator = new MacrosCalculator(80, 175, 21, false, Lifestyle.LightlyActive);
-            var expected = ((9.5634 * 80) + (1.8496 * 175) - (4.6756 * 21) + 655.0955) * ((int)Lifestyle.LightlyActive / 1000);
+            var expected = ((9.5634 * 80) + (1.8496 * 175) - (4.6756 * 21) + 655.0955) * ((double)((int)Lifestyle.LightlyActive) / 1000);
 
             //Act
             var result = macrosCalculator.GetTdee();
