@@ -125,11 +125,11 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
 
             //Act
             //Assert
-            Assert.Equal(0, macrosCalculator.weight);
-            Assert.Equal(0, macrosCalculator.height);
-            Assert.Equal(0, macrosCalculator.age);
-            Assert.Equal(true, macrosCalculator.sex);
-            Assert.Equal(Lifestyle.LightlyActive, macrosCalculator.lifestyle);
+            Assert.Equal(0, macrosCalculator.Weight);
+            Assert.Equal(0, macrosCalculator.Height);
+            Assert.Equal(0, macrosCalculator.Age);
+            Assert.Equal(true, macrosCalculator.Sex);
+            Assert.Equal(Lifestyle.LightlyActive, macrosCalculator.Lifestyle);
         }
     }
 }
