@@ -66,7 +66,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
             var userFavoritesService = InitializeUserFavoritesService();
 
             // Act
-            var result = userFavoritesService.GetUserFavorite(13, 1);
+            var result = userFavoritesService.GetUserFavorite(13, 3);
 
             // Assert
             Assert.Multiple(() =>
@@ -123,7 +123,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
             var userFavorite = new UserFavorite
             {
                 idUser = 13,
-                idFood = 1,
+                idFood = 3,
                 dateAdded = DateTime.Now
             };
 
@@ -166,7 +166,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
             var userFavorite = new UserFavorite
             {
                 idUser = 13,
-                idFood = 1,
+                idFood = 3,
                 dateAdded = DateTime.Now
             };
 
