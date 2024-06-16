@@ -13,6 +13,9 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    strategy:
+      matrix:
+        architecture: [x64, x86]
     
     steps:
       - name: Enable Git Long Paths
@@ -39,7 +42,13 @@ jobs:
 
       - name: Run Unit tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
+        run: |
+          if [ "${{ matrix.architecture }}" == "x64" ]; then
+            dotnet test --configuration Release --filter MacrosManagerUnitTests
+          else
+            # Run as x86
+            "C:\Program Files (x86)\dotnet\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
+          fi
           
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
