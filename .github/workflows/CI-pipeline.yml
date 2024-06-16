@@ -2,7 +2,9 @@ name: Build and Test CI Workflow
 
 on:
   pull_request:
-    branches: [master]
+    branches:
+      - master
+      - dev
     
 jobs:
   build:
