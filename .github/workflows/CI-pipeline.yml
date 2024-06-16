@@ -45,8 +45,8 @@ jobs:
 
       - name: Run Unit tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        run: |
-          "C:\Program Files (x86)\dotnet\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
+        shell: cmd
+        run: '"C:\Program Files (x86)\dotnet\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests'
           
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
