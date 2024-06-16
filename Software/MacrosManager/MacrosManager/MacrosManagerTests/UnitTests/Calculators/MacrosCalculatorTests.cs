@@ -253,5 +253,20 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expected, result);
         }
+
+        [Fact]
+        public void GetFiber_GivenValidData_ReturnsValidResult()
+        {
+            //Arrange
+            macrosCalculator = new MacrosCalculator(80, 175, 21, false, Lifestyle.LightlyActive);
+            var calories = macrosCalculator.GetTdee();
+            var expected = (calories / 1000) * 14;
+
+            //Act
+            var result = macrosCalculator.GetFiber();
+
+            //Assert
+            Assert.Equal(expected, result);
+        }
     }
 }
