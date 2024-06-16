@@ -35,7 +35,7 @@
                 <Label x:Name="lblLifestyle" Content="Lifestyle" FontSize="10" FontFamily="Roboto" FontWeight="Bold" DockPanel.Dock="Top" Margin="0 10 0 0"/>
                 <ComboBox x:Name="cmbLifestyle" Background="White"></ComboBox>
             </DockPanel>
-            <DockPanel x:Name="dpResults" VerticalAlignment="Top" Margin="20 0 0 0">
+            <DockPanel x:Name="dpResults" VerticalAlignment="Top" Margin="70 0 0 0">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <Border BorderBrush="#20bec8" BorderThickness="0 0 0 4" Margin="0 5 0 0">
                         <Label x:Name="lblResults" Content="Results" FontSize="16" FontFamily="Roboto" FontWeight="Bold"/>
