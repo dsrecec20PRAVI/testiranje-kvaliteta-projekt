@@ -57,5 +57,5 @@ jobs:
         uses: actions/upload-artifact@v3.1.2
         with:
           name: MacrosManager
-          path: PresentationLayerWPF/publish/
+          path: ${{ github.workspace }}/Software/MacrosManager/MacrosManager/MacrosManagerTests/publish
           
