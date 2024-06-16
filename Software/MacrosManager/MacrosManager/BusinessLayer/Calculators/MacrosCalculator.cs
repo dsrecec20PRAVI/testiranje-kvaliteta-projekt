@@ -46,8 +46,7 @@ namespace BusinessLayer.Calculators
 
         public double GetCarbs()
         {
-            //return (calories * 0.50) / 4;
-            return 0;
+            return (GetTdee() * 0.50) / 4;
         }
 
         public double GetFat()
