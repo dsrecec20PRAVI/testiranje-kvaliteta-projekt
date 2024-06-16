@@ -8,9 +8,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
 using System.Windows.Input;
+using BusinessLayer.Calculators;
 using BusinessLayer.Services;
 using DataLayer;
 using DataLayer.Exceptions;
+using DataLayer.Repositories;
 using Patagames.Pdf.Net;
 using Patagames.Pdf.Net.Controls.Wpf;
 using PresentationLayerWPF.MainFormContent;
@@ -241,8 +243,8 @@ namespace PresentationLayerWPF.Main_Form_Content {
         private void Button_Click(object sender, RoutedEventArgs e) {
             string dateText = txtSearchCaloriesSum.Text;
             if (VerifyDate(dateText)) {
-                MessageBox.Show("Entered date is valid: " + dateText);
-
+                CaloriesCalculator caloriesCalculator = new CaloriesCalculator();
+                MessageBox.Show("Calories for the day: " + caloriesCalculator.GetTotalCaloriesByDate(dateText));
             } else {
                 MessageBox.Show("Entered date is not of format yyyy-mm-dd");
             }

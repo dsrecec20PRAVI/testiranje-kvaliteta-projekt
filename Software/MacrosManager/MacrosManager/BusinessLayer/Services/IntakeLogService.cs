@@ -8,6 +8,7 @@ using DataLayer;
 using EntityLayer.Singletons;
 using System.Data.Entity;
 using System.Threading.Tasks;
+using System.Globalization;
 
 namespace BusinessLayer.Services {
     /// <summary>
@@ -144,9 +145,21 @@ namespace BusinessLayer.Services {
         }
 
         public List<IntakeLog> GetIntakeLogsByDate(string validDate) {
+            DateTime parsedDate;
             try {
-                return repository.GetIntakeLogsByDate(validDate);
-            }catch(IntakeLogException ex) {
+                List<IntakeLog> logs = (List<IntakeLog>)repository.GetAll();
+                if (!DateTime.TryParseExact(validDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate)) {
+                    throw new ArgumentException("The date parameter is not in the correct format. Expected format: yyyy-MM-dd.", nameof(validDate));
+                }
+                List<IntakeLog> result = new List<IntakeLog>();
+                foreach(var log in logs) {
+                    if(Equals(parsedDate.ToString(), log.intakeTime.Date.ToString())) {
+                        result.Add(log);
+                    }
+                }
+                return result;
+
+            } catch(IntakeLogException ex) {
                 throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
             }
         }

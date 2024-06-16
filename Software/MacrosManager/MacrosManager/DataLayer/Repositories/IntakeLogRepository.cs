@@ -51,32 +51,6 @@ namespace DataLayer.Repositories {
         }
 
         /// <summary>
-        /// Retrieves intake log entities for a specific date from the database, including related TrackedItem, Food, and IntakeType entities.
-        /// </summary>
-        /// <param name="date">The date in "yyyy-MM-dd" format for which intake logs are to be retrieved.</param>
-        /// <returns>A list of intake log entities for the specified date with related TrackedItem, Food, and IntakeType entities.</returns>
-        /// <exception cref="IntakeLogException">Thrown when there is an error in retrieving the intake logs.</exception>
-        public List<IntakeLog> GetIntakeLogsByDate(string date) {
-            try {
-                if (!DateTime.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate)) {
-                    throw new ArgumentException("The date parameter is not in the correct format. Expected format: yyyy-MM-dd.");
-                }
-
-                using (var context = new MyAppModel()) {
-                    return context.IntakeLogs
-                        .Include(i => i.TrackedItem)
-                        .Include(i => i.Food)
-                        .Include(i => i.IntakeType)
-                        .Include(i => i.User)
-                        .Where(i => i.intakeTime.Date == parsedDate.Date)
-                        .ToList();
-                }
-            } catch (Exception ex) {
-                throw new IntakeLogException("Failed to retrieve intake logs for the specified date.", ex);
-            }
-        }
-
-        /// <summary>
         /// Retrieves an intake log entity by its ID from the database.
         /// </summary>
         /// <param name="id">The ID of the intake log entity to retrieve.</param>

@@ -1,4 +1,5 @@
-﻿using DataLayer;
+﻿using BusinessLayer.Services;
+using DataLayer;
 using DataLayer.Repositories;
 using System;
 using System.Collections.Generic;
@@ -8,17 +9,20 @@ using System.Threading.Tasks;
 
 namespace BusinessLayer.Calculators {
     public class CaloriesCalculator {
-        private readonly IIntakeLogRepository intakeLogRepository;
         private readonly INutrientFoodAssociationRepository nutrientFoodAssociationRepository;
+        private readonly IntakeLogService intakeLogService;
 
         public CaloriesCalculator() {
-            intakeLogRepository = new IntakeLogRepository();
             nutrientFoodAssociationRepository = new NutrientFoodAssociationRepository();
+            intakeLogService = new IntakeLogService();
         }
 
         public double GetTotalCaloriesByDate(string date) {
-            var intakeLogs = intakeLogRepository.GetIntakeLogsByDate(date);
-
+            var intakeLogs = intakeLogService.GetIntakeLogsByDate(date);
+            foreach (var log in intakeLogs) {
+                Console.WriteLine(log);
+            }
+            
             double totalCalories = 0;
 
             foreach (var log in intakeLogs) {
@@ -61,7 +65,7 @@ namespace BusinessLayer.Calculators {
             double totalCalories = 0;
 
             foreach (var nutrient in nutrients) {
-                switch (nutrient.idFood) {
+                switch (nutrient.idTrackedItem) {
                     case 1:
                     case 2:
                         totalCalories += (4 * (double)nutrient.amount * (double)amount / 100);

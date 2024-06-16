@@ -64,7 +64,7 @@ namespace MacrosManagerTests.UnitTests.Services
                 new IntakeLog { id = 2, intakeTime = dateTime, amount = 13 },
                 new IntakeLog { id = 3, intakeTime = dateTime, amount = 14 }
             };
-            mockRepository.Setup(repo => repo.GetIntakeLogsByDate(validDate)).Returns(expectedLogs);
+            mockRepository.Setup(repo => repo.GetAll()).Returns(expectedLogs);
             var service = new IntakeLogService(mockRepository.Object);
 
             // Act
@@ -101,7 +101,7 @@ namespace MacrosManagerTests.UnitTests.Services
             // Arrange
             string validDate = "2024-06-15";
             var mockRepository = new Mock<IIntakeLogRepository>();
-            mockRepository.Setup(repo => repo.GetIntakeLogsByDate(validDate))
+            mockRepository.Setup(repo => repo.GetAll())
                             .Throws(new IntakeLogException("Repository exception"));
 
             var service = new IntakeLogService(mockRepository.Object);
