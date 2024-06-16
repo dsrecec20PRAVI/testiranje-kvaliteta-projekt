@@ -71,7 +71,7 @@ namespace BusinessLayer.Calculators
 
         public double GetProtein()
         {
-            return 0;
+            return weight * 0.8;
         }
     }
 }
