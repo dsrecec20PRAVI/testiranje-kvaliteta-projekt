@@ -51,7 +51,7 @@ namespace BusinessLayer.Calculators
 
         public double GetFat()
         {
-            return 0;
+            return (GetTdee() * 0.2) / 9;
         }
 
         public double GetFiber()
