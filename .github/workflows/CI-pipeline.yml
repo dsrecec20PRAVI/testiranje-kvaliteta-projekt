@@ -41,13 +41,16 @@ jobs:
         run: msbuild /p:platform="Any CPU" /p:configuration=Release
 
       - name: Run Unit tests
+        if: matrix.architecture == 'x86'
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: |
-          if ("${{ matrix.architecture }}" == "x86") {
-            cmd /c "C:\\Program Files (x86)\\dotnet\\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
-          } else {
-            dotnet test --configuration Release --filter MacrosManagerUnitTests
-          }
+          cmd /c "C:\\Program Files (x86)\\dotnet\\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
+
+      - name: Run Unit tests
+        if: matrix.architecture == 'x64'
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: |
+          dotnet test --configuration Release --filter MacrosManagerUnitTests
           
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
