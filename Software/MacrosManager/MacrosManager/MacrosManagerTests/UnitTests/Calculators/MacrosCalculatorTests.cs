@@ -131,5 +131,25 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             Assert.Equal(true, macrosCalculator.Sex);
             Assert.Equal(Lifestyle.LightlyActive, macrosCalculator.Lifestyle);
         }
+
+        [Fact]
+        public void MacrosManager_GivenNegativeValuesAreSetDirectly_AttributesGetSetToZero()
+        {
+            // Arrange
+
+            // Act
+            macrosCalculator.Weight = -1;
+            macrosCalculator.Height = -1;
+            macrosCalculator.Age = -1;
+            macrosCalculator.Sex = true;
+            macrosCalculator.Lifestyle = Lifestyle.LightlyActive;
+
+            // Assert
+            Assert.Equal(0, macrosCalculator.Weight);
+            Assert.Equal(0, macrosCalculator.Height);
+            Assert.Equal(0, macrosCalculator.Age);
+            Assert.Equal(true, macrosCalculator.Sex);
+            Assert.Equal(Lifestyle.LightlyActive, macrosCalculator.Lifestyle);
+        }
     }
 }
