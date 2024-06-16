@@ -59,11 +59,16 @@ namespace BusinessLayer.Calculators
             return 0;
         }
 
+        private double GetBmr()
+        {
+            if (Sex == true) return ((13.7516 * weight) + (5.0033 * height) - (6.755 * age) + 66.473);
+            return ((9.5634 * weight) + (1.8496 * height) - (4.6756 * age) + 655.0955);
+        }
+
         public double GetTdee()
         {
             if (weight == 0 || height == 0 || age == 0) return 0;
-            if (Sex == true) return ((13.7516 * weight) + (5.0033 * height) - (6.755 * age) + 66.473) * ((int)Lifestyle / 1000);
-            return ((9.5634 * weight) + (1.8496 * height) - (4.6756 * age) + 655.0955) * ((int)Lifestyle / 1000);
+            return GetBmr() * ((int)Lifestyle / 1000);
         }
 
         public double GetWater()
