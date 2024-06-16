@@ -1,6 +1,10 @@
 name: Build and Test CI Workflow
 
 on:
+  push:
+    branches:
+      - master
+      - dev
   pull_request:
     branches:
       - master
