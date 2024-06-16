@@ -44,7 +44,7 @@ jobs:
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: |
           if ("${{ matrix.architecture }}" == "x86") {
-            "C:\\Program Files (x86)\\dotnet\\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
+            cmd /c "C:\\Program Files (x86)\\dotnet\\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
           } else {
             dotnet test --configuration Release --filter MacrosManagerUnitTests
           }
