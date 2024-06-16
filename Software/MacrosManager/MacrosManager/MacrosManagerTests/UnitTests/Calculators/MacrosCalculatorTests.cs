@@ -165,6 +165,18 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             Assert.Equal(Lifestyle.LightlyActive, macrosCalculator.Lifestyle);
         }
 
+        [Fact]
+        public void GetProtein_GivenValidData_ReturnsValidResult()
+        {
+            //Arrange
+            macrosCalculator.Weight = 100;
+            var expected = 80;
 
+            //Act
+            var result = macrosCalculator.GetProtein();
+
+            //Assert
+            Assert.Equal(expected, result);
+        }
     }
 }
