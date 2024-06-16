@@ -17,6 +17,14 @@ namespace MacrosManagerTests.UnitTests.Services
     public class UserServiceTests
     {
         [Fact]
+        public void UserService_WhenCalled_InitilizesRepository()
+        {
+            var userService = new UserService();
+
+            Assert.NotNull(userService);
+        }
+
+        [Fact]
         public void GetAll_ReturnsAllUsers()
         {
             var repo = A.Fake<IUserRepository>();
