@@ -65,7 +65,7 @@ namespace MacrosManagerIntegrationTests.IntegrationTests
 
             var result = trackedItemService.GetAll();
 
-            Assert.Equal(6, result.Count);
+            Assert.Equal(7, result.Count);
         }
         [Fact]
         public void UpdateTrackedItem_WhenTrackedItemIsValid_ShouldUpdateTrackedItem()

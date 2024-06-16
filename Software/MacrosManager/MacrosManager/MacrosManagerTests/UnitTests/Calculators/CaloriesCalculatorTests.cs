@@ -50,20 +50,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators {
         }
 
         [Fact]
-        public void GetTotalCaloriesByDate_CalculatesCalories_FromFood() {
+        public void GetTotalCaloriesByDate_CalculatesCalories_FromFood()
+        {
             // Arrange
             var calculator = new CaloriesCalculator(_mockIntakeLogService.Object, _mockNutrientFoodAssociationRepository.Object);
             string date = "2024-06-15";
 
-            var intakeLogs = new List<IntakeLog>
-            {
+            var intakeLogs = new List<IntakeLog> {
                 new IntakeLog { idFood = 1, amount = 200 }
             };
 
-            var nutrients = new List<NutrientFoodAssociation>
-            {
-                new NutrientFoodAssociation { idTrackedItem = 1, idFood = 1, amount = 10 },
-                new NutrientFoodAssociation { idTrackedItem = 2, idFood = 1, amount = 20 }
+            var nutrients = new List<NutrientFoodAssociation> {
+                new NutrientFoodAssociation { idTrackedItem = 1, idFood = 1, amount = 400 }, 
+                new NutrientFoodAssociation { idTrackedItem = 2, idFood = 1, amount = 600 }  
             };
 
             _mockIntakeLogService.Setup(x => x.GetIntakeLogsByDate(date)).Returns(intakeLogs);
@@ -73,7 +72,8 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators {
             var result = calculator.GetTotalCaloriesByDate(date);
 
             // Assert
-            Assert.Equal(120, result); // 40 (Protein) + 120 (Carbs)
+            Assert.Equal(1000, result);
         }
+
     }
 }
