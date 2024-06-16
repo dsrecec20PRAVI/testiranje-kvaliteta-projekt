@@ -105,7 +105,29 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void CalculateResults()
         {
-            txtProtein.Text = "Protein" + DateTime.Now.ToString();
+            double height = string.IsNullOrEmpty(txtHeight.Text) ? 0 : double.Parse(txtHeight.Text);
+            double weight = string.IsNullOrEmpty(txtWeight.Text) ? 0 : double.Parse(txtWeight.Text);
+            double age = string.IsNullOrEmpty(txtAge.Text) ? 0 : double.Parse(txtAge.Text);
+
+            Lifestyle lifestyle = ((LifestyleComboBoxItem)cmbLifestyle.SelectedItem).Lifestyle;
+
+            bool sex = rbSexMale.IsChecked ?? false;
+
+            MacrosCalculator macrosCalculator = new MacrosCalculator(weight, height, age, sex, lifestyle);
+
+            string protein = macrosCalculator.GetProtein().ToString("0.0");
+            string carbs = macrosCalculator.GetCarbs().ToString("0.0");
+            string fat = macrosCalculator.GetFat().ToString("0.0");
+            string fiber = macrosCalculator.GetFiber().ToString("0.0");
+            string tdee = macrosCalculator.GetTdee().ToString("0.0");
+            string water = macrosCalculator.GetWater().ToString("0.0");
+
+            txtProtein.Text = protein;
+            txtCarbs.Text = carbs;
+            txtFat.Text = fat;
+            txtFiber.Text = fiber;
+            txtTdee.Text = tdee;
+            txtWater.Text = water;
         }
     }
 }
