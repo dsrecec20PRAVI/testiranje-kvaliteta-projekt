@@ -13,23 +13,23 @@ namespace BusinessLayer.Calculators
     /// </summary>
     public class MacrosCalculator
     {
-        private int weight;
-        private int height;
-        private int age;
+        private double weight;
+        private double height;
+        private double age;
 
-        public int Weight
+        public double Weight
         {
             get => weight;
             set => weight = value < 0 ? 0 : value;
         }
 
-        public int Height
+        public double Height
         {
             get => height;
             set => height = value < 0 ? 0 : value;
         }
 
-        public int Age
+        public double Age
         {
             get => age;
             set => age = value < 0 ? 0 : value;
@@ -40,7 +40,7 @@ namespace BusinessLayer.Calculators
 
         public MacrosCalculator() : this(0, 0, 0, true, Lifestyle.Sedentary) { }
 
-        public MacrosCalculator(int weight, int height, int age, bool sex, Lifestyle lifestyle)
+        public MacrosCalculator(double weight, double height, double age, bool sex, Lifestyle lifestyle)
         {
             Weight = weight;
             Height = height;
