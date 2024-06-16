@@ -61,7 +61,8 @@ namespace BusinessLayer.Calculators
 
         public double GetTdee()
         {
-            return 0;
+            if (weight == 0 || weight == 0 || age == 0) return 0;
+            return ((13.7516 * weight) + (5.0033 * height) - (6.755 * age) + 66.473) * ((int)Lifestyle / 1000);
         }
 
         public double GetWater()
