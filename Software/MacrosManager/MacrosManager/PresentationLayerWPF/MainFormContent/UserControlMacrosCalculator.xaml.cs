@@ -50,9 +50,10 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
+            RefreshLifestyle();
             InitializeTextBoxVerificiation();
             InitilizeInputChangeHandlers();
-            RefreshLifestyle();
+            CalculateResults();
         }
 
         private void InitilizeInputChangeHandlers()
@@ -109,7 +110,8 @@ namespace PresentationLayerWPF.MainFormContent
             double weight = string.IsNullOrEmpty(txtWeight.Text) ? 0 : double.Parse(txtWeight.Text);
             double age = string.IsNullOrEmpty(txtAge.Text) ? 0 : double.Parse(txtAge.Text);
 
-            Lifestyle lifestyle = ((LifestyleComboBoxItem)cmbLifestyle.SelectedItem).Lifestyle;
+            LifestyleComboBoxItem lifestyleCmbItem = cmbLifestyle.SelectedItem as LifestyleComboBoxItem;
+            Lifestyle lifestyle = lifestyleCmbItem.Lifestyle;
 
             bool sex = rbSexMale.IsChecked ?? false;
 
