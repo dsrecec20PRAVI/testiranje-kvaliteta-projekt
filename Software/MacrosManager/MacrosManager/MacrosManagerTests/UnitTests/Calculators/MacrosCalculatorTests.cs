@@ -178,5 +178,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expected, result);
         }
+        [Fact]
+        public void GetWater_GivenValidData_ReturnsValidResult()
+        {
+            //Arrange
+            macrosCalculator.Weight = 80;
+            var expected = 3484.8;
+
+            //Act
+            var result = macrosCalculator.GetWater();
+
+            //Assert
+            Assert.Equal(expected, result);
+        }
+
     }
 }

@@ -66,7 +66,7 @@ namespace BusinessLayer.Calculators
 
         public double GetWater()
         {
-            return 0;
+            return 2.2 * weight * 0.66 * 30;
         }
 
         public double GetProtein()
