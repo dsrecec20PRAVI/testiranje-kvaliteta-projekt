@@ -73,6 +73,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Calculators\CaloriesCalculator.cs" />
+    <Compile Include="Calculators\Lifestyle.cs" />
     <Compile Include="Calculators\MacrosCalculator.cs" />
     <Compile Include="CsvHelpers\CsvConverter.cs" />
     <Compile Include="CsvHelpers\CsvFileManager.cs" />
