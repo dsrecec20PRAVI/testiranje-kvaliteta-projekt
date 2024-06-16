@@ -62,4 +62,4 @@ jobs:
         with:
           name: MacrosManager
           path: PresentationLayerWPF/publish/
-        
+          
