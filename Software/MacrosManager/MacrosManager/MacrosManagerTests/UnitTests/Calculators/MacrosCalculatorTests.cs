@@ -79,6 +79,19 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         }
 
         [Fact]
+        public void GetTdee_GivenCalculatorHasNoDataAndGetProteinIsCalled_ReturnsZero()
+        {
+            //Arrange
+            var expectedResult = 0;
+
+            //Act
+            var result = macrosCalculator.GetProtein();
+
+            //Assert
+            Assert.Equal(expectedResult, result);
+        }
+
+        [Fact]
         public void GetTdee_GivenCalculatorHasNoDataAndGetFatIsCalled_ReturnsZero()
         {
             //Arrange
@@ -151,5 +164,7 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             Assert.Equal(true, macrosCalculator.Sex);
             Assert.Equal(Lifestyle.LightlyActive, macrosCalculator.Lifestyle);
         }
+
+
     }
 }
