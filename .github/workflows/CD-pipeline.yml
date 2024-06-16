@@ -1,0 +1,56 @@
+name: CD Pipeline
+
+on:
+  push:
+      tags:
+      - "v*"
+      
+jobs:
+  release:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Enable Git Long Paths
+        run: git config --system core.longpaths true
+        
+      - name: Code Checkout
+        uses: actions/checkout@v3.5.2
+        
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v1.2.0
+        
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v1.3.1
+      
+      - name: Navigate to Workspace
+        run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager\
+        
+      - name: Restore NuGet Package
+        run: nuget restore ${{ github.workspace }}\Software\MacrosManager\MacrosManager\MacrosManager.sln
+        
+      - name: Build a solution
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: msbuild MacrosManager.sln /p:platform="Any CPU" /p:configuration="Release"
+        
+      - name: Create a setup
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: msbuild /t:Publish /p:Configuration=Release /p:PublishDir=publish/
+
+      - name: List published files
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager/MacrosManagerTests/publish
+        run: ls
+      
+      - name: Create zip archive
+        uses: TheDoctor0/zip-release@0.7.1
+        with:
+          type: 'zip'
+          filename: 'setup.zip'
+          path: ${{ github.workspace }}/Software/MacrosManager/MacrosManager/MacrosManagerTests/publish/**
+      
+      - name: Create a release
+        uses: marvinpinto/action-automatic-releases@v1.2.1
+        with:
+          repo_token: ${{secrets.GITHUB_TOKEN}}
+          automatic_release_tag: 'v1.0.0'
+          prerelease: false
+          files: setup.zip

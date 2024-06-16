@@ -1,0 +1,61 @@
+name: Build and Test CI Workflow
+
+on:
+  push:
+    branches:
+      - master
+      - dev
+  pull_request:
+    branches:
+      - master
+      - dev
+    
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Enable Git Long Paths
+        run: git config --system core.longpaths true
+        
+      - name: Checkout code
+        uses: actions/checkout@v3.5.2
+        
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v1.2.0
+        
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v1.3.1
+      
+      - name: Navigate to root folder
+        run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager\
+        
+      - name: Restore NuGet Packages
+        run: nuget restore ${{ github.workspace }}\Software\MacrosManager\MacrosManager\MacrosManager.sln
+        
+      - name: Build Solution
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: msbuild /p:platform="Any CPU" /p:configuration=Release
+
+      - name: Run Unit tests
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: dotnet test --configuration Release --filter MacrosManagerUnitTests
+        
+      - name: Run Integration tests
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
+      
+      - name: Navigate to startup project
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: cd PresentationLayerWPF
+        
+      - name: Publish applications
+        working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
+        run: msbuild /t:publish /p:configuration=Release /p:PublishDir=publish/
+        
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3.1.2
+        with:
+          name: MacrosManager
+          path: ${{ github.workspace }}/Software/MacrosManager/MacrosManager/MacrosManagerTests/publish
+          
