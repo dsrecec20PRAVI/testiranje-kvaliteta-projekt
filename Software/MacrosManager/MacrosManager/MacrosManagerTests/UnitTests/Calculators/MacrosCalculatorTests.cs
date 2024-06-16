@@ -10,6 +10,13 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
 {
     public class MacrosCalculatorTests
     {
+        MacrosCalculator macrosCalculator;
+
+        public MacrosCalculatorTests()
+        {
+            this.macrosCalculator = new MacrosCalculator();
+        }
+
         [Fact]
         public void MacrosCalculator_GivenNoDataIsGivenInTheConstructor_MacrosCalculatorClassIsInitialized()
         {
@@ -49,7 +56,6 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         public void GetTdee_GivenCalculatorHasNoDataAndGetTdeeIsCalled_ReturnsZero()
         {
             //Arrange
-            var macrosCalculator = new MacrosCalculator();
             var expectedResult = 0;
 
             //Act
@@ -63,7 +69,6 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         public void GetTdee_GivenCalculatorHasNoDataAndGetCarbsIsCalled_ReturnsZero()
         {
             //Arrange
-            var macrosCalculator = new MacrosCalculator();
             var expectedResult = 0;
 
             //Act
@@ -77,7 +82,6 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         public void GetTdee_GivenCalculatorHasNoDataAndGetFatIsCalled_ReturnsZero()
         {
             //Arrange
-            var macrosCalculator = new MacrosCalculator();
             var expectedResult = 0;
 
             //Act
@@ -91,7 +95,6 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         public void GetTdee_GivenCalculatorHasNoDataAndGetFiberIsCalled_ReturnsZero()
         {
             //Arrange
-            var macrosCalculator = new MacrosCalculator();
             var expectedResult = 0;
 
             //Act
@@ -105,7 +108,6 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
         public void GetTdee_GivenCalculatorHasNoDataAndGetWaterIsCalled_ReturnsZero()
         {
             //Arrange
-            var macrosCalculator = new MacrosCalculator();
             var expectedResult = 0;
 
             //Act
