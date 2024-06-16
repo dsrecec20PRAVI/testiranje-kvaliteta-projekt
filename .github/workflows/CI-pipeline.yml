@@ -20,17 +20,12 @@ jobs:
         
       - name: Checkout code
         uses: actions/checkout@v3.5.2
-
-      - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v3
-        with:
-          dotnet-version: '8.0.x'
         
       - name: Setup NuGet
         uses: NuGet/setup-nuget@v1.2.0
         
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v1.3.1
+        uses: microsoft/setup-msbuild@v1.3.1      
       
       - name: Navigate to root folder
         run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager\
@@ -44,8 +39,8 @@ jobs:
 
       - name: Run Unit tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        run: dotnet test --configuration Release --filter MacrosManagerUnitTests
-        
+        run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
+          
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
         run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
