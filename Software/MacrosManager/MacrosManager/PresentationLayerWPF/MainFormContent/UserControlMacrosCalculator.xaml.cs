@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PresentationLayerWPF.Verifiers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -28,6 +29,21 @@ namespace PresentationLayerWPF.MainFormContent
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
             MainFormGuiManager.SetMainFormContent(new UserControlGoals());
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            InitializeTextBoxVerificiation();
+        }
+
+        private void InitializeTextBoxVerificiation()
+        {
+            txtWeight.PreviewTextInput += DoubleTextBoxVerifier.PreviewTextInputHandler;
+            txtWeight.PreviewKeyDown += DoubleTextBoxVerifier.PreviewKeyDownHandler;
+            txtHeight.PreviewTextInput += DoubleTextBoxVerifier.PreviewTextInputHandler;
+            txtHeight.PreviewKeyDown += DoubleTextBoxVerifier.PreviewKeyDownHandler;
+            txtAge.PreviewTextInput += DoubleTextBoxVerifier.PreviewTextInputHandler;
+            txtAge.PreviewKeyDown += DoubleTextBoxVerifier.PreviewKeyDownHandler;
         }
     }
 }
