@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.Remoting.Contexts;
 using System.Text;
@@ -28,20 +29,6 @@ namespace DataLayer.Repositories {
                 }
             } catch (Exception ex) {
                 throw new IntakeLogInsertException("Failed to add intake log.", ex);
-            }
-        }
-
-        public async Task<List<IntakeLog>> GetAllAsync() {
-            try {
-                using (var context = new MyAppModel()) {
-                    return await context.IntakeLogs
-                        .Include(i => i.TrackedItem)
-                        .Include(i => i.Food)
-                        .Include(i => i.IntakeType)
-                        .ToListAsync();
-                }
-            } catch (Exception ex) {
-                throw new IntakeLogException("Failed to retrieve all intake logs asynchronously.", ex);
             }
         }
 
@@ -135,8 +122,10 @@ namespace DataLayer.Repositories {
                     if (entityToDelete != null) {
                         context.IntakeLogs.Remove(entityToDelete);
                         context.SaveChanges();
-                    }
+                    }else {
+                    throw new IntakeLogDeleteException("Failed to delete intake log.");
                 }
+            }
             } catch (Exception ex) {
                 throw new IntakeLogDeleteException("Failed to delete intake log.", ex);
             }

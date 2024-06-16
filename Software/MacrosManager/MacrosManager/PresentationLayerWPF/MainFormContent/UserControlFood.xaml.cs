@@ -29,8 +29,7 @@ namespace PresentationLayerWPF.MainFormContent
     public partial class UserControlFood : UserControl
     {
         private readonly FoodService foodService = new FoodService();
-        private List<FoodModel> originalFoods;
-
+        private List<FoodModel> originalFoods = new List<FoodModel>();
         public class FoodModel : INotifyPropertyChanged
         {
             private bool? _isVerified;
@@ -87,8 +86,10 @@ namespace PresentationLayerWPF.MainFormContent
             this.Focus();
         }
 
-        private void LoadData() {
+        private void LoadData()
+        {
             dgFood.ItemsSource = GetFoodModels();
+            LoadFirstVerifiedFood();
         }
 
         private List<FoodModel> GetFoodModels() {
@@ -100,7 +101,7 @@ namespace PresentationLayerWPF.MainFormContent
             }
             return foodModels;
         }
-        
+
         private void dgFood_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             if (e.PropertyName == "IntakeLogs" || e.PropertyName == "NutrientFoodAssociations" || e.PropertyName == "id")
@@ -180,15 +181,12 @@ namespace PresentationLayerWPF.MainFormContent
             }
         }
 
-        private void UpdateVerificationStatus(FoodModel selectedFood) {
+        private void UpdateVerificationStatus(FoodModel selectedFood)
+        {
             var food = foodService.Get(selectedFood.id);
-            if (food != null) {
-                if (selectedFood.IsVerified == null || selectedFood.IsVerified == false) {
-                    selectedFood.IsVerified = true;
-                } else {
-                    selectedFood.IsVerified = false;
-                }
-
+            if (food != null)
+            {
+                selectedFood.IsVerified = selectedFood.IsVerified == null || selectedFood.IsVerified == false;
                 food.isverified = selectedFood.IsVerified;
                 foodService.Update(food);
                 LoadData();
@@ -242,19 +240,18 @@ namespace PresentationLayerWPF.MainFormContent
 
         private void btnAddFavorite_Click(object sender, RoutedEventArgs e)
         {
-            UserFavoritesService userFavoritesService = new UserFavoritesService();
-            if (dgFood.SelectedItem != null && dgFood.SelectedItem is FoodModel selectedFood)
+            FoodModel selectedFood = dgFood.SelectedItem as FoodModel ?? dgFoodRecommended.SelectedItem as FoodModel;
+            if (selectedFood == null)
             {
-                var idFood = selectedFood.id;
-
-                bool isFoodInFavorites = userFavoritesService
-                    .GetUserFavorites(LoggedUserSingleton.Instance.User.id)
-                    .Any(favorite => favorite.idFood == idFood);
-
-                HandleFavorites(userFavoritesService, userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id), idFood);
-
-                ToggleAddFavoriteButtonText();
+                MessageBox.Show("Please select a food item from the list.", "No Food Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
+
+            UserFavoritesService userFavoritesService = new UserFavoritesService();
+            var userFavorites = userFavoritesService.GetUserFavorites(LoggedUserSingleton.Instance.User.id);
+            HandleFavorites(userFavoritesService, userFavorites, selectedFood.id);
+
+            ToggleAddFavoriteButtonText();
             if (UserFavoritesExist())
             {
                 btnFavorites.IsEnabled = true;
@@ -300,18 +297,40 @@ namespace PresentationLayerWPF.MainFormContent
             MessageBox.Show($"Food {(isFoodInfavorites ? "removed from" : "added to")} the favorites", message, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void SelectionChangedCommonLogic(object selectedItem)
         {
-            if (dgFood.SelectedItem != null)
+            if (selectedItem != null)
             {
                 btnAddFavorite.IsEnabled = true;
-                if (dgFood.SelectedItem is FoodModel selectedFood)
+                if (selectedItem is FoodModel selectedFood)
                 {
                     var idFood = selectedFood.id;
                     UpdateAddFavoriteButtonContent(idFood);
                 }
             }
         }
+        private void CommonSelectionChangedLogic(object sender, SelectionChangedEventArgs e)
+        {
+            DataGrid dataGrid = sender as DataGrid;
+            if (dataGrid != null && dataGrid.SelectedItem is FoodModel selectedFood)
+            {
+                UpdateAddFavoriteButtonContent(selectedFood.id);
+            }
+        }
+
+
+        private void dgFoodRecommended_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SelectionChangedCommonLogic(dgFoodRecommended.SelectedItem);
+            CommonSelectionChangedLogic(sender, e);
+        }
+
+        private void dgFood_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SelectionChangedCommonLogic(dgFood.SelectedItem);
+            CommonSelectionChangedLogic(sender, e);
+        }
+
 
         private void ToggleAddFavoriteButtonText()
         {
@@ -380,6 +399,24 @@ namespace PresentationLayerWPF.MainFormContent
                 foodModels.Add(foodModel);
             }
             return foodModels;
+        }
+        private void LoadFirstVerifiedFood()
+        {
+            var firstVerifiedFood = GetFirstVerifiedFood();
+            if (firstVerifiedFood != null)
+            {
+                dgFoodRecommended.ItemsSource = new List<FoodModel> { firstVerifiedFood };
+            }
+            else
+            {
+                dgFoodRecommended.ItemsSource = null;
+            }
+        }
+
+        private FoodModel GetFirstVerifiedFood()
+        {
+            var food = GetFoodModels();
+            return food.FirstOrDefault(f => f.IsVerified == true);
         }
     }
 }

@@ -35,6 +35,47 @@ namespace MacrosManagerTests.UnitTests.Services
         }
 
         [Fact]
+        public void GetIntakeLogsByDate_MethodCanBeCalled() {
+            // Arrange
+            string validDate = "2024-06-15";
+
+            try {
+                // Act
+                var service = new IntakeLogService();
+                service.GetIntakeLogsByDate(validDate);
+
+                // Assert
+                Assert.True(true);
+            } catch (Exception ex) {
+                // Assert
+                Assert.True(false, $"Method threw an exception: {ex.Message}");
+            }
+        }
+
+        [Fact]
+        public void GetIntakeLogsByDate_ReturnsLogsForGivenDate() {
+            // Arrange
+            string validDate = "2024-06-15";
+            DateTime dateTime = DateTime.Today;
+            var mockRepository = new Mock<IIntakeLogRepository>();
+            var expectedLogs = new List<IntakeLog>
+            {
+                new IntakeLog { id = 1, intakeTime = dateTime, amount = 12 },
+                new IntakeLog { id = 2, intakeTime = dateTime, amount = 13 },
+                new IntakeLog { id = 3, intakeTime = dateTime, amount = 14 }
+            };
+            mockRepository.Setup(repo => repo.GetAll()).Returns(expectedLogs);
+            var service = new IntakeLogService(mockRepository.Object);
+
+            // Act
+            var logs = service.GetIntakeLogsByDate(validDate);
+
+            // Assert
+            Assert.NotNull(logs);
+            Assert.Equal(expectedLogs.Count, logs.Count);
+        }
+
+        [Fact]
         public void GetAll_ReturnsAllIntakeLogs()
         {
             // Arrange
@@ -52,6 +93,23 @@ namespace MacrosManagerTests.UnitTests.Services
 
             // Assert
             Assert.Equal(intakeLogs.Count, result.Count);
+        }
+
+        [Fact]
+        public void GetIntakeLogsByDate_CatchesIntakeLogServiceException_WhenRepositoryThrows() 
+        {
+            // Arrange
+            string validDate = "2024-06-15";
+            var mockRepository = new Mock<IIntakeLogRepository>();
+            mockRepository.Setup(repo => repo.GetAll())
+                            .Throws(new IntakeLogException("Repository exception"));
+
+            var service = new IntakeLogService(mockRepository.Object);
+
+            // Act & Assert
+            var ex = Assert.Throws<IntakeLogException>(() => service.GetIntakeLogsByDate(validDate));
+
+            Assert.Equal("Repository exception", ex.Message);
         }
 
         [Fact]
@@ -349,7 +407,7 @@ namespace MacrosManagerTests.UnitTests.Services
 
             // Act & Assert
             var exception = Assert.Throws<IntakeLogInsertException>(() => _service.AddRange(intakeLogs));
-            Assert.Equal("Error retrieving intake logs.", exception.Message);
+            Assert.Equal("Error inserting intake logs.", exception.Message);
         }
 
         [Fact]

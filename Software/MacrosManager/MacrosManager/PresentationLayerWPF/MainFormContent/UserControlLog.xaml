@@ -17,6 +17,14 @@
             <DockPanel x:Name="dpControls" DockPanel.Dock="Right" HorizontalAlignment="Right">
                 <TextBox x:Name="txtSearch" TextChanged="txtSearch_TextChanged" Margin="0 0 0 15" FontFamily="Roboto" Background="#FFF" Foreground="#333" BorderThickness="1" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Top"/>
                 <Button x:Name="btnAddGoal" Click="btnAddGoal_Click" Content="Add log" Cursor="Hand" Margin="0 0 0 15" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Top"/>
+
+                <!-- Centered label, text box, and button -->
+
+                <Label DockPanel.Dock="Top" Content="Calories entered in a day" FontFamily="Roboto" FontSize="14" Margin="0 0 0 10" HorizontalAlignment="Left"/>
+                <TextBox x:Name="txtSearchCaloriesSum" DockPanel.Dock="Top" Text="yyyy-mm-dd" Width="200" Height="26px" FontFamily="Roboto" Background="#FFF" Foreground="#333" BorderThickness="1" HorizontalAlignment="Center" Margin="0 0 0 10"/>
+                <Button x:Name="btnSearchCaloriesSum" DockPanel.Dock="Top" Content="Enter" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" Click="Button_Click"/>
+
+
                 <Button x:Name="btnRecommendGoals" Content="Export as pdf" Cursor="Hand" FontFamily="Roboto" Background="#20BEC8" Foreground="#FFF" BorderThickness="0" Width="200" Height="26px" HorizontalAlignment="Center" VerticalAlignment="Bottom" DockPanel.Dock="Bottom"/>
             </DockPanel>
 
@@ -32,11 +40,11 @@
                                             <DockPanel Margin="10 0 0 0">
                                                 <StackPanel Background="#20bec8" Height="50" Width="5" VerticalAlignment="Center" HorizontalAlignment="Left" DockPanel.Dock="Left"/>
                                                 <StackPanel Margin="10 0 0 0">
-                                                <TextBlock FontWeight="Bold" Text="{Binding intakeTime, StringFormat='Intake Time: {0:yyyy-MM-dd HH:mm}'}" FontFamily="Roboto" FontSize="16" Foreground="#101010" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding amount, StringFormat='Amount: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding TrackedItem.name, StringFormat='Tracked Item: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding Food.name, StringFormat='Food: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding IntakeType.name, StringFormat='Intake Type: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
+                                                    <TextBlock FontWeight="Bold" Text="{Binding intakeTime, StringFormat='Intake Time: {0:yyyy-MM-dd HH:mm}'}" FontFamily="Roboto" FontSize="16" Foreground="#101010" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding amount, StringFormat='Amount: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding TrackedItem.name, StringFormat='Tracked Item: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Food.name, StringFormat='Food: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding IntakeType.name, StringFormat='Intake Type: {0}'}" FontFamily="Roboto" Foreground="#101010" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </DockPanel>
                                             <Button Content="Delete" Click="btnDelete_Click" Foreground="White" FontFamily="Roboto" BorderThickness="0" Background="Red" Margin="0 0 15 0" Width="90" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right"/>

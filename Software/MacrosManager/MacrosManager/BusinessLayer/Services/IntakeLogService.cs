@@ -8,13 +8,14 @@ using DataLayer;
 using EntityLayer.Singletons;
 using System.Data.Entity;
 using System.Threading.Tasks;
+using System.Globalization;
 
 namespace BusinessLayer.Services {
     /// <summary>
     /// Service class for managing operations related to IntakeLog entities.
     /// </summary>
     /// <author>dsrecec20</author>
-    public class IntakeLogService : IService<IntakeLog> {
+    public class IntakeLogService : IIntakeLogService {
         private readonly IIntakeLogRepository repository;
 
         /// <summary>
@@ -140,6 +141,26 @@ namespace BusinessLayer.Services {
             } catch (Exception ex)
             {
                 throw new IntakeLogServiceException("An unexpected error occurred in IntakeLogService.", ex);
+            }
+        }
+
+        public List<IntakeLog> GetIntakeLogsByDate(string validDate) {
+            DateTime parsedDate;
+            try {
+                List<IntakeLog> logs = (List<IntakeLog>)repository.GetAll();
+                if (!DateTime.TryParseExact(validDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate)) {
+                    throw new ArgumentException("The date parameter is not in the correct format. Expected format: yyyy-MM-dd.", nameof(validDate));
+                }
+                List<IntakeLog> result = new List<IntakeLog>();
+                foreach(var log in logs) {
+                    if(Equals(parsedDate.ToString(), log.intakeTime.Date.ToString())) {
+                        result.Add(log);
+                    }
+                }
+                return result;
+
+            } catch(IntakeLogException ex) {
+                throw new IntakeLogServiceException("Error retrieving intake logs.", ex);
             }
         }
     }

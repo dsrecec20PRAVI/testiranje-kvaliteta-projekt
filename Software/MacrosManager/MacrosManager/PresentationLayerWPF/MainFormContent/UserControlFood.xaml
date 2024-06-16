@@ -16,9 +16,30 @@
                 <Label x:Name="contentTitle" Content="Food" FontSize="24" FontFamily="Roboto" FontWeight="Bold"/>
             </Border>
         </StackPanel>
-        <ContentControl Width="365">
-            <DataGrid x:Name="dgFood" SelectionChanged="dgFood_SelectionChanged" AutoGeneratingColumn="dgFood_AutoGeneratingColumn"/>
-        </ContentControl>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="All Foods" Grid.Row="0" FontSize="16" FontWeight="Bold" Margin="5"/>
+            <ContentControl Width="365" Grid.Row="1">
+                <DataGrid x:Name="dgFood" SelectionChanged="dgFood_SelectionChanged" AutoGeneratingColumn="dgFood_AutoGeneratingColumn"/>
+            </ContentControl>
+            <TextBlock Text="Recommended Food" Grid.Row="2" FontSize="16" FontWeight="Bold" Margin="0,5,0,0"/>
+            <!-- Adjusted Margin -->
+            <ContentControl Width="365" Height="44" Grid.Row="3">
+                <DataGrid x:Name="dgFoodRecommended" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding name}" />
+                        <DataGridTextColumn Header="Description" Binding="{Binding description}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </ContentControl>
+        </Grid>
+
+
         <Grid Width="250" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
