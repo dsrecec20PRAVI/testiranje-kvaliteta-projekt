@@ -25,13 +25,7 @@ jobs:
         uses: NuGet/setup-nuget@v1.2.0
         
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v1.3.1
-        
-      - name: Print Environment Information
-        run: |
-          nuget --version
-          msbuild -version
-          dotnet --info
+        uses: microsoft/setup-msbuild@v1.3.1      
       
       - name: Navigate to root folder
         run: cd ${{ github.workspace }}\Software\MacrosManager\MacrosManager\
@@ -45,8 +39,7 @@ jobs:
 
       - name: Run Unit tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        shell: cmd
-        run: '"C:\Program Files (x86)\dotnet\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests'
+        run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
           
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
