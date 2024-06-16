@@ -1,9 +1,12 @@
 ﻿using BusinessLayer.Calculators;
+using ScottPlot.TickGenerators.TimeUnits;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Media3D;
+using Windows.UI.Xaml.Controls;
 using Xunit;
 
 namespace MacrosManagerUnitTests.UnitTests.Calculators
@@ -178,6 +181,7 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             //Assert
             Assert.Equal(expected, result);
         }
+
         [Fact]
         public void GetWater_GivenValidData_ReturnsValidResult()
         {
@@ -192,5 +196,18 @@ namespace MacrosManagerUnitTests.UnitTests.Calculators
             Assert.Equal(expected, result);
         }
 
+        [Fact]
+        public void GetTdee_GivenValidDataForMale_ReturnsValidResult()
+        {
+            //Arrange
+            macrosCalculator = new MacrosCalculator(80, 175, 21, true, Lifestyle.LightlyActive);
+            var expected = ((13.7516 * 80) + (5.0033 * 175) - (6.755 * 21) + 66.473) * ((int)Lifestyle.LightlyActive / 1000);
+
+            //Act
+            var result = macrosCalculator.GetTdee();
+
+            //Assert
+            Assert.Equal(expected, result);
+        }
     }
 }
