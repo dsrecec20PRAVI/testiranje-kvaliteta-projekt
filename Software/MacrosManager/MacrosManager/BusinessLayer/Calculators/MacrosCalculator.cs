@@ -68,5 +68,10 @@ namespace BusinessLayer.Calculators
         {
             return 0;
         }
+
+        public double GetProtein()
+        {
+            return 0;
+        }
     }
 }
