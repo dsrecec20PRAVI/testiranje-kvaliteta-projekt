@@ -56,7 +56,7 @@ namespace BusinessLayer.Calculators
 
         public double GetFiber()
         {
-            return 0;
+            return (GetTdee() / 1000) * 14;
         }
 
         private double GetBmr()
