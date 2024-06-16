@@ -51,7 +51,33 @@ namespace PresentationLayerWPF.MainFormContent
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             InitializeTextBoxVerificiation();
+            InitilizeInputChangeHandlers();
             RefreshLifestyle();
+        }
+
+        private void InitilizeInputChangeHandlers()
+        {
+            txtWeight.TextChanged += Input_InputChanged;
+            txtHeight.TextChanged += Input_InputChanged;
+            txtAge.TextChanged += Input_InputChanged;
+            cmbLifestyle.SelectionChanged += ComboBox_SelectionChanged;
+            rbSexMale.Checked += RadioButton_Checked;
+            rbSexFemale.Checked += RadioButton_Checked;
+        }
+
+        private void Input_InputChanged(object sender, TextChangedEventArgs e)
+        {
+            CalculateResults();
+        }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            CalculateResults();
+        }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            CalculateResults();
         }
 
         private void RefreshLifestyle()
@@ -75,6 +101,11 @@ namespace PresentationLayerWPF.MainFormContent
             txtHeight.PreviewKeyDown += DoubleTextBoxVerifier.PreviewKeyDownHandler;
             txtAge.PreviewTextInput += DoubleTextBoxVerifier.PreviewTextInputHandler;
             txtAge.PreviewKeyDown += DoubleTextBoxVerifier.PreviewKeyDownHandler;
+        }
+
+        private void CalculateResults()
+        {
+            txtProtein.Text = "Protein" + DateTime.Now.ToString();
         }
     }
 }
