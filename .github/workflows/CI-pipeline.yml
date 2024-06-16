@@ -45,13 +45,11 @@ jobs:
 
       - name: Run Unit tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        run: |
-          "C:\Program Files\dotnet\dotnet.exe" test --configuration Release --filter MacrosManagerUnitTests
+        run: dotnet test --configuration Release --filter MacrosManagerUnitTests
         
       - name: Run Integration tests
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
-        run: |
-          "C:\Program Files\dotnet\dotnet.exe" test --configuration Release --filter MacrosManagerIntegrationTests
+        run: dotnet test --configuration Release --filter MacrosManagerIntegrationTests
       
       - name: Navigate to startup project
         working-directory: ${{ github.workspace }}/Software/MacrosManager/MacrosManager
