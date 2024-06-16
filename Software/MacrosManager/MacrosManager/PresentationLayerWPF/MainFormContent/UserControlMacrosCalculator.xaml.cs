@@ -1,4 +1,5 @@
-﻿using PresentationLayerWPF.Verifiers;
+﻿using BusinessLayer.Calculators;
+using PresentationLayerWPF.Verifiers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,22 @@ namespace PresentationLayerWPF.MainFormContent
     /// </summary>
     public partial class UserControlMacrosCalculator : UserControl
     {
+        internal class LifestyleComboBoxItem
+        {
+            public string Name { get; set; }
+            public Lifestyle Lifestyle { get; set; }
+
+            public LifestyleComboBoxItem(string name, Lifestyle lifestyle)
+            {
+                Name = name;
+                Lifestyle = lifestyle;
+            }
+
+            public override string ToString()
+            {
+                return Name;
+            }
+        }
         public UserControlMacrosCalculator()
         {
             InitializeComponent();
@@ -34,6 +51,20 @@ namespace PresentationLayerWPF.MainFormContent
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             InitializeTextBoxVerificiation();
+            RefreshLifestyle();
+        }
+
+        private void RefreshLifestyle()
+        {
+            cmbLifestyle.Items.Clear();
+
+            cmbLifestyle.Items.Add(new LifestyleComboBoxItem("Sedentary", Lifestyle.Sedentary));
+            cmbLifestyle.Items.Add(new LifestyleComboBoxItem("Lightly Active", Lifestyle.LightlyActive));
+            cmbLifestyle.Items.Add(new LifestyleComboBoxItem("Moderately Active", Lifestyle.ModeratelyActive));
+            cmbLifestyle.Items.Add(new LifestyleComboBoxItem("Very Active", Lifestyle.VeryActive));
+            cmbLifestyle.Items.Add(new LifestyleComboBoxItem("Extra Active", Lifestyle.ExtraActive));
+
+            this.cmbLifestyle.SelectedIndex = 0;
         }
 
         private void InitializeTextBoxVerificiation()
